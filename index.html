@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZOEVITA">
 <meta property="og:title" content="ZOEVITA · Karina Ximenes, Psicóloga">
-<meta property="og:description" content="Instale o app: agenda, prontuário, teleconsulta e estimulação bilateral. Pessoas • Histórias • Recomeços.">
+<meta property="og:description" content="Teleconsulta com Karina Ximenes, Psicóloga. Toque no link para entrar na sessão, no celular ou no computador. Pessoas • Histórias • Recomeços.">
 <meta property="og:url" content="https://app.zoevita.net.br/">
 <meta property="og:image" content="https://app.zoevita.net.br/icons/icon-512.png">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
@@ -1133,7 +1133,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.4';
+const APP_VERSION='5.7.5';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1254,8 +1254,8 @@ function seed(){
   let t=addDays(today,1);while(t.getDay()===0)t=addDays(t,1);
   const at=(h)=>{const x=new Date(t);x.setHours(h,0,0,0);return isoL(x)};
   const patients=[
-    {id:'demo-p1',demo:true,nome:'Marina Albuquerque Costa',social:'',nasc:'1992-03-14',tel:'(00) 90000-0001',email:'marina@exemplo.com',emerg:'João Costa (irmão) · (00) 90000-1001',resp:'',sit:'ativo',created:Date.now()-60*D,docs:{tcle:Date.now()-60*D,emdr:Date.now()-45*D,contrato:Date.now()-60*D,lgpd:Date.now()-60*D,resp:null}},
-    {id:'demo-p2',demo:true,nome:'Joaquim Teles Ribeiro',social:'',nasc:'1985-07-02',tel:'(00) 90000-0002',email:'joaquim@exemplo.com',emerg:'Clara Ribeiro (esposa) · (00) 90000-1002',resp:'',sit:'ativo',created:Date.now()-30*D,docs:{tcle:Date.now()-30*D,emdr:null,contrato:Date.now()-30*D,lgpd:Date.now()-30*D,resp:null}}];
+    {id:'demo-p1',demo:true,nome:'Marina Albuquerque Costa',social:'',nasc:'1992-03-14',tel:'(00) 90000-0001',email:'marina@exemplo.com',emerg:'João Costa (irmão)',emergTel:'(00) 90000-1001',resp:'',sit:'ativo',created:Date.now()-60*D,docs:{tcle:Date.now()-60*D,emdr:Date.now()-45*D,contrato:Date.now()-60*D,lgpd:Date.now()-60*D,resp:null}},
+    {id:'demo-p2',demo:true,nome:'Joaquim Teles Ribeiro',social:'',nasc:'1985-07-02',tel:'(00) 90000-0002',email:'joaquim@exemplo.com',emerg:'Clara Ribeiro (esposa)',emergTel:'(00) 90000-1002',resp:'',sit:'ativo',created:Date.now()-30*D,docs:{tcle:Date.now()-30*D,emdr:null,contrato:Date.now()-30*D,lgpd:Date.now()-30*D,resp:null}}];
   const appts=[
     {id:'demo-a1',demo:true,pid:'demo-p1',start:at(10),dur:50,mod:'presencial',status:'confirmado',note:'Exemplo de consulta presencial'},
     {id:'demo-a2',demo:true,pid:'demo-p2',start:at(15),dur:50,mod:'online',status:'agendado',note:'Exemplo de teleconsulta',room:roomId()}];
@@ -1581,7 +1581,7 @@ function tabCadastro(p){
     <div><dt>Nome completo</dt><dd>${esc(p.nome)}</dd></div><div><dt>Nome social</dt><dd>${esc(p.social)||'—'}</dd></div>
     <div><dt>Data de nascimento</dt><dd>${fmtD(P(p.nasc+'T00:00'))} (${age(p.nasc)} anos)</dd></div><div><dt>Situação</dt><dd>${SIT[p.sit]}</dd></div>
     <div><dt>Telefone</dt><dd>${esc(p.tel)||'—'}</dd></div><div><dt>E-mail</dt><dd>${esc(p.email)||'—'}</dd></div>
-    <div><dt>Contato de emergência</dt><dd>${esc(p.emerg)||'—'}</dd></div><div><dt>Responsável legal</dt><dd>${esc(p.resp)||(minor?'<span style="color:var(--bad)">Obrigatório para menor de idade</span>':'Não se aplica')}</dd></div>
+    <div><dt>Contato de emergência</dt><dd>${esc([p.emerg,p.emergTel].filter(Boolean).join(' · '))||'—'}</dd></div><div><dt>Responsável legal</dt><dd>${esc(p.resp)||(minor?'<span style="color:var(--bad)">Obrigatório para menor de idade</span>':'Não se aplica')}</dd></div>
    </dl></section>
   <section class="panel"><h2>Documentos e consentimentos</h2><div class="doclist">${DOCS.filter(([k])=>k!=='resp'||minor||p.resp).map(([k,l])=>{const v=p.docs?.[k];return `<div class="docrow"><span style="flex:1;min-width:0">${l}</span>${v?`<span class="pill finalizado">Assinado em ${fmtD(new Date(v))}</span><button class="btn sm ghost" data-act="docToggle" data-k="${k}">Desfazer</button>`:`<span class="pill rascunho">Pendente</span><button class="btn sm" data-act="docToggle" data-k="${k}">Registrar assinatura</button>`}</div>`}).join('')}</div>
    <p class="hint">Na fase 2, o paciente assina pelo portal. Aqui a psicóloga registra assinaturas colhidas presencialmente.</p></section>
@@ -1592,12 +1592,12 @@ ACT.docToggle=d=>{const p=getP(ui.pid);p.docs=p.docs||{};const on=!p.docs[d.k];p
 ACT.newPatient=()=>openPatientForm();
 ACT.editPatient=d=>openPatientForm(d.pid);
 function openPatientForm(id,pre={},after){
-  const p=id?getP(id):{nome:'',social:'',nasc:'',tel:'',email:'',emerg:'',resp:'',sit:'ativo',...pre};
+  const p=id?getP(id):{nome:'',social:'',nasc:'',tel:'',email:'',emerg:'',emergTel:'',resp:'',sit:'ativo',...pre};
   modal(id?'Editar cadastro':'Novo paciente',`<form id="f-pt" class="form" novalidate>
    <div class="row2"><div class="field"><label for="pf-nome">Nome completo</label><input id="pf-nome" value="${esc(p.nome)}" required></div><div class="field"><label for="pf-social">Nome social</label><input id="pf-social" value="${esc(p.social)}" placeholder="Usado em toda a interface"></div></div>
    <div class="row3"><div class="field"><label for="pf-nasc">Nascimento</label><input id="pf-nasc" type="date" value="${p.nasc}"></div><div class="field"><label for="pf-tel">Telefone</label><input id="pf-tel" value="${esc(p.tel)}"></div><div class="field"><label for="pf-sit">Situação</label><select id="pf-sit">${Object.entries(SIT).map(([k,v])=>`<option value="${k}" ${p.sit===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
    <div class="field"><label for="pf-email">E-mail</label><input id="pf-email" type="email" value="${esc(p.email)}"></div>
-   <div class="field"><label for="pf-emerg">Contato de emergência</label><input id="pf-emerg" value="${esc(p.emerg)}" placeholder="Nome, vínculo e telefone"></div>
+   <div class="row2"><div class="field"><label for="pf-emerg">Nome do contato de emergência</label><input id="pf-emerg" value="${esc(p.emerg)}" placeholder="Nome e vínculo (ex.: Ana Lima, irmã)"></div><div class="field"><label for="pf-emergTel">Telefone do contato</label><input id="pf-emergTel" type="tel" inputmode="tel" value="${esc(p.emergTel||'')}" placeholder="(00) 00000-0000"></div></div>
    <div class="field"><label for="pf-resp">Responsável legal</label><input id="pf-resp" value="${esc(p.resp)}" placeholder="Obrigatório para menores de 18 anos"></div>
    <p class="hint">Use apenas dados fictícios nesta demonstração.</p>
    <p class="form-err" id="pf-err" hidden></p>
@@ -1606,7 +1606,7 @@ function openPatientForm(id,pre={},after){
     if(!v('nome')){err.textContent='Informe o nome completo.';err.hidden=false;return}
     if(!v('nasc')){err.textContent='Informe a data de nascimento.';err.hidden=false;return}
     if(age(v('nasc'))<18&&!v('resp')){err.textContent='Paciente menor de idade: informe o responsável legal.';err.hidden=false;return}
-    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:v('tel'),email:v('email'),emerg:v('emerg'),resp:v('resp'),sit:$('#pf-sit').value};
+    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:v('tel'),email:v('email'),emerg:v('emerg'),emergTel:v('emergTel'),resp:v('resp'),sit:$('#pf-sit').value};
     if(id){Object.assign(getP(id),rec);audit('Cadastro atualizado',id)}
     else{const np={id:uid(),...rec,created:Date.now(),docs:{}};S.patients.push(np);ui.pid=np.id;ui.ptab='cadastro';audit('Paciente cadastrado',np.id)}
     save();after&&after();closeModal();toast('Cadastro salvo');if(current!=='pacientes')go('pacientes');else renderPacientes()};
@@ -1950,6 +1950,9 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.5',date:'27/12/2026',title:'Convite no formato de agenda e telefone do contato de emergência',items:[
+  ['melhoria','Contato de emergência','No cadastro do paciente, o contato de emergência tem agora dois campos: nome do contato e telefone do contato. O que já estava cadastrado continua no campo do nome.'],
+  ['melhoria','Convite do paciente','O convite enviado por WhatsApp ou e-mail traz o nome do paciente, o dia, a hora de início e de fim, o fuso horário e o link da sessão. A prévia do link mostra a logomarca, ZOEVITA e Karina Ximenes, Psicóloga.']]},
  {v:'5.7.4',date:'27/12/2026',title:'Mais fundos de escritório com estantes',items:[
   ['melhoria','Escritórios com estantes de livros','Cinco fotos novas no começo da galeria: Estantes em arco, Estante preta com mesa, Estante iluminada, Sala de leitura e Estante azul.']]},
  {v:'5.7.3',date:'27/12/2026',title:'Leveza na sessão e 30 fundos reais',items:[
@@ -2442,10 +2445,17 @@ function appBase(){const u=(S.prefs.tele&&S.prefs.tele.url)||'';if(/^https:\/\/\
 function teleLink(a){if(!a.room){a.room=roomId();save()}return `${appBase()}?sala=${a.room}`}
 const onlyDigits=t=>String(t||'').replace(/\D/g,'');
 function waPhone(t){let d=onlyDigits(t);if(!d)return'';if(d.length<=11)d='55'+d.replace(/^0+/,'');return d}
-function inviteText(a){const s=P(a.start);const nm0=apptName(a);const nm=nm0==='Convidado'?'':' '+nm0.split(' ')[0];const pr=profile();
-  return a.adhoc?`Olá${nm}! Este é o link da sua teleconsulta com ${pr.name}:\n${teleLink(a)}\n\nToque no link na hora combinada. Funciona no celular ou no computador, sem instalar nada. Permita câmera e microfone quando o navegador pedir. Durante a sessão, a estimulação bilateral aparece na sua própria tela.`:`Olá${nm}! Sua teleconsulta com ${pr.name} está marcada para ${fmtD(s)} às ${fmtT(s)}.\n\nPara entrar, toque no link:\n${teleLink(a)}\n\nFunciona no celular ou no computador, sem instalar nada. Permita câmera e microfone quando o navegador pedir. Durante a sessão, a estimulação bilateral aparece na sua própria tela.`}
+/* v5.7.5 — convite no formato de agenda: a prévia do link mostra a logomarca, ZOEVITA e Karina Ximenes, Psicóloga; o texto traz os dados da sessão. */
+function tzLabel(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}const city=(tz.split('/').pop()||'').replace(/_/g,' ');
+  const br={'Recife':1,'Fortaleza':1,'Sao Paulo':'São Paulo','Bahia':'Salvador','Belem':'Belém','Maceio':'Maceió','Araguaina':'Araguaína','Santarem':'Santarém'};
+  if(br[city])return `Horário de Brasília - ${br[city]===1?city:br[city]}`;return city||'Horário de Brasília'}
+function inviteDay(d){let t='';try{t=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){t=fmtD(d)}return t.charAt(0).toUpperCase()+t.slice(1)}
+function inviteText(a,head){const s=a.adhoc?new Date():P(a.start);const nm=apptName(a);const pr=profile();const e=new Date(s.getTime()+(Number(a.dur)||50)*60000);
+  const lines=[];if(head)lines.push(`ZOEVITA · ${pr.name}, Psicóloga`,'');if(nm&&nm!=='Convidado')lines.push(nm);
+  lines.push(a.adhoc?`${inviteDay(s)} · agora`:`${inviteDay(s)} · ${fmtT(s)} – ${fmtT(e)}`);
+  lines.push(`Fuso horário: ${tzLabel()}`,'Teleconsulta ZOEVITA: como entrar',`Link da sessão: ${teleLink(a)}`);return lines.join('\n')}
 function waLink(a){const p=getP(a.pid);const ph=waPhone(p&&p.tel);return `https://wa.me/${ph}?text=${encodeURIComponent(inviteText(a))}`}
-function mailLink(a){const p=getP(a.pid);const s=P(a.start);return `mailto:${encodeURIComponent((p&&p.email)||'')}?subject=${encodeURIComponent(a.adhoc?`Teleconsulta · ${profile().name}`:`Teleconsulta ${fmtD(s)} às ${fmtT(s)} · ${profile().name}`)}&body=${encodeURIComponent(inviteText(a))}`}
+function mailLink(a){const p=getP(a.pid);const s=P(a.start);return `mailto:${encodeURIComponent((p&&p.email)||'')}?subject=${encodeURIComponent(a.adhoc?`Teleconsulta · ${profile().name}`:`Teleconsulta ${fmtD(s)} às ${fmtT(s)} · ${profile().name}`)}&body=${encodeURIComponent(inviteText(a,true))}`}
 function inviteHtml(a){return `<div class="invite"><b>Convite do paciente</b><div class="row"><input readonly value="${esc(teleLink(a))}" aria-label="Link do paciente"><button type="button" class="btn sm" data-act="copyLink" data-id="${a.id}">Copiar</button></div><div class="row"><a class="btn sm wa" href="${esc(waLink(a))}" target="_blank" rel="noopener" data-act="inviteSent" data-nav="1" data-via="WhatsApp" data-id="${a.id}">Enviar por WhatsApp</a><a class="btn sm" href="${esc(mailLink(a))}" data-act="inviteSent" data-nav="1" data-via="e-mail" data-id="${a.id}">Enviar por e-mail</a></div><span class="hint" style="margin:0">O paciente toca no link e entra direto na sala, sem instalar nada.</span></div>`}
 ACT.inviteSent=d=>{const a=S.appts.find(x=>x.id===d.id);if(a){a.invited=Date.now();audit(`Convite da teleconsulta enviado por ${d.via}`,a.pid);save()}};
 ACT.inviteOpen=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;modal('Enviar convite',inviteHtml(a)+'<div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Fechar</button></div>')};
@@ -2534,7 +2544,7 @@ async function docPDF(d){try{await loadLib('jspdf')}catch(e){toast('Não foi pos
   return pdf}
 ACT.docPdf=async()=>{if(!curDoc)return;const pdf=await docPDF(curDoc);if(!pdf)return;try{const nm=`${slug(curDoc.file||curDoc.title)}.pdf`;if(isNative()){await saveFile(nm,pdf.output('blob'));return}pdf.save(nm);toast('PDF gerado')}catch(e){toast('O navegador bloqueou o download. Use o arquivo HTML salvo no computador.')}};
 ACT.docPrint=()=>{if(isNative()){toast('No menu que vai abrir, escolha Imprimir');ACT.docPdf();return}try{window.print()}catch(e){}};
-function pInfoKV(p){return[['Nome completo',p.nome],['Nome social',p.social],['Data de nascimento',p.nasc?`${fmtK(p.nasc)} (${age(p.nasc)} anos)`:''],['Telefone',p.tel],['E-mail',p.email],['Contato de emergência',p.emerg],['Responsável legal',p.resp],['Situação',SIT[p.sit]],['Início do acompanhamento',fmtD(new Date(p.created))]]}
+function pInfoKV(p){return[['Nome completo',p.nome],['Nome social',p.social],['Data de nascimento',p.nasc?`${fmtK(p.nasc)} (${age(p.nasc)} anos)`:''],['Telefone',p.tel],['E-mail',p.email],['Contato de emergência',p.emerg],['Telefone do contato de emergência',p.emergTel],['Responsável legal',p.resp],['Situação',SIT[p.sit]],['Início do acompanhamento',fmtD(new Date(p.created))]]}
 const demoB=x=>x&&x.demo?[{demo:1}]:[];
 const apptTableRows=l=>l.map(a=>{const s=P(a.start);const t=S.tele.find(x=>x.apptId===a.id);return[fmtD(s),fmtT(s),a.mod==='online'?'Teleconsulta':'Presencial',t?`${t.durMin} min (realizada)`:`${a.dur} min`,STATUS[a.status]]});
 function emdrKV(r){return[['Alvo terapêutico',r.alvo],['Cognição negativa',r.cn],['Cognição positiva',r.cp],['VOC',r.voc?r.voc+' / 7':''],['SUD inicial',r.sudi!==''?r.sudi+' / 10':''],['SUD final',r.sudf!==''?r.sudf+' / 10':''],['Emoções associadas',r.emo],['Sensações corporais',r.sens],['Observações sobre o processamento',r.obs],['Intervenções realizadas',r.int],['Evolução e planejamento',r.plano],['Sets de estimulação',r.sets&&r.sets.length?`${r.sets.length} sets · ${r.sets.reduce((s,x)=>s+x.passes,0)} passagens`:''],['Situação',r.status==='rascunho'?'Rascunho':'Finalizado'],['Autoria',`${r.author}${r.crp?' · '+r.crp:''}`]]}
