@@ -1111,7 +1111,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7';
+const APP_VERSION='5.8';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1928,6 +1928,11 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.8',date:'27/12/2026',title:'Servidor seguro para os prontuários',items:[
+  ['seguranca','Prontuários guardados no servidor seguro','Em Personalizar › Servidor seguro, a psicóloga cria a conta com e-mail, senha e CRP. Os dados são cifrados no próprio aparelho (AES-256) antes de sair dele: o servidor guarda só dados ilegíveis, e só a senha dela abre os prontuários.'],
+  ['novo','Cópias automáticas no servidor','O servidor guarda as últimas 30 versões, uma cópia por dia dos últimos 30 dias e uma por mês do último ano. Restaurar uma cópia não apaga a versão atual.'],
+  ['novo','Mesmo cadastro no celular e no computador','Entrando com o mesmo e-mail e senha, os aparelhos ficam iguais sozinhos. Se os dois forem alterados ao mesmo tempo, o app pergunta qual versão manter.'],
+  ['seguranca','Código de recuperação e acesso só da psicóloga','Ao criar a conta, aparece um código de recuperação para o caso de esquecer a senha. Só a conta da psicóloga responsável, com CRP, abre os prontuários e as cópias.']]},
  {v:'5.7',date:'27/12/2026',title:'Fundo da câmera e transcrição das duas vozes',items:[
   ['novo','Fundo da câmera na teleconsulta','Botão Fundo na barra da reunião: desfoque leve ou forte, 12 fundos prontos (escritório, consultório, sala, biblioteca, empresarial e outros) ou uma imagem sua. O recorte é feito no próprio aparelho, e a escolha vale para as próximas sessões.'],
   ['melhoria','Transcrição da psicóloga e do paciente','No Chrome ou Edge atualizados, as duas vozes são transcritas no computador da psicóloga, separadas em Psicóloga e Paciente, qualquer que seja o aparelho do paciente. Nos demais casos, a voz do paciente é transcrita no aparelho dele, e o painel mostra se está funcionando.'],

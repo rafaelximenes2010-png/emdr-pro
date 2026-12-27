@@ -34,10 +34,10 @@ Depois de alterar o `index.html` na raiz, envie para o `main`: o GitHub copia o 
 - **Anotações**, **Atualizações** e **Personalizar** (módulos visíveis, perfis e permissões, cópia de segurança, dados de demonstração).
 
 ## Dados e privacidade
-- Os dados ficam **somente no aparelho** em que o app é usado (armazenamento do navegador). Nada é enviado para este repositório nem para o GitHub.
-- Celular e computador **não sincronizam sozinhos**: use *Personalizar → Cópia de segurança* para levar os dados de um aparelho para o outro.
+- Os dados ficam no aparelho, cifrados. Nada é enviado para este repositório nem para o GitHub.
+- Com o **servidor seguro** ligado (*Personalizar → Servidor seguro*), os dados também vão para o servidor, cifrados no aparelho antes de sair (só a senha da psicóloga abre), com cópias automáticas e o mesmo cadastro no celular e no computador. Detalhes em `servidor/LEIA-ME.md`.
 - O app vem com **dados de demonstração** fictícios, que podem ser apagados em um clique.
-- Para atender pacientes reais, ainda é necessária a versão com servidor seguro (login individual com dois fatores, criptografia, backup automático e auditoria no servidor) e a validação de LGPD e das normas do CFP.
+- Para atender pacientes reais, falta ainda a validação de LGPD e das normas do CFP (Central de Privacidade).
 
 ## Publicar uma nova versão
 1. Substitua o `index.html`.
