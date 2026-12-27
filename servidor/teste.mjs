@@ -41,18 +41,20 @@ const vk = await ZVC.newVaultKey();
 const setup = { email: EMAIL, name: "Teste", salt, iter: ZVC.ITER, auth: d.auth, wrappedPw: await ZVC.wrap(vk, d.kek), recSalt, recAuth: rc.auth, wrappedRec: await ZVC.wrap(vk, rc.kek) };
 r = await call("/api/setup", { json: { ...setup, setup: "errado" }, auth: false }); assert.equal(r.status, 403); step("convite errado é recusado");
 r = await call("/api/setup", { json: { ...setup, setup: SETUP, iter: 1000 }, auth: false }); assert.equal(r.status, 400); step("parâmetros de senha fracos são recusados");
+r = await call("/api/setup", { json: { ...setup, setup: SETUP }, auth: false }); assert.equal(r.status, 400); step("conta sem CRP é recusada");
+setup.crp = "CRP 00/00000";
 r = await call("/api/setup", { json: { ...setup, setup: SETUP }, auth: false });
 if (r.status === 409) { console.log("(já existe conta neste banco: rode com um banco limpo)"); process.exit(2); }
-assert.equal(r.status, 200, JSON.stringify(r.data)); token = r.data.token; step("conta criada");
+assert.equal(r.status, 200, JSON.stringify(r.data)); token = r.data.token; assert.equal(r.data.user.role, "psicologa"); step("conta da psicóloga criada, com CRP");
 r = await call("/api/setup", { json: { ...setup, email: "outra@exemplo.com", setup: SETUP }, auth: false }); assert.equal(r.status, 409); step("só uma conta pode ser criada com o convite");
 
 // 3. sem 2º fator, nada de prontuário
-r = await call("/api/vault"); assert.equal(r.status, 403); assert.equal(r.data.need2faSetup, true); step("sem 2º fator o servidor não entrega o cofre");
+r = await call("/api/vault"); assert.equal(r.status, 200); step("cofre disponível só com e-mail e senha (sem app autenticador)");
 
-// 4. ligar 2º fator
+// 4. 2º fator: recurso opcional do servidor (o app não oferece hoje); testado para não quebrar
 r = await call("/api/2fa/start", { method: "POST" }); assert.equal(r.status, 200); const SECRET = r.data.secret; assert.match(r.data.uri, /^otpauth:\/\/totp\//);
 r = await call("/api/2fa/confirm", { json: { code: "000000" } }); assert.equal(r.status, 400); step("código errado do autenticador é recusado");
-r = await call("/api/2fa/confirm", { json: { code: totp(SECRET) } }); assert.equal(r.status, 200); step("2º fator ligado");
+r = await call("/api/2fa/confirm", { json: { code: totp(SECRET) } }); assert.equal(r.status, 200); step("2º fator opcional funciona se um dia for ligado");
 
 // 5. enviar cofre cifrado
 const sealed = await ZVC.seal(vk, S);
@@ -112,7 +114,7 @@ r = await call("/api/recover", { json: { email: EMAIL, recAuth: rr.auth, step: "
 const vkr = await ZVC.unwrap(r.data.wrappedRec, rr.kek, true);
 const PW3 = "terceira frase de teste 2028", salt3 = ZVC.newSalt(), d3 = await ZVC.fromPassword(PW3, salt3, ZVC.ITER);
 r = await call("/api/recover", { json: { email: EMAIL, recAuth: rr.auth, salt: salt3, iter: ZVC.ITER, auth: d3.auth, wrappedPw: await ZVC.wrap(vkr, d3.kek) }, auth: false }); assert.equal(r.status, 200); token = r.data.token;
-r = await call("/api/vault"); assert.equal(r.status, 403); step("recuperação: nova senha, 2º fator precisa ser ligado de novo");
+r = await call("/api/vault"); assert.equal(r.status, 200); step("recuperação: nova senha funciona (e desliga o 2º fator, se houver)");
 r = await call("/api/2fa/start", { method: "POST" }); const SECRET2 = r.data.secret; r = await call("/api/2fa/confirm", { json: { code: totp(SECRET2) } }); assert.equal(r.status, 200);
 r = await call("/api/vault/data"); assert.deepEqual(await ZVC.open(vkr, r.data), big); step("depois da recuperação os prontuários abrem com a nova senha");
 const old = await call("/api/login", { json: { email: EMAIL, auth: d2.auth, code: totp(SECRET2, 1) }, auth: false }); assert.equal(old.status, 401); step("senha antiga deixa de funcionar");

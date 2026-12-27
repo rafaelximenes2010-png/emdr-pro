@@ -18,8 +18,8 @@ Guarda os prontuários fora do aparelho, sem que o servidor consiga lê-los.
 - `worker.js`: Cloudflare Worker (API em `/api/*`).
 - `schema.sql`: tabelas do banco D1.
 - `../lib/servidor.js`: parte do app (login, criptografia, envio e conflitos entre aparelhos).
-- `teste.mjs`: 30 verificações do servidor (`npx wrangler dev` e depois `node servidor/teste.mjs`).
-- `teste-telas.mjs`: 23 verificações das telas em dois aparelhos simulados (computador e celular).
+- `teste.mjs`: 31 verificações do servidor (`npx wrangler dev` e depois `node servidor/teste.mjs`).
+- `teste-telas.mjs`: 22 verificações das telas em dois aparelhos simulados (computador e celular).
 
 ## Variáveis do Worker (Secrets)
 `PEPPER` (texto aleatório longo), `TOTP_KEY` (32 bytes em base64), `SETUP_CODE` (convite para criar a conta), `ORIGINS` (endereços do app, separados por vírgula). Banco D1 ligado como `DB`. Gatilho cron `0 6 * * *`.

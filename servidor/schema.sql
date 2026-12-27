@@ -6,6 +6,8 @@ CREATE TABLE IF NOT EXISTS users (
   id            TEXT PRIMARY KEY,
   email         TEXT NOT NULL UNIQUE,
   name          TEXT NOT NULL DEFAULT '',
+  role          TEXT NOT NULL DEFAULT 'psicologa', -- psicologa: única que abre prontuários e cópias; equipe (futuro): sem acesso a eles
+  crp           TEXT NOT NULL DEFAULT '',
   vault_id      TEXT NOT NULL,
   kdf_salt      TEXT NOT NULL,          -- sal público do PBKDF2 feito no aparelho
   kdf_iter      INTEGER NOT NULL,

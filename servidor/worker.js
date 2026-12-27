@@ -7,8 +7,12 @@
      - o cofre já cifrado, em versões, com cópias diárias e mensais;
      - a chave do cofre "embrulhada" (ilegível sem a senha);
      - um hash da chave de login (derivada no aparelho; a senha nunca sai dele);
-     - o segredo do 2º fator (TOTP), cifrado com a chave do servidor.
+     - o segredo do 2º fator (TOTP, opcional e hoje desligado no app), cifrado com a chave do servidor.
    Nem quem administra a conta Cloudflare consegue ler os prontuários.
+
+   Perfis: a conta criada pelo convite é a da psicóloga responsável (com CRP),
+   a única que lê e grava o cofre dos prontuários e suas cópias. Contas de
+   equipe (recepção, atendimento), quando existirem, não têm acesso a eles.
 
    Variáveis (Settings › Variables, todas como Secret):
      PEPPER      texto aleatório longo (pimenta dos hashes)
@@ -123,7 +127,7 @@ async function auth(env, req) {
   const m = /^Bearer ([A-Za-z0-9_-]{20,100})$/.exec(req.headers.get("authorization") || "");
   if (!m) throw new HttpError(401, "Entre na sua conta.");
   const th = await sha256hex(m[1]), t = now();
-  const s = await env.DB.prepare("SELECT s.*, u.vault_id, u.email, u.name, u.totp_on FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?").bind(th).first();
+  const s = await env.DB.prepare("SELECT s.*, u.vault_id, u.email, u.name, u.role, u.totp_on FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?").bind(th).first();
   if (!s || s.expires < t || t - s.last_seen > SESSION_IDLE) { if (s) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(th).run(); throw new HttpError(401, "Sua sessão terminou. Entre de novo."); }
   if (t - s.last_seen > 60e3) await env.DB.prepare("UPDATE sessions SET last_seen=? WHERE token_hash=?").bind(t, th).run();
   return { ...s, token_hash: th };
@@ -175,17 +179,18 @@ async function route(req, env, url) {
     const has = await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first();
     if (has && has.n) throw new HttpError(409, "A conta já foi criada. Entre com o e-mail e a senha.");
     if (!okEmail(email)) throw new HttpError(400, "E-mail inválido.");
+    const crp = String(j.crp || "").trim().slice(0, 40); if (!/\d/.test(crp)) throw new HttpError(400, "Informe o CRP da psicóloga responsável.");
     needKeys(j, ["salt", "auth", "wrappedPw", "recSalt", "recAuth", "wrappedRec"]);
     const iter = Math.floor(+j.iter); if (!(iter >= MIN_ITER && iter <= 5e6)) throw new HttpError(400, "Parâmetros de senha fracos.");
     const uid = crypto.randomUUID(), vid = crypto.randomUUID(), t = now();
     await env.DB.batch([
       env.DB.prepare("INSERT INTO vaults (id,version,updated) VALUES (?,0,?)").bind(vid, t),
-      env.DB.prepare("INSERT INTO users (id,email,name,vault_id,kdf_salt,kdf_iter,auth_hash,wrapped_pw,rec_salt,rec_hash,wrapped_rec,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-        .bind(uid, email, String(j.name || "").slice(0, 120), vid, j.salt, iter, await authHash(env, j.auth), j.wrappedPw, j.recSalt, await authHash(env, j.recAuth), j.wrappedRec, t, t)
+      env.DB.prepare("INSERT INTO users (id,email,name,role,crp,vault_id,kdf_salt,kdf_iter,auth_hash,wrapped_pw,rec_salt,rec_hash,wrapped_rec,created,updated) VALUES (?,?,?,'psicologa',?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(uid, email, String(j.name || "").slice(0, 120), crp, vid, j.salt, iter, await authHash(env, j.auth), j.wrappedPw, j.recSalt, await authHash(env, j.recAuth), j.wrappedRec, t, t)
     ]);
     await log(env, req, uid, "Conta criada");
     const token = await newSession(env, req, uid);
-    return json(req, env, { token, user: { email, name: j.name || "", totp: false }, vault: { version: 0 } });
+    return json(req, env, { token, user: { email, name: j.name || "", role: "psicologa", crp, totp: false }, vault: { version: 0 } });
   }
 
   /* Parâmetros para o aparelho derivar a chave (não revela se o e-mail existe) */
@@ -215,7 +220,7 @@ async function route(req, env, url) {
     await env.DB.prepare("UPDATE users SET fails=0, locked_until=0 WHERE id=?").bind(u.id).run();
     const token = await newSession(env, req, u.id); await log(env, req, u.id, "Entrada na conta");
     const v = await vaultMeta(env, u.vault_id);
-    return json(req, env, { token, user: { email: u.email, name: u.name, totp: !!u.totp_on }, wrappedPw: u.wrapped_pw, vault: v });
+    return json(req, env, { token, user: { email: u.email, name: u.name, role: u.role, crp: u.crp, totp: !!u.totp_on }, wrappedPw: u.wrapped_pw, vault: v });
   }
 
   /* Recuperar acesso com o código de recuperação: define nova senha e desliga o 2º fator */
@@ -233,16 +238,16 @@ async function route(req, env, url) {
     ]);
     await log(env, req, u.id, "Acesso recuperado com o código; nova senha; 2º fator desligado; todos os aparelhos desconectados");
     const token = await newSession(env, req, u.id);
-    return json(req, env, { token, user: { email: u.email, name: u.name, totp: false }, vault: await vaultMeta(env, u.vault_id) });
+    return json(req, env, { token, user: { email: u.email, name: u.name, role: u.role, crp: u.crp, totp: false }, vault: await vaultMeta(env, u.vault_id) });
   }
 
   /* daqui em diante, só com sessão */
   const s = await auth(env, req);
 
   if (p === "/api/me" && M === "GET") {
-    const u = await env.DB.prepare("SELECT email, name, totp_on, wrapped_pw FROM users WHERE id=?").bind(s.user_id).first();
+    const u = await env.DB.prepare("SELECT email, name, role, crp, totp_on, wrapped_pw FROM users WHERE id=?").bind(s.user_id).first();
     const ss = await env.DB.prepare("SELECT device, created, last_seen, token_hash FROM sessions WHERE user_id=? ORDER BY last_seen DESC").bind(s.user_id).all();
-    return json(req, env, { user: { email: u.email, name: u.name, totp: !!u.totp_on }, wrappedPw: u.wrapped_pw, vault: await vaultMeta(env, s.vault_id),
+    return json(req, env, { user: { email: u.email, name: u.name, role: u.role, crp: u.crp, totp: !!u.totp_on }, wrappedPw: u.role === "psicologa" ? u.wrapped_pw : null, vault: u.role === "psicologa" ? await vaultMeta(env, s.vault_id) : null,
       sessions: ss.results.map(x => ({ device: x.device, created: x.created, last: x.last_seen, me: x.token_hash === s.token_hash })) });
   }
   if (p === "/api/logout" && M === "POST") { await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(s.token_hash).run(); await log(env, req, s.user_id, "Saída da conta"); return json(req, env, { ok: true }); }
@@ -280,8 +285,8 @@ async function route(req, env, url) {
     await log(env, req, u.id, "Senha trocada; outros aparelhos desconectados"); return json(req, env, { ok: true });
   }
 
-  /* Sem o 2º fator ligado, o servidor não entrega nem recebe prontuários */
-  if (!s.totp_on && (p.startsWith("/api/vault") || p.startsWith("/api/snapshots"))) throw new HttpError(403, "Ligue o 2º fator (aplicativo autenticador) para usar o servidor.", { need2faSetup: true });
+  /* Prontuários e cópias: só a psicóloga responsável */
+  if ((p.startsWith("/api/vault") || p.startsWith("/api/snapshots")) && s.role !== "psicologa") { await log(env, req, s.user_id, "Acesso negado a prontuários (perfil sem CRP)"); throw new HttpError(403, "Somente a psicóloga responsável acessa os prontuários e as cópias."); }
 
   /* Cofre: ler o estado atual, baixar e enviar (com controle de versão) */
   if (p === "/api/vault" && M === "GET") return json(req, env, { vault: await vaultMeta(env, s.vault_id) });
