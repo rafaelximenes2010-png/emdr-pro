@@ -481,7 +481,7 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 .pt-mode.pj-present .pt-stage{background:transparent}
 .pt-mode.pj-present .pt-head,.pt-mode.pj-present .pt-bar,.pt-mode.pj-present #pt-local,.pt-mode.pj-present #pt-msg{visibility:hidden}
 .pt-mode.pj-present #pt-remote{position:fixed;z-index:305;inset:auto auto calc(16px + env(safe-area-inset-bottom,0px)) 16px;width:28vw;max-width:220px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.5);pointer-events:auto}
-.pt-mode.pj-present.hide-psi #pt-remote{display:none}
+.pt-mode.pj-present.hide-psi #pt-remote,.pt-mode.pj-present.psi-cam-off #pt-remote,.pt-mode.pj-running.hide-psi #pt-remote,.pt-mode.pj-running.psi-cam-off #pt-remote,.pt-mode.pt-screen.hide-psi.pj-running .pt-stage #pt-remote{display:none!important}
 .pt-mode.pj-present .pt-stop,.pt-mode.pj-present .pt-pause{pointer-events:auto}
 /* v3.2 — Compartilhar tela | EMDR na sala */
 .room-grid{display:grid;gap:16px;align-items:start}
@@ -507,7 +507,7 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 .emdr-read .v{font-family:var(--f-mono);font-size:1.05rem;font-variant-numeric:tabular-nums}
 .emdr-read .l{font-size:.68rem;color:var(--muted);font-weight:600}
 .seg.full{display:flex}.seg.full button{flex:1}
-.pt-pause{display:none;position:fixed;z-index:306;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(20,24,18,.72);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:12px 22px;font-weight:700;pointer-events:auto}
+.pt-pause{display:none;position:fixed;z-index:306;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:rgba(20,24,18,.72);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:12px 22px;font-weight:700;pointer-events:auto}
 .pt-mode.pj-running .pt-pause{display:block}
 @media (max-width:560px){.emdr-read{grid-template-columns:repeat(2,minmax(0,1fr))}.emdr-read div:nth-child(2){border-right:0}.emdr-read div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 /* v3.1 — sala de teleconsulta própria (vídeo + estimulação + transcrição) */
@@ -1110,7 +1110,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7';
+const APP_VERSION='5.7.1';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1927,6 +1927,10 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.1',date:'27/12/2026',title:'Ajustes da teleconsulta depois do teste',items:[
+  ['correcao','Vídeo da psicóloga fechado','Com a câmera desligada ou com Mostrar meu vídeo desmarcado, a tela do paciente não mostra mais a moldura vazia durante a estimulação.'],
+  ['melhoria','Pedir pausa no canto','O botão Pedir pausa do paciente fica no canto inferior direito, fora do caminho do estímulo.'],
+  ['melhoria','Fundos da câmera','Os fundos desenhados saíram. Ficam o desfoque, os tons lisos e as imagens próprias, enquanto entram as fotos reais.']]},
  {v:'5.7',date:'27/12/2026',title:'Fundo da câmera e transcrição das duas vozes',items:[
   ['novo','Fundo da câmera na teleconsulta','Botão Fundo na barra da reunião: desfoque leve ou forte, 12 fundos prontos (escritório, consultório, sala, biblioteca, empresarial e outros) ou uma imagem sua. O recorte é feito no próprio aparelho, e a escolha vale para as próximas sessões.'],
   ['melhoria','Transcrição da psicóloga e do paciente','No Chrome ou Edge atualizados, as duas vozes são transcritas no computador da psicóloga, separadas em Psicóloga e Paciente, qualquer que seja o aparelho do paciente. Nos demais casos, a voz do paciente é transcrita no aparelho dele, e o painel mostra se está funcionando.'],
@@ -2869,7 +2873,7 @@ async function rtcHost(room,force){if(!room)return;if(!force&&(RTC.pendingHost==
   pr.on('open',()=>{RTC.tries=0;rtcState(RTC.conn&&RTC.conn.open?'on':'wait')});
   pr.on('call',c=>{if(!RTC.admitted){try{c.close()}catch(e){}return}try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=c;c.answer(RTC.local||silentStream());c.on('stream',st=>{RTC.remote=st;rtcUi()});c.on('close',()=>{if(RTC.call===c){RTC.remote=null;rtcUi()}})});
   pr.on('connection',c=>{try{RTC.conn&&RTC.conn!==c&&RTC.conn.close()}catch(e){}RTC.conn=c;RTC.admitted=false;
-    c.on('open',()=>{rtcState('on');send({type:'cfg',cfg:S.cfg});if(TR.on)trxTellPatient();const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente entrou na sala de teleconsulta',a&&a.pid);toast('O paciente entrou na sala')});
+    c.on('open',()=>{rtcState('on');send({type:'cfg',cfg:S.cfg});send({type:'cam',on:RTC.cam&&!!(RTC.local&&RTC.local.getVideoTracks().length)});if(TR.on)trxTellPatient();const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente entrou na sala de teleconsulta',a&&a.pid);toast('O paciente entrou na sala')});
     c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;PJC.ts=0;PJC.st=null;RTC.rtt=null;rtcState('wait')}})});
   pr.on('disconnected',()=>{if(RTC.role==='psi'){try{pr.reconnect()}catch(e){}}});
   pr.on('error',e=>{if(e&&e.type==='unavailable-id'&&RTC.tries++<10){rtcState('start','Reabrindo a sala…');setTimeout(()=>{if(RTC.role==='psi'&&RTC.room===room)rtcHost(room,true)},3000)}else if(e&&e.type!=='peer-unavailable')rtcState('err','A sala caiu ('+(e.type||'erro')+'). Toque em Reabrir a sala.')})}
@@ -2882,7 +2886,7 @@ async function rtcJoin(room){try{await loadLib('peer')}catch(e){ptState('err','N
 function rtcDial(){if(RTC.role!=='pac'||!RTC.peer||RTC.peer.destroyed)return;if(RTC.conn&&RTC.conn.open)return;const id=hostId(RTC.room);
   const c=RTC.peer.connect(id,{reliable:true});c.on('open',()=>{RTC.conn=c;ptState('lobby');send({type:'hello',w:innerWidth,h:innerHeight,name:ptName()})});
   c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;RTC.remote=null;try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=null;if(PJ.running)pjFinish('conexão perdida');if(RTC.role==='pac'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,3000)}}})}
-function rtcToggle(kind){if(!RTC.local)return;const tr=kind==='mic'?RTC.local.getAudioTracks():RTC.local.getVideoTracks();RTC[kind]=!RTC[kind];tr.forEach(t=>t.enabled=RTC[kind]);if(kind==='cam'&&BG.raw)BG.raw.enabled=RTC.cam;if(PATIENT){RTC.state==='pre'?ptPre():ptBar()}else meetRender()}
+function rtcToggle(kind){if(!RTC.local)return;const tr=kind==='mic'?RTC.local.getAudioTracks():RTC.local.getVideoTracks();RTC[kind]=!RTC[kind];tr.forEach(t=>t.enabled=RTC[kind]);if(kind==='cam'&&!PATIENT)send({type:'cam',on:RTC.cam});if(kind==='cam'&&BG.raw)BG.raw.enabled=RTC.cam;if(PATIENT){RTC.state==='pre'?ptPre():ptBar()}else meetRender()}
 ACT.rtcMic=()=>rtcToggle('mic');ACT.rtcCam=()=>rtcToggle('cam');
 ACT.rtcReopen=()=>{if(S.teleLive){const a=S.appts.find(x=>x.id===S.teleLive.apptId);if(a){teleLink(a);RTC.pendingHost=null;rtcHost(a.room,true)}}};
 ACT.consentReq=()=>{if(!(RTC.conn&&RTC.conn.open)){toast('O paciente ainda não está na sala');return}send({type:'consent-req'});toast('Pedido de autorização enviado ao paciente')};
@@ -3090,13 +3094,11 @@ ACT.devClose=()=>{meterStop();closeModal()};
 /* --- v5.7: fundo da câmera (desfoque, fundos prontos e imagem própria), como no Teams ---
    O recorte da pessoa é feito no próprio aparelho (MediaPipe, em lib/mediapipe). Nenhuma imagem sai do aparelho. */
 const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfoque leve',blur:7},{id:'blur2',n:'Desfoque forte',blur:18},
- {id:'escritorio',n:'Escritório'},{id:'consultorio',n:'Consultório'},{id:'sala',n:'Sala de estar'},{id:'biblioteca',n:'Biblioteca'},
- {id:'empresarial',n:'Empresarial'},{id:'ripado',n:'Madeira'},{id:'tijolos',n:'Tijolos claros'},{id:'jardim',n:'Jardim'},
- {id:'montanhas',n:'Montanhas'},{id:'zoevita',n:'ZOEVITA'},{id:'neutro',n:'Neutro'},{id:'grafite',n:'Grafite'}];
+ {id:'neutro',n:'Neutro'},{id:'grafite',n:'Grafite'}];
 const BG={sel:'none',seg:null,segP:null,raw:null,out:null,vid:null,cv:null,g:null,mcv:null,mg:null,md:null,prev:null,img:null,imgId:null,tick:null,busy:false,lastT:-1,inv:0,err:''};
 const BG_KEY='zoevita.fundo',BG_MINE='zoevita.fundos.meus';
 function bgMine(){try{return JSON.parse(localStorage.getItem(BG_MINE)||'[]')}catch(e){return[]}}
-function bgSaved(){try{return localStorage.getItem(BG_KEY)||'none'}catch(e){return'none'}}
+function bgSaved(){let v='none';try{v=localStorage.getItem(BG_KEY)||'none'}catch(e){}return bgFind(v)?v:'none'}
 function bgFind(id){return BG_LIST.find(b=>b.id===id)||(bgMine().find(b=>b.id===id)?{id,n:'Minha imagem',mine:1}:null)}
 const bgOn=()=>BG.sel!=='none'&&!!BG.out;
 function bgSrc(id){const m=bgMine().find(b=>b.id===id);return m?m.data:`fundos/${id}.jpg`}
@@ -3222,6 +3224,7 @@ function ptMsg(m){
   if(m.type==='consent-req'){modal('Autorização',`<p style="margin-top:0">A psicóloga pede autorização para <b>gravar e transcrever</b> esta sessão, para o seu prontuário. A gravação fica guardada apenas com ela, em sigilo.</p><p class="hint">Você pode recusar sem nenhum prejuízo ao atendimento.</p><div class="form-actions"><button class="btn ghost" data-act="ptConsent" data-v="0">Não autorizo</button><span class="sp"></span><button class="btn primary" data-act="ptConsent" data-v="1">Autorizo</button></div>`)}
   else if(m.type==='tr-start'){if(!(RTC.consent||m.consent))return;ptTrGo()}
   else if(m.type==='tr-on')ptTrBanner(!!m.on);
+  else if(m.type==='cam')document.body.classList.toggle('psi-cam-off',m.on===false);
   else if(m.type==='tr-stop')ptTrStop();
   else if(m.type==='ping2')send({type:'pong2',t:m.t});
   else if(m.type==='admit'){if(RTC.call)return;ptState('on');const call=RTC.peer.call(hostId(RTC.room),RTC.local||silentStream());RTC.call=call;call.on('stream',st=>{RTC.remote=st;ptVideos()});call.on('close',()=>{RTC.remote=null;RTC.call=null;ptVideos()})}
