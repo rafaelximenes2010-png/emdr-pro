@@ -19,5 +19,21 @@ Recortadas para 16:9 e reduzidas para 1280x720.
 | biblioteca-classica.jpg | https://www.pexels.com/photo/34876158/ |
 | minimalista.jpg | https://www.pexels.com/photo/12285892/ |
 | coworking.jpg | https://www.pexels.com/photo/5825380/ |
+| escritorio-estante.jpg | https://www.pexels.com/photo/2883049/ |
+| escritorio-claro.jpg | https://www.pexels.com/photo/7534168/ |
+| escritorio-madeira.jpg | https://www.pexels.com/photo/39380256/ |
+| home-office-plantas.jpg | https://www.pexels.com/photo/34601332/ |
+| sala-escandinava.jpg | https://www.pexels.com/photo/9565782/ |
+| sala-branca.jpg | https://www.pexels.com/photo/37173313/ |
+| sala-poltrona.jpg | https://www.pexels.com/photo/19866421/ |
+| sala-aconchegante.jpg | https://www.pexels.com/photo/7836572/ |
+| sala-moderna.jpg | https://www.pexels.com/photo/41387393/ |
+| estante-livros.jpg | https://www.pexels.com/photo/298660/ |
+| janela-jardim.jpg | https://www.pexels.com/photo/30886973/ |
+| estufa.jpg | https://www.pexels.com/photo/5812888/ |
+| praia.jpg | https://www.pexels.com/photo/18169913/ |
+| lago-montanhas.jpg | https://www.pexels.com/photo/629167/ |
+| lago-floresta.jpg | https://www.pexels.com/photo/19404725/ |
+| montanhas.jpg | https://www.pexels.com/photo/15617527/ |
 
 neutro.jpg e grafite.jpg são tons lisos feitos para o app.
