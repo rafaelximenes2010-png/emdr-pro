@@ -1,0 +1,16 @@
+# ZOEVITA · servidor seguro. Para testes locais: npx wrangler dev (usa um D1 local).
+# Ambiente de teste na Cloudflare: Worker "zoevita-api-teste" + D1 "zoevita-teste".
+name = "zoevita-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zoevita"
+database_id = "local"
+
+[triggers]
+crons = ["0 6 * * *"]
+
+[vars]
+ORIGINS = "https://app.zoevita.net.br,capacitor://localhost,https://localhost,http://localhost:8787"

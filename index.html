@@ -1010,6 +1010,8 @@ body.zv-locked .app{visibility:hidden}
 </head>
 <body>
 <script src="legal/conteudo.js"></script>
+<script src="lib/qrcode.min.js"></script>
+<script src="lib/servidor.js"></script>
 <div class="app">
   <aside class="nav">
     <div class="brand">
@@ -1113,7 +1115,7 @@ let S;
 let ui={pid:null,ptab:'cadastro',agView:'semana',agDate:new Date(),q:'',sitF:'todos',emdrPid:''};
 function save(){if(!ZDB.booted||!S)return;S._ts=Date.now();
   if(!ZDB.ok||!ZDB.enc){try{localStorage.setItem(KEY,JSON.stringify(S));ZDB.lsFull=false}catch(e){ZDB.lsFull=true;if(!ZDB.ok)zWarn('Atenção: o aparelho não conseguiu salvar as últimas alterações (memória cheia ou bloqueada). Baixe agora a cópia de segurança.')}}
-  if(ZDB.ok)zQueue();if(window.ntfDirty)window.ntfDirty()}
+  if(ZDB.ok)zQueue();if(window.ZVS)ZVS.changed();if(window.ntfDirty)window.ntfDirty()}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);S.cfg={...DEF_CFG,...S.cfg};migrate();return}}catch(e){}
   let old=null;try{old=JSON.parse(localStorage.getItem(OLDKEY)||'null')}catch(e){}
   S=seed();if(old){['profile','prefs','presets','cfg','feedback','role'].forEach(k=>{if(old[k]!==undefined)S[k]=old[k]})}migrate()}
@@ -2329,7 +2331,7 @@ function demoSummary(){const n=demoCounts();const parts=[];const pl=(v,s,p)=>v?`
   return parts.length?`Há ${parts.slice(0,-1).join(', ')}${parts.length>1?' e ':''}${parts[parts.length-1]} de exemplo, todos com a etiqueta de demonstração.`:''}
 function renderDemoBar(){const b=$('#demo-bar');if(!b)return;
   b.innerHTML=hasDemo()?`<b>DADOS DE DEMONSTRAÇÃO</b><span>Registros com a etiqueta tracejada são fictícios.</span><span class="sp"></span>${canAdmin()?'<button class="btn sm danger" data-act="demoPurge">Excluir todos os dados de demonstração</button>':''}`
-    :`<b>Versão local</b><span>Os dados ficam só neste navegador. Para pacientes reais, use a versão com servidor seguro (login, criptografia e backup).</span>`}
+    :(window.ZVS&&ZVS.on()?ZVS.bannerHtml():`<b>Versão local</b><span>Os dados ficam só neste aparelho. Para pacientes reais, ligue o servidor seguro (login, criptografia e cópias automáticas) em Personalizar.</span>`)}
 ACT.demoPurge=()=>{if(!canAdmin())return;
   modal('Excluir dados de demonstração',`<p style="margin-top:0">Você deseja excluir todos os dados demonstrativos? Essa ação removerá apenas os exemplos fictícios e manterá todas as funcionalidades e configurações do sistema.</p><p class="hint">${demoSummary()}</p><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Cancelar</button><button class="btn danger solid" data-act="demoPurgeOk">Excluir dados de demonstração</button></div>`)};
 ACT.demoPurgeOk=()=>{const dp=new Set(S.patients.filter(p=>p.demo).map(p=>p.id));const keep=x=>!x.demo&&!dp.has(x.pid);
@@ -3135,7 +3137,7 @@ if(!isNative()&&'serviceWorker' in navigator&&window.isSecureContext&&location.p
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 installUi();
 
-function backupHtml(){return `<section class="panel" id="pz-backup"><h2>Cópia de segurança</h2>
+function backupHtml(){return `${window.ZVS?ZVS.cardHtml():''}<section class="panel" id="pz-backup"><h2>Cópia de segurança</h2>
   <p class="hint" style="margin:0">Os dados ficam guardados neste aparelho. Baixe uma cópia com regularidade e use <b>Restaurar</b> para levar tudo a outro aparelho, por exemplo do computador para o celular.</p>
   <div class="form-actions"><button class="btn primary" data-act="bkSave">Baixar cópia protegida</button><label class="btn" for="bk-file">Restaurar cópia</label><input type="file" id="bk-file" accept="application/json,.json,.zoevita" hidden></div>
   <p class="hint" style="margin:0">A cópia é protegida por senha (AES-256), mas contém prontuários: guarde o arquivo e a senha em locais diferentes e não envie por e-mail ou mensagem.</p><div id="zv-st"><p class="hint">Verificando a proteção dos dados…</p></div></section>${(setTimeout(zStatusFill,0),'')}`}
@@ -3730,7 +3732,7 @@ ACT.recPlan=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.rec=!a.rec;a
 ACT.recPlanAll=()=>{S.prefs.tele=S.prefs.tele||{};S.prefs.tele.autoRec=!S.prefs.tele.autoRec;audit(S.prefs.tele.autoRec?'Gravação e transcrição ligadas para todas as teleconsultas (com autorização)':'Gravação automática desligada');save();renderTele()};
 function recAutoAsk(){const L=S.teleLive;if(!L||!L.autoRec||L.consent||L.autoAsked)return;L.autoAsked=true;setTimeout(()=>{if(RTC.conn&&RTC.conn.open&&!S.teleLive.consent){send({type:'consent-req'});toast('Pedido de autorização para gravar e transcrever enviado ao paciente')}},1800)}
 
-zActs();bootStore().catch(()=>{ZDB.booted=true;load()}).then(()=>{legalInit();if(S.presLive&&!S.presLive.done){S.presLive.done=true;S.presLive.end=S.presLive.end||Date.now();save()}route();ntfInit();moveBanner();if(secOn())lockNow();setTimeout(bkNag,1500)});
+zActs();if(window.ZVS)ZVS.install();bootStore().catch(()=>{ZDB.booted=true;load()}).then(()=>{legalInit();if(S.presLive&&!S.presLive.done){S.presLive.done=true;S.presLive.end=S.presLive.end||Date.now();save()}route();ntfInit();moveBanner();if(secOn())lockNow();setTimeout(bkNag,1500);if(window.ZVS)ZVS.boot().catch(()=>{})});
 </script>
 
 </body>
