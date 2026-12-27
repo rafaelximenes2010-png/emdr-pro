@@ -1956,6 +1956,8 @@ const CHANGELOG=[
   ['novo','Cópias automáticas no servidor','O servidor guarda as últimas 30 versões, uma cópia por dia dos últimos 30 dias e uma por mês do último ano. Restaurar uma cópia não apaga a versão atual.'],
   ['novo','Mesmo cadastro no celular e no computador','Entrando com o mesmo e-mail e senha, os aparelhos ficam iguais sozinhos. Se os dois forem alterados ao mesmo tempo, o app pergunta qual versão manter.'],
   ['seguranca','Código de recuperação e acesso só da psicóloga','Ao criar a conta, aparece um código de recuperação para o caso de esquecer a senha. Só a conta da psicóloga responsável, com CRP, abre os prontuários e as cópias.']]},
+ {v:'5.7.4',date:'27/12/2026',title:'Mais fundos de escritório com estantes',items:[
+  ['melhoria','Escritórios com estantes de livros','Cinco fotos novas no começo da galeria: Estantes em arco, Estante preta com mesa, Estante iluminada, Sala de leitura e Estante azul.']]},
  {v:'5.7.3',date:'27/12/2026',title:'Leveza na sessão e 30 fundos reais',items:[
   ['novo','Leveza na sessão','Novo botão Leveza na reunião: reações que aparecem nas duas telas (fogos, conclusão com chapéu de formatura, bolo de aniversário, joia preciosa, confete, corações, aplausos, balões, estrelas, bolhas, flores e outras).'],
   ['novo','Acessórios no seu vídeo','Chapéu de formatura, cartola, chapéu, coroa, chapéu de festa, óculos escuros, flor e coração, que acompanham o rosto no seu vídeo. A posição é calculada no próprio aparelho.'],
@@ -3132,6 +3134,7 @@ ACT.devClose=()=>{meterStop();closeModal()};
 /* --- v5.7: fundo da câmera (desfoque, fundos prontos e imagem própria), como no Teams ---
    O recorte da pessoa é feito no próprio aparelho (MediaPipe, em lib/mediapipe). Nenhuma imagem sai do aparelho. */
 const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfoque leve',blur:7},{id:'blur2',n:'Desfoque forte',blur:18},
+ {id:'escritorio-estantes-arco',n:'Estantes em arco'},{id:'escritorio-estante-preta',n:'Estante preta com mesa'},{id:'estante-iluminada',n:'Estante iluminada'},{id:'sala-leitura',n:'Sala de leitura'},{id:'escritorio-estante-azul',n:'Estante azul'},
  {id:'consultorio',n:'Consultório'},{id:'consultorio-aconchegante',n:'Consultório aconchegante'},{id:'poltrona',n:'Poltrona'},{id:'home-office',n:'Home office'},
  {id:'escritorio-moderno',n:'Escritório moderno'},{id:'sala-reuniao',n:'Sala de reunião'},{id:'empresarial',n:'Empresarial'},{id:'coworking',n:'Coworking'},
  {id:'sala-plantas',n:'Sala com plantas'},{id:'sala-clara',n:'Sala clara'},{id:'sala-estar',n:'Sala de estar'},{id:'minimalista',n:'Minimalista'},
