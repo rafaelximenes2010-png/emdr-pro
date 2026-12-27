@@ -19,6 +19,11 @@ Recortadas para 16:9 e reduzidas para 1280x720.
 | biblioteca-classica.jpg | https://www.pexels.com/photo/34876158/ |
 | minimalista.jpg | https://www.pexels.com/photo/12285892/ |
 | coworking.jpg | https://www.pexels.com/photo/5825380/ |
+| escritorio-estantes-arco.jpg | https://www.pexels.com/photo/39733048/ |
+| escritorio-estante-preta.jpg | https://www.pexels.com/photo/24245782/ |
+| estante-iluminada.jpg | https://www.pexels.com/photo/34117279/ |
+| sala-leitura.jpg | https://www.pexels.com/photo/15172652/ |
+| escritorio-estante-azul.jpg | https://www.pexels.com/photo/36777856/ |
 | escritorio-estante.jpg | https://www.pexels.com/photo/2883049/ |
 | escritorio-claro.jpg | https://www.pexels.com/photo/7534168/ |
 | escritorio-madeira.jpg | https://www.pexels.com/photo/39380256/ |

@@ -1133,7 +1133,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.3';
+const APP_VERSION='5.7.4';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1950,6 +1950,8 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.4',date:'27/12/2026',title:'Mais fundos de escritório com estantes',items:[
+  ['melhoria','Escritórios com estantes de livros','Cinco fotos novas no começo da galeria: Estantes em arco, Estante preta com mesa, Estante iluminada, Sala de leitura e Estante azul.']]},
  {v:'5.7.3',date:'27/12/2026',title:'Leveza na sessão e 30 fundos reais',items:[
   ['novo','Leveza na sessão','Novo botão Leveza na reunião: reações que aparecem nas duas telas (fogos, conclusão com chapéu de formatura, bolo de aniversário, joia preciosa, confete, corações, aplausos, balões, estrelas, bolhas, flores e outras).'],
   ['novo','Acessórios no seu vídeo','Chapéu de formatura, cartola, chapéu, coroa, chapéu de festa, óculos escuros, flor e coração, que acompanham o rosto no seu vídeo. A posição é calculada no próprio aparelho.'],
@@ -3126,6 +3128,7 @@ ACT.devClose=()=>{meterStop();closeModal()};
 /* --- v5.7: fundo da câmera (desfoque, fundos prontos e imagem própria), como no Teams ---
    O recorte da pessoa é feito no próprio aparelho (MediaPipe, em lib/mediapipe). Nenhuma imagem sai do aparelho. */
 const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfoque leve',blur:7},{id:'blur2',n:'Desfoque forte',blur:18},
+ {id:'escritorio-estantes-arco',n:'Estantes em arco'},{id:'escritorio-estante-preta',n:'Estante preta com mesa'},{id:'estante-iluminada',n:'Estante iluminada'},{id:'sala-leitura',n:'Sala de leitura'},{id:'escritorio-estante-azul',n:'Estante azul'},
  {id:'consultorio',n:'Consultório'},{id:'consultorio-aconchegante',n:'Consultório aconchegante'},{id:'poltrona',n:'Poltrona'},{id:'home-office',n:'Home office'},
  {id:'escritorio-moderno',n:'Escritório moderno'},{id:'sala-reuniao',n:'Sala de reunião'},{id:'empresarial',n:'Empresarial'},{id:'coworking',n:'Coworking'},
  {id:'sala-plantas',n:'Sala com plantas'},{id:'sala-clara',n:'Sala clara'},{id:'sala-estar',n:'Sala de estar'},{id:'minimalista',n:'Minimalista'},
