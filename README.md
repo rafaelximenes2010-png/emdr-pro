@@ -27,7 +27,7 @@ Depois de alterar o `index.html` na raiz, envie para o `main`: o GitHub copia o 
 - **Painel** — indicadores do dia e do mês (com detalhes ao clicar), pendências, atalhos e frase em destaque.
 - **Estimulação EMDR** — ponto bilateral com velocidade, amplitude, cor, tamanho, duração do set, áudio alternado e configurações salvas.
 - **Agenda** — dia, semana e mês; arrastar para reagendar; bloqueios; lista de espera; prevenção de conflitos.
-- **Teleconsulta** — link próprio por consulta, cronômetro, anotações, gravação e transcrição (com autorização do paciente) e janela de estimulação para compartilhar na sala de vídeo.
+- **Teleconsulta** — link próprio por consulta, cronômetro, anotações, gravação e transcrição das duas vozes (Psicóloga e Paciente, com autorização do paciente), fundo da câmera (desfoque, fundos prontos em `fundos/` ou imagem própria, com recorte feito no aparelho por `lib/mediapipe`) e janela de estimulação para compartilhar na sala de vídeo.
 - **Pacientes e prontuário** — cadastro, registro clínico com histórico, evoluções, registros EMDR pelas 8 fases, relatórios psicológicos, auditoria e documentos em PDF.
 - **Financeiro** — cobranças automáticas, recibos, despesas, inadimplência e ocupação.
 - **Relatórios** — exportação em Excel e PDF por período.
