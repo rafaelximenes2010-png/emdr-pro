@@ -57,8 +57,8 @@ r = await call("/api/2fa/confirm", { json: { code: totp(SECRET) } }); assert.equ
 // 5. enviar cofre cifrado
 const sealed = await ZVC.seal(vk, S);
 assert.ok(!Buffer.from(sealed).toString("latin1").includes("Fictício") && !Buffer.from(sealed).includes("Texto clínico"), "dados em claro no envio");
-const put = (bytes, base) => call("/api/vault", { method: "PUT", body: bytes, headers: { "content-type": "application/octet-stream", "x-zv-base": String(base) } });
-r = await call("/api/vault", { method: "PUT", body: Buffer.from(JSON.stringify(S)), headers: { "x-zv-base": "0" } }); assert.equal(r.status, 400); step("servidor recusa dados não cifrados");
+const put = async (bytes, base) => call("/api/vault", { method: "PUT", body: bytes, headers: { "content-type": "application/octet-stream", "x-zv-base": String(base), "x-zv-sha": await ZVC.sha(bytes) } });
+r = await call("/api/vault", { method: "PUT", body: Buffer.from(JSON.stringify(S)), headers: { "x-zv-base": "0", "x-zv-sha": "0".repeat(64) } }); assert.equal(r.status, 400); step("servidor recusa dados não cifrados");
 r = await put(sealed, 0); assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal(r.data.vault.version, 1); step("cofre cifrado enviado (versão 1)");
 r = await put(sealed, 0); assert.equal(r.status, 409); assert.equal(r.data.conflict, true); step("envio com versão velha vira conflito (não sobrescreve)");
 

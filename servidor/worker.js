@@ -141,13 +141,13 @@ async function readVersion(env, vid, version) {
   const parts = rows.results.map(r => new Uint8Array(r.data)); const len = parts.reduce((a, p) => a + p.length, 0);
   const out = new Uint8Array(len); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
 }
-async function writeVersion(env, vid, version, bytes, device) {
-  const st = [], n = Math.max(1, Math.ceil(bytes.length / CHUNK)), sha = await sha256hex(bytes);
+async function writeVersion(env, vid, version, bytes, device, sha) {
+  const st = [], n = Math.max(1, Math.ceil(bytes.length / CHUNK));
   for (let i = 0; i < n; i++) st.push(env.DB.prepare("INSERT OR REPLACE INTO blobs (vault_id,version,idx,data) VALUES (?,?,?,?)").bind(vid, version, i, bytes.subarray(i * CHUNK, (i + 1) * CHUNK)));
   st.push(env.DB.prepare("INSERT OR REPLACE INTO versions (vault_id,version,created,size,chunks,sha,device) VALUES (?,?,?,?,?,?,?)").bind(vid, version, now(), bytes.length, n, sha, device));
   // grava em lotes para não passar do tamanho de um pedido
   for (let i = 0; i < st.length; i += 8) await env.DB.batch(st.slice(i, i + 8));
-  return { n, sha };
+  return { n };
 }
 async function prune(env, vid) {
   const m = await vaultMeta(env, vid); if (!m) return;
@@ -300,11 +300,13 @@ async function route(req, env, url) {
     const bytes = new Uint8Array(await req.arrayBuffer());
     if (!bytes.length || bytes.length > MAX_BODY) throw new HttpError(400, "Envio vazio ou grande demais.");
     if (bytes[0] !== 0x5a || bytes[1] !== 0x56) throw new HttpError(400, "Formato inválido: o servidor só aceita dados cifrados pela ZOEVITA."); // "ZV"
-    const sha = await sha256hex(bytes); if (req.headers.get("x-zv-sha") && req.headers.get("x-zv-sha") !== sha) throw new HttpError(400, "Envio corrompido. Tente de novo.");
+    // A integridade é garantida pela criptografia (AES-GCM rejeita qualquer alteração ao abrir no aparelho).
+    // O servidor guarda a impressão SHA-256 calculada pelo aparelho, sem refazer a conta (economiza CPU no plano gratuito).
+    const sha = String(req.headers.get("x-zv-sha") || ""); if (!/^[0-9a-f]{64}$/.test(sha)) throw new HttpError(400, "Envio sem impressão digital válida.");
     const m = await vaultMeta(env, s.vault_id);
     if (base !== m.version) return json(req, env, { conflict: true, vault: m }, 409);
     const next = m.version + 1, device = devName(req);
-    const w = await writeVersion(env, s.vault_id, next, bytes, device);
+    const w = await writeVersion(env, s.vault_id, next, bytes, device, sha);
     const r = await env.DB.prepare("UPDATE vaults SET version=?, updated=?, size=?, chunks=?, sha=?, device=? WHERE id=? AND version=?").bind(next, now(), bytes.length, w.n, sha, device, s.vault_id, base).run();
     if (!r.meta.changes) { await env.DB.batch([env.DB.prepare("DELETE FROM blobs WHERE vault_id=? AND version=?").bind(s.vault_id, next), env.DB.prepare("DELETE FROM versions WHERE vault_id=? AND version=?").bind(s.vault_id, next)]); return json(req, env, { conflict: true, vault: await vaultMeta(env, s.vault_id) }, 409); }
     if (next === 1) await log(env, req, s.user_id, "Primeiro envio do cofre ao servidor");
@@ -325,8 +327,8 @@ async function route(req, env, url) {
     if (v === m.version) return json(req, env, { ok: true, vault: m });
     const bytes = await readVersion(env, s.vault_id, v);
     await env.DB.prepare("INSERT OR REPLACE INTO snapshots (vault_id,kind,day,version,created) VALUES (?,?,?,?,?)").bind(s.vault_id, "antes-restaurar", new Date().toISOString(), m.version, now()).run();
-    const next = m.version + 1; const w = await writeVersion(env, s.vault_id, next, bytes, "restauração da versão " + v);
-    await env.DB.prepare("UPDATE vaults SET version=?, updated=?, size=?, chunks=?, sha=?, device=? WHERE id=?").bind(next, now(), bytes.length, w.n, w.sha, "restauração da versão " + v, s.vault_id).run();
+    const next = m.version + 1; const w = await writeVersion(env, s.vault_id, next, bytes, "restauração da versão " + v, meta.sha);
+    await env.DB.prepare("UPDATE vaults SET version=?, updated=?, size=?, chunks=?, sha=?, device=? WHERE id=?").bind(next, now(), bytes.length, w.n, meta.sha, "restauração da versão " + v, s.vault_id).run();
     const old = await env.DB.prepare("SELECT day FROM snapshots WHERE vault_id=? AND kind='antes-restaurar' ORDER BY created DESC LIMIT -1 OFFSET 10").bind(s.vault_id).all();
     for (const o of old.results) await env.DB.prepare("DELETE FROM snapshots WHERE vault_id=? AND kind='antes-restaurar' AND day=?").bind(s.vault_id, o.day).run();
     await log(env, req, s.user_id, `Cópia do servidor restaurada (versão ${v}); estado anterior guardado`);
