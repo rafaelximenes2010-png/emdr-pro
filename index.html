@@ -1140,7 +1140,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.8';
+const APP_VERSION='5.7.9';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1957,6 +1957,8 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.9',date:'27/12/2026',title:'Prévia do convite sempre atualizada',items:[
+  ['correcao','Prévia do convite','O link do convite ganhou um código curto no final, que muda a cada versão. Assim o WhatsApp monta a prévia de novo, sem reaproveitar uma antiga.']]},
  {v:'5.7.8',date:'27/12/2026',title:'Convite completo em todos os botões',items:[
   ['correcao','Convite com os dados da sessão','Copiar convite, Compartilhar e Enviar por WhatsApp agora levam o texto completo: nome do paciente, dia, início e fim, fuso horário e link. Antes, o botão Copiar levava só o link. O texto aparece no painel do convite antes de enviar.'],
   ['melhoria','Prévia do link','A prévia do convite no WhatsApp ficou só com a logomarca, ZOEVITA · Karina Ximenes, Psicóloga e a frase da teleconsulta, sem o slogan.']]},
@@ -2489,7 +2491,8 @@ function inviteDay(d){let t='';try{t=new Intl.DateTimeFormat('pt-BR',{weekday:'l
 function inviteText(a,head){const s=a.adhoc?new Date():P(a.start);const nm=apptName(a);const pr=profile();const e=new Date(s.getTime()+(Number(a.dur)||50)*60000);
   const lines=[];if(head)lines.push(`ZOEVITA · ${pr.name}, Psicóloga`,'');if(nm&&nm!=='Convidado')lines.push(nm);
   lines.push(a.adhoc?`${inviteDay(s)} · agora`:`${inviteDay(s)} · ${fmtT(s)} – ${fmtT(e)}`);
-  lines.push(`Fuso horário: ${tzLabel()}`,'Teleconsulta ZOEVITA: como entrar',`Link da sessão: ${teleLink(a)}`);return lines.join('\n')}
+  /* &c=versão: link novo a cada versão, para o WhatsApp montar a prévia de novo em vez de usar uma guardada */
+  lines.push(`Fuso horário: ${tzLabel()}`,'Teleconsulta ZOEVITA: como entrar',`Link da sessão: ${teleLink(a)}&c=${APP_VERSION.replace(/\D/g,'')}`);return lines.join('\n')}
 function waLink(a){const p=getP(a.pid);const ph=waPhone(p&&p.tel);return `https://wa.me/${ph}?text=${encodeURIComponent(inviteText(a))}`}
 function mailLink(a){const p=getP(a.pid);const s=P(a.start);return `mailto:${encodeURIComponent((p&&p.email)||'')}?subject=${encodeURIComponent(a.adhoc?`Teleconsulta · ${profile().name}`:`Teleconsulta ${fmtD(s)} às ${fmtT(s)} · ${profile().name}`)}&body=${encodeURIComponent(inviteText(a,true))}`}
 function inviteHtml(a){return `<div class="invite"><b>Convite do paciente</b><textarea readonly rows="5" class="inv-txt" aria-label="Texto do convite">${esc(inviteText(a))}</textarea><div class="row"><button type="button" class="btn sm primary" data-act="copyLink" data-id="${a.id}">Copiar convite</button>${navigator.share?`<button type="button" class="btn sm" data-act="shareInvite" data-id="${a.id}">Compartilhar</button>`:''}<button type="button" class="btn sm ghost" data-act="copyOnlyLink" data-id="${a.id}">Copiar só o link</button></div><div class="row"><a class="btn sm wa" href="${esc(waLink(a))}" target="_blank" rel="noopener" data-act="inviteSent" data-nav="1" data-via="WhatsApp" data-id="${a.id}">Enviar por WhatsApp</a><a class="btn sm" href="${esc(mailLink(a))}" data-act="inviteSent" data-nav="1" data-via="e-mail" data-id="${a.id}">Enviar por e-mail</a></div><span class="hint" style="margin:0">O paciente toca no link e entra direto na sala, sem instalar nada.</span></div>`}
