@@ -856,6 +856,15 @@ button.stat[aria-expanded="true"]{background:var(--sage-soft)}
 .ntf-it em{font-style:normal;color:var(--muted);font-size:.72rem;white-space:nowrap}
 .ntf-it.unread::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#C2453B}
 .ntf-it.unread b{font-weight:700}
+.ntf-dot{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#C2453B;vertical-align:2px}
+.ntf-nv-sub{margin:6px 18px 2px;color:var(--muted);font-size:.85rem}
+.ntf-nv{margin:10px 16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ntf-nv.atual{border-color:var(--gold)}
+.ntf-nv-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.ntf-nv-h b{color:var(--deep);font-size:.86rem}
+.ntf-nv h3{margin:6px 0 4px;font:600 1.02rem var(--f-body);color:var(--ink)}
+.ntf-nv ul{margin:0;padding-left:18px;color:var(--ink);font-size:.86rem;line-height:1.45}
+.ntf-nv li+li{margin-top:4px}
 .ntf-acts{display:flex;gap:8px;justify-content:flex-end;padding:6px 16px}
 .ntf-acts button{border:0;background:transparent;color:var(--accent);font:600 .8rem var(--f-body);cursor:pointer;padding:4px 6px}
 .ntf-empty{text-align:center;color:var(--muted);padding:48px 28px;font-size:.92rem}
@@ -1140,7 +1149,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.9';
+const APP_VERSION='5.8.0';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1957,6 +1966,8 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.8.0',date:'27/12/2026',title:'Novidades no sino',items:[
+  ['novo','Novidades no sino','O sino no alto da tela ganhou a aba Novidades, com o que mudou nas últimas versões do ZOEVITA. Quando sai uma versão nova, o sino mostra um aviso até você abrir as novidades. Nada é enviado para fora do aparelho.']]},
  {v:'5.7.9',date:'27/12/2026',title:'Prévia do convite sempre atualizada',items:[
   ['correcao','Prévia do convite','O link do convite ganhou um código curto no final, que muda a cada versão. Assim o WhatsApp monta a prévia de novo, sem reaproveitar uma antiga.']]},
  {v:'5.7.8',date:'27/12/2026',title:'Convite completo em todos os botões',items:[
@@ -2111,6 +2122,7 @@ const ROADMAP=[
 let uf='todas';
 function renderAtualizacoes(){
   if(S.seenUpd!==APP_VERSION){S.seenUpd=APP_VERSION;save()}
+  if(NOVID.get()!==APP_VERSION)ntfNovVista();
   $('#view').innerHTML=`<div class="view-in">
   <div class="page-head"><div><div class="eyebrow">Central de atualizações</div><h1>O que há de <em>novo</em></h1><div class="sub">Versão atual ${APP_VERSION} · ${CHANGELOG[0].date}</div></div></div>
   ${howto('Como usar esta central',`<p>Aqui ficam o histórico de cada versão, o que vem a seguir e as sugestões que você registrar. Quando houver versão nova, o item <b>Atualizações</b> do menu mostra o selo “Novo”.</p>`)}
@@ -3593,6 +3605,9 @@ document.addEventListener('keydown',e=>{if(PATIENT||tour)return;const typing=/^(
 const NTF_URL='https://emdr-push.rafael-ximenes-2010.workers.dev/push';
 const NTF_DEF={on:false,lembrete:true,antes:15,resumo:true,resumoHora:'07:00',sala:true,versao:true,nomes:false,server:'',syncedAt:0};
 const NTF={get(){let x={};try{x=JSON.parse(localStorage.getItem('emdrpro.ntf')||'{}')}catch(e){}return {...NTF_DEF,...x}},set(x){try{localStorage.setItem('emdrpro.ntf',JSON.stringify(x))}catch(e){}}};
+const NOVID={get(){try{return localStorage.getItem('emdrpro.novidades')||''}catch(e){return''}},set(v){try{localStorage.setItem('emdrpro.novidades',v)}catch(e){}}};
+const ntfNovaVer=()=>!PATIENT&&on('atualizacoes')&&NOVID.get()!==APP_VERSION;
+function ntfNovVista(){NOVID.set(APP_VERSION);const l=INBOX.get();let ch=false;l.forEach(i=>{if(i.kind==='versao'&&!i.read){i.read=true;ch=true}});if(ch)INBOX.set(l);ntfBadge()}
 const INBOX={get(){try{return JSON.parse(localStorage.getItem('emdrpro.inbox')||'[]')}catch(e){return[]}},set(l){try{localStorage.setItem('emdrpro.inbox',JSON.stringify(l.slice(0,60)))}catch(e){}}};
 const ntfSeen={get(){try{return JSON.parse(localStorage.getItem('emdrpro.ntf.vistos')||'[]')}catch(e){return[]}},has(id){return this.get().includes(id)},add(id){const l=this.get();if(l.includes(id))return;l.push(id);try{localStorage.setItem('emdrpro.ntf.vistos',JSON.stringify(l.slice(-300)))}catch(e){}}};
 const NTF_ICON='icons/apple-touch-icon-180-v3.png',NTF_BADGE='icons/favicon-64.png';
@@ -3639,7 +3654,7 @@ let ntfT=0,ntfKey='';window.ntfDirty=()=>{if(PATIENT||!S)return;clearTimeout(ntf
 function inboxAdd(it,withBanner){const l=INBOX.get();if(l.some(x=>x.id===it.id)||ntfSeen.has('in:'+it.id))return false;ntfSeen.add('in:'+it.id);
   l.unshift({id:it.id,kind:it.kind||'aviso',title:it.title,body:it.body||'',url:it.url||'./#painel',date:it.date||new Date().toISOString(),read:false});INBOX.set(l);ntfBadge(true);
   if(withBanner!==false&&document.visibilityState==='visible')nbShow(l[0]);if($('#ntf'))ntfDraw();return true}
-function ntfBadge(ring){const n=INBOX.get().filter(x=>!x.read).length;const b=$('#bell-n');if(b){b.textContent=n>9?'9+':n;b.hidden=!n}
+function ntfBadge(ring){const il=INBOX.get();const n=il.filter(x=>!x.read).length+(ntfNovaVer()&&!il.some(x=>!x.read&&x.id==='versao-'+APP_VERSION)?1:0);const b=$('#bell-n');if(b){b.textContent=n>9?'9+':n;b.hidden=!n}
   const bell=$('#nav-bell');if(bell){bell.setAttribute('aria-label',n?`Notificações: ${n} não lidas`:'Notificações');if(ring){bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring')}}
   try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
 function nbShow(it){if(PATIENT)return;let st=$('#nb-stack');if(!st){st=document.createElement('div');st.id='nb-stack';st.setAttribute('aria-live','polite');document.body.appendChild(st)}
@@ -3664,7 +3679,7 @@ if('serviceWorker' in navigator&&!PATIENT)navigator.serviceWorker.addEventListen
 
 /* Painel lateral */
 let ntfTab='lista';
-function ntfOpen(tab){if(PATIENT)return;closeMenus();ntfTab=tab==='cfg'?'cfg':'lista';ntfMergeSW();let o=$('#ntf');
+function ntfOpen(tab){if(PATIENT)return;closeMenus();ntfTab=tab==='cfg'?'cfg':tab==='nov'||(!tab&&ntfNovaVer()&&!INBOX.get().some(x=>!x.read&&x.kind!=='versao'))?'nov':'lista';ntfMergeSW();let o=$('#ntf');
   if(!o){o=document.createElement('div');o.id='ntf';o.className='ntf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Notificações');
     o.addEventListener('mousedown',e=>{if(e.target===o)ntfClose()});document.body.appendChild(o)}
   ntfDraw()}
@@ -3677,10 +3692,14 @@ function ntfDraw(){const o=$('#ntf');if(!o)return;const l=INBOX.get(),x=NTF.get(
       const row=i=>`<button class="ntf-it${i.read?'':' unread'}" data-act="ntfItem" data-id="${esc(i.id)}"><i class="k-${esc(i.kind)}">${KIND_IC[i.kind]||SVG_I.bell}</i><span><b>${esc(i.title)}</b>${i.body?`<small>${esc(i.body)}</small>`:''}</span><em>${ago(i.date)}</em></button>`;
       body=`<div class="ntf-acts">${l.some(i=>!i.read)?'<button data-act="ntfReadAll">Marcar todas como lidas</button>':''}<button data-act="ntfClear">Limpar</button></div>${hoje.length?`<div class="ntf-sec">Hoje</div>${hoje.map(row).join('')}`:''}${ant.length?`<div class="ntf-sec">Anteriores</div>${ant.map(row).join('')}`:''}`;
       if(!x.on)body=`<div class="ntf-card"><p style="margin:0">Quer receber estes avisos também com o app fechado, na tela bloqueada?</p><button class="btn primary" data-act="ntfTab" data-t="cfg">Ativar neste aparelho</button></div>`+body}}
+  else if(ntfTab==='nov'){body=ntfNovHtml();ntfNovVista()}
   else body=ntfCfgHtml(x);
   o.innerHTML=`<div class="ntf-p"><div class="ntf-h"><h2>Notificações</h2><button class="icon-btn" data-act="ntfClose" aria-label="Fechar">×</button></div>
-    <div class="ntf-tabs" role="tablist"><button role="tab" aria-selected="${ntfTab==='lista'}" data-act="ntfTab" data-t="lista">Recentes</button><button role="tab" aria-selected="${ntfTab==='cfg'}" data-act="ntfTab" data-t="cfg">Configurar</button></div>
+    <div class="ntf-tabs" role="tablist"><button role="tab" aria-selected="${ntfTab==='lista'}" data-act="ntfTab" data-t="lista">Recentes</button>${on('atualizacoes')?`<button role="tab" aria-selected="${ntfTab==='nov'}" data-act="ntfTab" data-t="nov">Novidades${ntfNovaVer()?'<span class="ntf-dot" aria-label="versão nova"></span>':''}</button>`:''}<button role="tab" aria-selected="${ntfTab==='cfg'}" data-act="ntfTab" data-t="cfg">Configurar</button></div>
     <div class="ntf-b">${body}</div></div>`}
+function ntfNovHtml(){const vista=NOVID.get();const ate=CHANGELOG.findIndex(c=>c.v===vista);
+  return `<p class="ntf-nv-sub">Você está na versão ${APP_VERSION}. Veja o que mudou nas últimas versões.</p>`+CHANGELOG.slice(0,5).map((c,i)=>`<div class="ntf-nv${c.v===APP_VERSION?' atual':''}"><div class="ntf-nv-h"><b>Versão ${esc(c.v)}</b><span>${esc(c.date)}</span>${(ate===-1?c.v===APP_VERSION:i<ate)?'<span class="tag novo">Nova</span>':''}</div><h3>${esc(c.title)}</h3><ul>${c.items.slice(0,4).map(it=>`<li><b>${esc(it[1])}.</b> ${esc(it[2])}</li>`).join('')}</ul></div>`).join('')
+    +`<div class="ntf-acts" style="justify-content:center;padding:14px 16px"><button data-act="ntfNovAll">Ver histórico completo</button></div>`}
 function ntfCfgHtml(x){const perm=ntfPerm(),native=!!ntfLN(),iosWeb=!native&&isIOS()&&!isStandalone();let st;
   if(x.on&&(native||perm==='granted')){const srv=native?'<p>Os lembretes ficam agendados no próprio aparelho e aparecem mesmo sem internet.</p>':x.server==='ok'?'<p>Chegam mesmo com o app fechado.</p>':'<p>Chegam com o app aberto ou em segundo plano. Para chegarem também com o app fechado, falta ligar o servidor de notificações (uma vez só).</p>';
     st=`<div class="ntf-card"><div class="ntf-st ${native||x.server==='ok'?'ok':'wait'}"><i></i>Ativas neste aparelho</div>${srv}<div class="form-actions" style="margin:6px 0 0;justify-content:flex-start;flex-wrap:wrap;gap:8px"><button class="btn" data-act="ntfTest">Enviar notificação de teste</button><button class="btn ghost" data-act="ntfOff">Desativar</button></div></div>`}
@@ -3701,6 +3720,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
   else if(t.dataset.ntfv){x[t.dataset.ntfv]=t.dataset.ntfv==='antes'?+t.value:t.value;NTF.set(x);window.ntfDirty()}});
 ACT.ntfOpen=()=>ntfOpen();ACT.ntfClose=()=>ntfClose();ACT.ntfTab=d=>{ntfTab=d.t;ntfDraw()};
 ACT.ntfItem=d=>ntfGo(d.id);
+ACT.ntfNovAll=()=>{ntfClose();go('atualizacoes')};
 ACT.ntfReadAll=()=>{const l=INBOX.get();l.forEach(i=>i.read=true);INBOX.set(l);ntfBadge();ntfDraw()};
 ACT.ntfClear=()=>{INBOX.set([]);ntfBadge();ntfDraw()};
 ACT.ntfEnable=async()=>{const LN=ntfLN();const x=NTF.get();
