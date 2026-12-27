@@ -1133,7 +1133,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.5';
+const APP_VERSION='5.7.6';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1521,11 +1521,11 @@ function openBlock(id){const b=id?S.blocks.find(x=>x.id===id):null;const s=b?P(b
 ACT.delBlock=d=>{S.blocks=S.blocks.filter(b=>b.id!==d.id);save();closeModal();route();toast('Bloqueio removido')};
 
 ACT.waitlist=()=>{
-  const list=S.waitlist.map(w=>`<div class="docrow"><div style="flex:1;min-width:0"><b>${esc(w.nome)}</b><br><span class="muted" style="font-size:.84rem">${esc(w.tel)} · ${esc(w.pref||'sem preferência')} · desde ${fmtD(new Date(w.created))}</span></div><button class="btn sm" data-act="wlConvert" data-id="${w.id}">Cadastrar paciente</button><button class="btn sm ghost" data-act="wlDel" data-id="${w.id}">Remover</button></div>`).join('')||'<p class="empty">Lista vazia.</p>';
+  const list=S.waitlist.map(w=>`<div class="docrow"><div style="flex:1;min-width:0"><b>${esc(w.nome)}</b><br><span class="muted" style="font-size:.84rem">${esc(fmtTel(w.tel))} · ${esc(w.pref||'sem preferência')} · desde ${fmtD(new Date(w.created))}</span></div><button class="btn sm" data-act="wlConvert" data-id="${w.id}">Cadastrar paciente</button><button class="btn sm ghost" data-act="wlDel" data-id="${w.id}">Remover</button></div>`).join('')||'<p class="empty">Lista vazia.</p>';
   modal('Lista de espera',`<div class="doclist">${list}</div>
-   <form id="f-wl" class="form" style="margin-top:18px"><div class="eyebrow">Adicionar</div><div class="row3"><div class="field"><label for="w-n">Nome</label><input id="w-n" required></div><div class="field"><label for="w-t">Telefone</label><input id="w-t"></div><div class="field"><label for="w-p">Preferência de horário</label><input id="w-p"></div></div>
+   <form id="f-wl" class="form" style="margin-top:18px"><div class="eyebrow">Adicionar</div><div class="row3"><div class="field"><label for="w-n">Nome</label><input id="w-n" required></div><div class="field"><label for="w-t">Telefone</label><input id="w-t" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000"></div><div class="field"><label for="w-p">Preferência de horário</label><input id="w-p"></div></div>
    <div class="form-actions"><span class="sp"></span><button class="btn primary">Adicionar à lista</button></div></form>`,true);
-  $('#f-wl').onsubmit=e=>{e.preventDefault();const n=$('#w-n').value.trim();if(!n)return;S.waitlist.push({id:uid(),nome:n,tel:$('#w-t').value.trim(),pref:$('#w-p').value.trim(),created:Date.now()});save();ACT.waitlist();route()}};
+  $('#f-wl').onsubmit=e=>{e.preventDefault();const n=$('#w-n').value.trim();if(!n)return;S.waitlist.push({id:uid(),nome:n,tel:fmtTel($('#w-t').value),pref:$('#w-p').value.trim(),created:Date.now()});save();ACT.waitlist();route()}};
 ACT.wlDel=d=>{S.waitlist=S.waitlist.filter(w=>w.id!==d.id);save();ACT.waitlist();route()};
 ACT.wlConvert=d=>{const w=S.waitlist.find(x=>x.id===d.id);closeModal();openPatientForm(null,{nome:w.nome.replace(/\s*\(fictício\)/,''),tel:w.tel,sit:'espera'},()=>{S.waitlist=S.waitlist.filter(x=>x.id!==d.id);save()})};
 
@@ -1580,8 +1580,8 @@ function tabCadastro(p){
    <dl class="kv">
     <div><dt>Nome completo</dt><dd>${esc(p.nome)}</dd></div><div><dt>Nome social</dt><dd>${esc(p.social)||'—'}</dd></div>
     <div><dt>Data de nascimento</dt><dd>${fmtD(P(p.nasc+'T00:00'))} (${age(p.nasc)} anos)</dd></div><div><dt>Situação</dt><dd>${SIT[p.sit]}</dd></div>
-    <div><dt>Telefone</dt><dd>${esc(p.tel)||'—'}</dd></div><div><dt>E-mail</dt><dd>${esc(p.email)||'—'}</dd></div>
-    <div><dt>Contato de emergência</dt><dd>${esc([p.emerg,p.emergTel].filter(Boolean).join(' · '))||'—'}</dd></div><div><dt>Responsável legal</dt><dd>${esc(p.resp)||(minor?'<span style="color:var(--bad)">Obrigatório para menor de idade</span>':'Não se aplica')}</dd></div>
+    <div><dt>Telefone</dt><dd>${esc(fmtTel(p.tel))||'—'}</dd></div><div><dt>E-mail</dt><dd>${esc(p.email)||'—'}</dd></div>
+    <div><dt>Contato de emergência</dt><dd>${esc([p.emerg,fmtTel(p.emergTel)].filter(Boolean).join(' · '))||'—'}</dd></div><div><dt>Responsável legal</dt><dd>${esc(p.resp)||(minor?'<span style="color:var(--bad)">Obrigatório para menor de idade</span>':'Não se aplica')}</dd></div>
    </dl></section>
   <section class="panel"><h2>Documentos e consentimentos</h2><div class="doclist">${DOCS.filter(([k])=>k!=='resp'||minor||p.resp).map(([k,l])=>{const v=p.docs?.[k];return `<div class="docrow"><span style="flex:1;min-width:0">${l}</span>${v?`<span class="pill finalizado">Assinado em ${fmtD(new Date(v))}</span><button class="btn sm ghost" data-act="docToggle" data-k="${k}">Desfazer</button>`:`<span class="pill rascunho">Pendente</span><button class="btn sm" data-act="docToggle" data-k="${k}">Registrar assinatura</button>`}</div>`}).join('')}</div>
    <p class="hint">Na fase 2, o paciente assina pelo portal. Aqui a psicóloga registra assinaturas colhidas presencialmente.</p></section>
@@ -1595,9 +1595,9 @@ function openPatientForm(id,pre={},after){
   const p=id?getP(id):{nome:'',social:'',nasc:'',tel:'',email:'',emerg:'',emergTel:'',resp:'',sit:'ativo',...pre};
   modal(id?'Editar cadastro':'Novo paciente',`<form id="f-pt" class="form" novalidate>
    <div class="row2"><div class="field"><label for="pf-nome">Nome completo</label><input id="pf-nome" value="${esc(p.nome)}" required></div><div class="field"><label for="pf-social">Nome social</label><input id="pf-social" value="${esc(p.social)}" placeholder="Usado em toda a interface"></div></div>
-   <div class="row3"><div class="field"><label for="pf-nasc">Nascimento</label><input id="pf-nasc" type="date" value="${p.nasc}"></div><div class="field"><label for="pf-tel">Telefone</label><input id="pf-tel" value="${esc(p.tel)}"></div><div class="field"><label for="pf-sit">Situação</label><select id="pf-sit">${Object.entries(SIT).map(([k,v])=>`<option value="${k}" ${p.sit===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
+   <div class="row3"><div class="field"><label for="pf-nasc">Nascimento</label><input id="pf-nasc" type="date" value="${p.nasc}"></div><div class="field"><label for="pf-tel">Telefone</label><input id="pf-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(fmtTel(p.tel))}" placeholder="(00) 00000-0000"></div><div class="field"><label for="pf-sit">Situação</label><select id="pf-sit">${Object.entries(SIT).map(([k,v])=>`<option value="${k}" ${p.sit===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
    <div class="field"><label for="pf-email">E-mail</label><input id="pf-email" type="email" value="${esc(p.email)}"></div>
-   <div class="row2"><div class="field"><label for="pf-emerg">Nome do contato de emergência</label><input id="pf-emerg" value="${esc(p.emerg)}" placeholder="Nome e vínculo (ex.: Ana Lima, irmã)"></div><div class="field"><label for="pf-emergTel">Telefone do contato</label><input id="pf-emergTel" type="tel" inputmode="tel" value="${esc(p.emergTel||'')}" placeholder="(00) 00000-0000"></div></div>
+   <div class="row2"><div class="field"><label for="pf-emerg">Nome do contato de emergência</label><input id="pf-emerg" value="${esc(p.emerg)}" placeholder="Nome e vínculo (ex.: Ana Lima, irmã)"></div><div class="field"><label for="pf-emergTel">Telefone do contato</label><input id="pf-emergTel" type="tel" inputmode="tel" maxlength="20" value="${esc(fmtTel(p.emergTel))}" placeholder="(00) 00000-0000"></div></div>
    <div class="field"><label for="pf-resp">Responsável legal</label><input id="pf-resp" value="${esc(p.resp)}" placeholder="Obrigatório para menores de 18 anos"></div>
    <p class="hint">Use apenas dados fictícios nesta demonstração.</p>
    <p class="form-err" id="pf-err" hidden></p>
@@ -1606,7 +1606,7 @@ function openPatientForm(id,pre={},after){
     if(!v('nome')){err.textContent='Informe o nome completo.';err.hidden=false;return}
     if(!v('nasc')){err.textContent='Informe a data de nascimento.';err.hidden=false;return}
     if(age(v('nasc'))<18&&!v('resp')){err.textContent='Paciente menor de idade: informe o responsável legal.';err.hidden=false;return}
-    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:v('tel'),email:v('email'),emerg:v('emerg'),emergTel:v('emergTel'),resp:v('resp'),sit:$('#pf-sit').value};
+    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:fmtTel(v('tel')),email:v('email'),emerg:v('emerg'),emergTel:fmtTel(v('emergTel')),resp:v('resp'),sit:$('#pf-sit').value};
     if(id){Object.assign(getP(id),rec);audit('Cadastro atualizado',id)}
     else{const np={id:uid(),...rec,created:Date.now(),docs:{}};S.patients.push(np);ui.pid=np.id;ui.ptab='cadastro';audit('Paciente cadastrado',np.id)}
     save();after&&after();closeModal();toast('Cadastro salvo');if(current!=='pacientes')go('pacientes');else renderPacientes()};
@@ -1950,6 +1950,8 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.6',date:'27/12/2026',title:'Telefones no formato brasileiro',items:[
+  ['melhoria','Campos de telefone','Os telefones são formatados enquanto você digita, como (81) 99999-9999 ou (81) 3333-3333, e os já cadastrados aparecem no mesmo formato. Números de fora do Brasil, começando com +, ficam como foram digitados.']]},
  {v:'5.7.5',date:'27/12/2026',title:'Convite no formato de agenda e telefone do contato de emergência',items:[
   ['melhoria','Contato de emergência','No cadastro do paciente, o contato de emergência tem agora dois campos: nome do contato e telefone do contato. O que já estava cadastrado continua no campo do nome.'],
   ['melhoria','Convite do paciente','O convite enviado por WhatsApp ou e-mail traz o nome do paciente, o dia, a hora de início e de fim, o fuso horário e o link da sessão. A prévia do link mostra a logomarca, ZOEVITA e Karina Ximenes, Psicóloga.']]},
@@ -2444,6 +2446,16 @@ const PUBLIC_URL='https://app.zoevita.net.br/';
 function appBase(){const u=(S.prefs.tele&&S.prefs.tele.url)||'';if(/^https:\/\/\S+$/.test(u))return u.replace(/[?#].*$/,'').replace(/\/?$/,'/');if(location.protocol==='https:'&&/(^|\.)zoevita\.net\.br$/.test(location.hostname))return location.origin+'/';return PUBLIC_URL}
 function teleLink(a){if(!a.room){a.room=roomId();save()}return `${appBase()}?sala=${a.room}`}
 const onlyDigits=t=>String(t||'').replace(/\D/g,'');
+/* v5.7.6 — telefones no formato brasileiro: (81) 99999-9999, (81) 3333-3333. Números de fora (com +) ficam como estão. */
+function fmtTel(t){const raw=String(t||'').trim();if(!raw)return'';if(/^\+(?!55)/.test(raw))return raw;let d=raw.replace(/\D/g,'');
+  if((d.length===12||d.length===13)&&d.startsWith('55'))d=d.slice(2);if((d.length===11||d.length===12)&&d[0]==='0'&&d[1]!=='0')d=d.slice(1);
+  if(d.length===11)return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;if(d.length===10)return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+  if(d.length===9)return `${d.slice(0,5)}-${d.slice(5)}`;if(d.length===8)return `${d.slice(0,4)}-${d.slice(4)}`;return raw}
+function maskTel(v){if(/^\s*\+/.test(v))return v;const d=String(v||'').replace(/\D/g,'').slice(0,11);if(!d)return'';if(d.length<=2)return `(${d}`;const a=d.slice(0,2),r=d.slice(2);
+  if(r.length<=4)return `(${a}) ${r}`;const cut=r.length>8?5:4;return `(${a}) ${r.slice(0,cut)}-${r.slice(cut)}`}
+const TEL_SEL='input[type=tel],input[data-tel]';
+document.addEventListener('input',e=>{const el=e.target;if(!el||!el.matches||!el.matches(TEL_SEL))return;const before=el.value;const m=maskTel(before);if(m!==before){el.value=m;try{el.setSelectionRange(m.length,m.length)}catch(x){}}});
+document.addEventListener('blur',e=>{const el=e.target;if(el&&el.matches&&el.matches(TEL_SEL)&&el.value)el.value=fmtTel(el.value)},true);
 function waPhone(t){let d=onlyDigits(t);if(!d)return'';if(d.length<=11)d='55'+d.replace(/^0+/,'');return d}
 /* v5.7.5 — convite no formato de agenda: a prévia do link mostra a logomarca, ZOEVITA e Karina Ximenes, Psicóloga; o texto traz os dados da sessão. */
 function tzLabel(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}const city=(tz.split('/').pop()||'').replace(/_/g,' ');
@@ -2544,7 +2556,7 @@ async function docPDF(d){try{await loadLib('jspdf')}catch(e){toast('Não foi pos
   return pdf}
 ACT.docPdf=async()=>{if(!curDoc)return;const pdf=await docPDF(curDoc);if(!pdf)return;try{const nm=`${slug(curDoc.file||curDoc.title)}.pdf`;if(isNative()){await saveFile(nm,pdf.output('blob'));return}pdf.save(nm);toast('PDF gerado')}catch(e){toast('O navegador bloqueou o download. Use o arquivo HTML salvo no computador.')}};
 ACT.docPrint=()=>{if(isNative()){toast('No menu que vai abrir, escolha Imprimir');ACT.docPdf();return}try{window.print()}catch(e){}};
-function pInfoKV(p){return[['Nome completo',p.nome],['Nome social',p.social],['Data de nascimento',p.nasc?`${fmtK(p.nasc)} (${age(p.nasc)} anos)`:''],['Telefone',p.tel],['E-mail',p.email],['Contato de emergência',p.emerg],['Telefone do contato de emergência',p.emergTel],['Responsável legal',p.resp],['Situação',SIT[p.sit]],['Início do acompanhamento',fmtD(new Date(p.created))]]}
+function pInfoKV(p){return[['Nome completo',p.nome],['Nome social',p.social],['Data de nascimento',p.nasc?`${fmtK(p.nasc)} (${age(p.nasc)} anos)`:''],['Telefone',fmtTel(p.tel)],['E-mail',p.email],['Contato de emergência',p.emerg],['Telefone do contato de emergência',fmtTel(p.emergTel)],['Responsável legal',p.resp],['Situação',SIT[p.sit]],['Início do acompanhamento',fmtD(new Date(p.created))]]}
 const demoB=x=>x&&x.demo?[{demo:1}]:[];
 const apptTableRows=l=>l.map(a=>{const s=P(a.start);const t=S.tele.find(x=>x.apptId===a.id);return[fmtD(s),fmtT(s),a.mod==='online'?'Teleconsulta':'Presencial',t?`${t.durMin} min (realizada)`:`${a.dur} min`,STATUS[a.status]]});
 function emdrKV(r){return[['Alvo terapêutico',r.alvo],['Cognição negativa',r.cn],['Cognição positiva',r.cp],['VOC',r.voc?r.voc+' / 7':''],['SUD inicial',r.sudi!==''?r.sudi+' / 10':''],['SUD final',r.sudf!==''?r.sudf+' / 10':''],['Emoções associadas',r.emo],['Sensações corporais',r.sens],['Observações sobre o processamento',r.obs],['Intervenções realizadas',r.int],['Evolução e planejamento',r.plano],['Sets de estimulação',r.sets&&r.sets.length?`${r.sets.length} sets · ${r.sets.reduce((s,x)=>s+x.passes,0)} passagens`:''],['Situação',r.status==='rascunho'?'Rascunho':'Finalizado'],['Autoria',`${r.author}${r.crp?' · '+r.crp:''}`]]}
@@ -2620,7 +2632,7 @@ ACT.pFin=()=>{const t=finTables(),f=t.f;openDoc({title:'Relatório financeiro',s
   {h:'Resumo mensal'},{table:{head:['Mês','Faturado','Recebido','Despesas','Resultado'],rows:t.mon.map(m=>[m['Mês'],brl(m['Faturado (R$)']),brl(m['Recebido (R$)']),brl(m['Despesas (R$)']),brl(m['Resultado (R$)'])])}},
   {h:'Por paciente'},{table:{head:['Paciente','Sessões','Recebido','Em aberto'],w:[2,.8,1,1],rows:t.byP.map(r=>[r['Paciente']+(r['Demonstração']?' (demo)':''),r['Sessões cobradas'],brl(r['Recebido (R$)']),brl(r['Em aberto (R$)'])])}},
   {h:'Pendências'},{table:{head:['Data','Vencimento','Paciente','Valor','Situação'],rows:f.pend.map(c=>[fmtK(c.date),fmtK(c.due),pnm(c.pid),brl(c.amount),isLate(c)?'Em atraso':'No prazo'])}}]})};
-function patRows(){const pr=patRange();return S.patients.slice().sort((a,b)=>pname(a).localeCompare(pname(b))).map(p=>{const l=pr.ap.filter(a=>a.pid===p.id);return{'Nome':p.nome,'Nome social':p.social,'Nascimento':fmtK(p.nasc),'Situação':SIT[p.sit],'Telefone':p.tel,'E-mail':p.email,'Cadastro':fmtD(new Date(p.created)),'Realizadas':l.filter(a=>a.status==='realizado').length,'Faltas':l.filter(a=>a.status==='ausencia').length,'Cancelamentos':l.filter(a=>a.status==='cancelado').length,'Demonstração':dm(p)}})}
+function patRows(){const pr=patRange();return S.patients.slice().sort((a,b)=>pname(a).localeCompare(pname(b))).map(p=>{const l=pr.ap.filter(a=>a.pid===p.id);return{'Nome':p.nome,'Nome social':p.social,'Nascimento':fmtK(p.nasc),'Situação':SIT[p.sit],'Telefone':fmtTel(p.tel),'E-mail':p.email,'Cadastro':fmtD(new Date(p.created)),'Realizadas':l.filter(a=>a.status==='realizado').length,'Faltas':l.filter(a=>a.status==='ausencia').length,'Cancelamentos':l.filter(a=>a.status==='cancelado').length,'Demonstração':dm(p)}})}
 ACT.xPat=()=>{const pr=patRange();xlsx(`pacientes_${per()}.xlsx`,[['Pacientes',patRows()],['Agendamentos',pr.ap.map(a=>{const s=P(a.start);return{'Data':fmtD(s),'Hora':fmtT(s),'Paciente':pnm(a.pid),'Modalidade':a.mod==='online'?'Teleconsulta':'Presencial','Duração (min)':a.dur,'Situação':STATUS[a.status],'Demonstração':dm(a)}})]])};
 ACT.pPat=()=>{const pr=patRange();const rows=patRows();openDoc({title:'Relatório de pacientes e atendimentos',sub:`Período de ${fmtK(rp.from)} a ${fmtK(rp.to)}`,file:`relatorio-pacientes-${per()}`,blocks:[{kv:[['Pacientes ativos',String(pr.ativos)],['Inativos',String(pr.inativos)],['Consultas realizadas',String(pr.real)],['Faltas',String(pr.falt)],['Cancelamentos',String(pr.canc)]]},
   {h:'Pacientes'},{table:{head:['Paciente','Situação','Realizadas','Faltas','Cancel.'],w:[2.2,1.4,.8,.7,.7],rows:rows.map(r=>[r['Nome']+(r['Demonstração']?' (demo)':''),r['Situação'],r['Realizadas'],r['Faltas'],r['Cancelamentos']])}},
@@ -2661,7 +2673,7 @@ function drillData(k,mk){
     case'hoje':return{t:'Consultas de hoje',items:S.appts.filter(a=>a.start.slice(0,10)===tk&&a.status!=='cancelado').sort(byStart).map(ap),more:on('agenda')?{label:'Abrir a agenda do dia',act:'goAgendaDay'}:null};
     case'realizado':case'cancelado':case'ausencia':return{t:{realizado:'Realizadas',cancelado:'Cancelamentos',ausencia:'Ausências'}[k]+` · ${mesNome}`,items:mon.filter(a=>a.status===k).sort(byStart).reverse().map(ap),more:on('agenda')?{label:'Abrir a agenda do mês',act:'goAgendaMonth'}:null};
     case'ativos':return{t:'Pacientes ativos',items:S.patients.filter(p=>p.sit==='ativo').sort((a,b)=>pname(a).localeCompare(pname(b))).map(p=>({label:pname(p),sub:`${age(p.nasc)} anos · desde ${fmtD(new Date(p.created))}`,right:p.demo?'Demo':'',act:'openPatient',data:{pid:p.id}})),more:{label:'Abrir pacientes',act:'toPatients'}};
-    case'espera':return{t:'Lista de espera',items:S.waitlist.map(w=>({label:w.nome,sub:`${w.tel||'sem telefone'} · ${w.pref||'sem preferência'}`,act:'waitlist'})),more:{label:'Gerenciar a lista de espera',act:'waitlist'}};
+    case'espera':return{t:'Lista de espera',items:S.waitlist.map(w=>({label:w.nome,sub:`${fmtTel(w.tel)||'sem telefone'} · ${w.pref||'sem preferência'}`,act:'waitlist'})),more:{label:'Gerenciar a lista de espera',act:'waitlist'}};
     case'recebido':return{t:`Recebido · ${mesNome}`,items:F.charges.filter(c=>c.status==='pago'&&(c.paidAt||'').slice(0,7)===mk).sort((a,b)=>b.paidAt.localeCompare(a.paidAt)).map(ch),more:{label:'Abrir o financeiro',act:'goFin'}};
     case'atraso':return{t:'Cobranças em atraso',items:F.charges.filter(isLate).sort((a,b)=>a.due.localeCompare(b.due)).map(ch),more:{label:'Abrir o financeiro',act:'goFin'}};
     case'areceber':return{t:'A receber no prazo',items:F.charges.filter(c=>c.status==='pendente'&&!isLate(c)).sort((a,b)=>a.due.localeCompare(b.due)).map(ch),more:{label:'Abrir o financeiro',act:'goFin'}};
@@ -3503,7 +3515,7 @@ function srchRun(q){const terms=norm(q).split(/\s+/).filter(Boolean);const G=[];
   const hit=h=>{const n=norm(h);return terms.every(t=>n.includes(t))};const add=(g,items,max=6)=>{if(items.length)G.push({g,items:items.slice(0,max),more:Math.max(0,items.length-max)})};
   add('Telas e atalhos',srchScreens().filter(x=>hit(x.k)).map(x=>({...x,t:srchHi(x.t,terms)})),5);
   add('Pacientes',S.patients.filter(p=>hit([p.nome,p.social,p.tel,p.email].join(' '))).sort((a,b)=>(a.sit==='encerrado')-(b.sit==='encerrado')||pname(a).localeCompare(pname(b)))
-    .map(p=>({ic:SVG_I.person,t:srchHi(pname(p),terms),s:esc([p.sit==='ativo'?'Ativo':p.sit==='encerrado'?'Encerrado':p.sit,p.tel,p.email].filter(Boolean).join(' · ')),run:()=>ACT.openPatient({pid:p.id})})));
+    .map(p=>({ic:SVG_I.person,t:srchHi(pname(p),terms),s:esc([p.sit==='ativo'?'Ativo':p.sit==='encerrado'?'Encerrado':p.sit,fmtTel(p.tel),p.email].filter(Boolean).join(' · ')),run:()=>ACT.openPatient({pid:p.id})})));
   if(on('agenda')){const now=Date.now();
     add('Agenda',S.appts.filter(a=>hit([a.pid?pname(getP(a.pid)):a.guest||'Reunião',fmtD(P(a.start)),fmtT(P(a.start)),a.mod==='online'?'teleconsulta online video':'presencial',a.status,a.note].join(' ')))
       .sort((a,b)=>{const x=P(a.start)-now,y=P(b.start)-now;return (x<0)-(y<0)||Math.abs(x)-Math.abs(y)})
