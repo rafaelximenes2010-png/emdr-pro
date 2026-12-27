@@ -1110,7 +1110,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.7.1';
+const APP_VERSION='5.7.2';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1927,6 +1927,8 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.7.2',date:'27/12/2026',title:'Fotos reais nos fundos da câmera',items:[
+  ['melhoria','Fundos com fotos reais','A galeria do botão Fundo ganhou 14 fotos reais de uso livre: consultórios, home office, escritórios, salas de reunião, salas de estar e bibliotecas.']]},
  {v:'5.7.1',date:'27/12/2026',title:'Ajustes da teleconsulta depois do teste',items:[
   ['correcao','Vídeo da psicóloga fechado','Com a câmera desligada ou com Mostrar meu vídeo desmarcado, a tela do paciente não mostra mais a moldura vazia durante a estimulação.'],
   ['melhoria','Pedir pausa no canto','O botão Pedir pausa do paciente fica no canto inferior direito, fora do caminho do estímulo.'],
@@ -3094,7 +3096,10 @@ ACT.devClose=()=>{meterStop();closeModal()};
 /* --- v5.7: fundo da câmera (desfoque, fundos prontos e imagem própria), como no Teams ---
    O recorte da pessoa é feito no próprio aparelho (MediaPipe, em lib/mediapipe). Nenhuma imagem sai do aparelho. */
 const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfoque leve',blur:7},{id:'blur2',n:'Desfoque forte',blur:18},
- {id:'neutro',n:'Neutro'},{id:'grafite',n:'Grafite'}];
+ {id:'consultorio',n:'Consultório'},{id:'consultorio-aconchegante',n:'Consultório aconchegante'},{id:'poltrona',n:'Poltrona'},{id:'home-office',n:'Home office'},
+ {id:'escritorio-moderno',n:'Escritório moderno'},{id:'sala-reuniao',n:'Sala de reunião'},{id:'empresarial',n:'Empresarial'},{id:'coworking',n:'Coworking'},
+ {id:'sala-plantas',n:'Sala com plantas'},{id:'sala-clara',n:'Sala clara'},{id:'sala-estar',n:'Sala de estar'},{id:'minimalista',n:'Minimalista'},
+ {id:'biblioteca',n:'Biblioteca'},{id:'biblioteca-classica',n:'Biblioteca clássica'},{id:'neutro',n:'Neutro'},{id:'grafite',n:'Grafite'}];
 const BG={sel:'none',seg:null,segP:null,raw:null,out:null,vid:null,cv:null,g:null,mcv:null,mg:null,md:null,prev:null,img:null,imgId:null,tick:null,busy:false,lastT:-1,inv:0,err:''};
 const BG_KEY='zoevita.fundo',BG_MINE='zoevita.fundos.meus';
 function bgMine(){try{return JSON.parse(localStorage.getItem(BG_MINE)||'[]')}catch(e){return[]}}
