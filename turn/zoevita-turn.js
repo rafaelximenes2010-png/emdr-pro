@@ -20,6 +20,7 @@ export default {
     const cors = { 'Access-Control-Allow-Origin': ORIGINS.test(origin) ? origin : 'https://app.zoevita.net.br', 'Vary': 'Origin', 'Cache-Control': 'no-store' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: { ...cors, 'Access-Control-Allow-Methods': 'GET', 'Access-Control-Max-Age': '86400' } });
     if (url.pathname === '/ping') return new Response('ok', { headers: cors });
+    if (url.pathname === '/robots.txt') return new Response('User-agent: *\nAllow: /\n', { headers: { 'Content-Type': 'text/plain' } });
     if (url.pathname !== '/ice' || req.method !== 'GET') return new Response('Not found', { status: 404, headers: cors });
     if (origin && !ORIGINS.test(origin)) return new Response('Forbidden', { status: 403, headers: cors });
     if (!cache || Date.now() - cacheAt > 30 * 60e3) {
