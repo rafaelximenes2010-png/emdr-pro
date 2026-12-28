@@ -1,6 +1,6 @@
 /* Service worker do EMDR PRO: guarda o app para funcionar offline.
    Ao publicar uma nova versão, altere CACHE (ex.: emdrpro-v2) para forçar a atualização. */
-const CACHE = "emdrpro-v39";
+const CACHE = "emdrpro-v40";
 const RUNTIME = "emdrpro-externos-v1";
 const INBOX = "emdr-inbox"; // fontes e bibliotecas de PDF/Excel
 const FILES = ["./", "./index.html",
@@ -33,7 +33,8 @@ self.addEventListener("fetch", e => {
   // Páginas: tenta a rede primeiro (pega a versão nova) e cai para a cópia offline
   if (e.request.mode === "navigate") {
     const isApp = /\/(index\.html)?$/.test(url.pathname);
-    e.respondWith(fetch(e.request).then(res => { if (isApp && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", cp)); } return res; })
+    /* sempre a página mais nova: sem cache do navegador na navegação */
+    e.respondWith(fetch(e.request.url, { cache: "no-store", credentials: "same-origin" }).then(res => { if (isApp && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", cp)); } return res; })
       .catch(() => caches.match("./index.html")));
     return;
   }
