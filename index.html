@@ -532,7 +532,15 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 .pt-room .pt-head b{font-family:var(--f-display);font-size:1.2rem;font-weight:500;display:block;line-height:1.1}
 .pt-room .pt-head small{color:#D6BE82;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase}
 .pt-stage{position:relative;flex:1;min-height:0;background:#0C100A}
-.pt-stage #pt-remote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0C100A}
+.pt-stage #pt-remote{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;z-index:1}
+.pt-stage #pt-remote-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) brightness(.55) saturate(1.1);pointer-events:none;z-index:0}
+@media (min-aspect-ratio:1/1){.pt-stage #pt-remote{object-fit:cover}.pt-stage #pt-remote-bg{display:none}}
+@keyframes ptFadeA{from{opacity:0}to{opacity:1}}@keyframes ptFadeB{from{opacity:0}to{opacity:1}}
+.pt-mode.pj-show #proj{animation:ptFadeA .4s ease}
+.pt-mode:not(.pj-show) .pt-stage{animation:ptFadeB .45s ease}
+.pt-mode.pj-show #pt-remote-bg{display:none}
+.pt-mode.pt-screen #pt-remote-bg{display:none}
+.pt-stage #pt-msg{z-index:3}.pt-stage #pt-local{z-index:2}
 .pt-stage #pt-local{position:absolute;right:12px;top:12px;width:28%;max-width:160px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.55);transform:scaleX(-1)}
 .pt-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
 .pt-msg h1{font-family:var(--f-display);font-weight:500;font-size:1.9rem;color:#F3EFE3;margin:0}
@@ -567,6 +575,7 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 /* v2.2 — estimulação compartilhada na teleconsulta */
 .proj{position:fixed;inset:0;z-index:300;background:#000}
 .proj canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pj-ball{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;transform:translate3d(-999px,-999px,0);pointer-events:none}
 .pj-wait{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%);font-family:var(--f-body);font-size:1.1rem;font-weight:500;letter-spacing:.04em;text-align:center;pointer-events:none;max-width:80%}
 .pj-hud{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(0,0,0,.6);border-radius:12px;padding:8px;opacity:0;transition:opacity .3s;max-width:calc(100% - 32px)}
 .proj.hud-on .pj-hud{opacity:1}
@@ -1161,12 +1170,12 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.9.3';
+const APP_VERSION='5.9.4';
 const BUILTIN=[
-  {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
-  {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
-  {id:'b3',name:'Rápido',ppm:90,amp:80,size:26,motion:'suave',mode:'passagens',limit:36,secs:30}];
-const DEF_CFG={ppm:60,amp:85,size:28,motion:'suave',dot:'#4F8DFF',bg:'#000000',mode:'passagens',limit:30,secs:30,audio:false,vol:40,tone:440,shape:'luminoso',showPsi:true};
+  {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
+  {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
+  {id:'b3',name:'Rápido',ppm:90,amp:80,size:26,motion:'suave',mode:'passagens',limit:72,secs:30}];
+const DEF_CFG={ppm:60,amp:85,size:28,motion:'suave',dot:'#4F8DFF',bg:'#000000',mode:'passagens',limit:72,secs:30,audio:false,vol:40,tone:440,shape:'luminoso',showPsi:true};
 const SHAPES=[['luminoso','Ponto luminoso'],['esfera','Esfera suave'],['circulo','Círculo']];
 const BG3=[['Escuro','#000000'],['Neutro','#3A3D3C'],['Claro','#F2F2EE']];
 function drawDot(g,c,x,y,r){g.save();if(c.shape==='circulo'){g.fillStyle=c.dot;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
@@ -1185,7 +1194,7 @@ function save(){if(!ZDB.booted||!S)return;S._ts=Date.now();
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);S.cfg={...DEF_CFG,...S.cfg};migrate();return}}catch(e){}
   let old=null;try{old=JSON.parse(localStorage.getItem(OLDKEY)||'null')}catch(e){}
   S=seed();if(old){['profile','prefs','presets','cfg','feedback','role'].forEach(k=>{if(old[k]!==undefined)S[k]=old[k]})}migrate()}
-function migrate(){S.profile=deepDef(S.profile||{},DEF_PROFILE);S.prefs=deepDef(S.prefs||{},DEF_PREFS);S.notes=S.notes||[];S.reports=S.reports||[];S.tele=S.tele||[];if(S.teleLive===undefined)S.teleLive=null;S.feedback=S.feedback||[];if(S.seenUpd===undefined)S.seenUpd='';if(!S.fin)seedFin();save()}
+function migrate(){/* 5.9.4: série inicial padrão passa de 30 passagens para 36 idas e vindas (72 passagens) */if(S&&!S.mig36){if(S.cfg&&S.cfg.mode==='passagens'&&+S.cfg.limit===30)S.cfg.limit=72;if(S.tela&&S.tela.cfg&&S.tela.cfg.mode==='passagens'&&+S.tela.cfg.limit===30)S.tela.cfg.limit=72;S.mig36=1}S.profile=deepDef(S.profile||{},DEF_PROFILE);S.prefs=deepDef(S.prefs||{},DEF_PREFS);S.notes=S.notes||[];S.reports=S.reports||[];S.tele=S.tele||[];if(S.teleLive===undefined)S.teleLive=null;S.feedback=S.feedback||[];if(S.seenUpd===undefined)S.seenUpd='';if(!S.fin)seedFin();save()}
 
 /* ---------- v5.6 — armazenamento protegido: banco do aparelho criptografado + cópias automáticas ----------
    Os dados ficam no IndexedDB do aparelho, criptografados (AES-256-GCM) com uma chave gerada no próprio
@@ -1993,6 +2002,11 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.9.4',date:'28/12/2026',title:'Estimulação mais fluida e série de 36 idas e vindas',items:[
+  ['melhoria','Série padrão de 36 idas e vindas','A série inicial de estimulação já vem com 36 idas e vindas (72 passagens). Quem usava o padrão antigo de 30 passagens passa para o novo automaticamente.'],
+  ['melhoria','Bolinha mais fluida','A bolinha agora é movida pela placa de vídeo do aparelho, sem redesenhar a tela a cada quadro, e começa do centro em vez de saltar para a borda. Fica mais suave no celular.'],
+  ['melhoria','Transições suaves','A troca entre a estimulação e o vídeo da psicóloga acontece com um esmaecimento curto, sem pisca.'],
+  ['melhoria','Psicóloga um pouco mais distante no celular','No celular em pé, o paciente vê a imagem inteira da psicóloga, com o fundo desfocado ao redor, como do outro lado da mesa.']]},
  {v:'5.9.3',date:'28/12/2026',title:'Paciente frente a frente com a psicóloga fora da série',items:[
   ['correcao','Volta garantida ao vídeo da psicóloga','A cada 2 segundos a tela da psicóloga confirma para a do paciente se a série está correndo. Se uma ordem de pausar, parar ou interromper se perder no caminho, a tela do paciente se acerta sozinha e volta ao vídeo dela.'],
   ['melhoria','Vídeo da psicóloga em tela cheia','Fora da série, o vídeo da psicóloga ocupa a tela inteira do paciente, como numa consulta presencial.'],
@@ -2922,20 +2936,24 @@ window.addEventListener('storage',e=>{if(!PATIENT&&e.key===PJ_KEY&&e.newValue){t
 /* --- janela do paciente --- */
 const PJ={running:false,paused:false,phase:0,passes:0,setMs:0,last:0,raf:0,cv:null,g:null,dpr:1,ending:false,cfg:null,stT:0,el:null,hudT:0,bye:false,keyH:null,rsH:null};
 function renderProj(){projTeardown();const el=document.createElement('div');el.id='proj';el.className='proj';
-  el.innerHTML=`<canvas aria-hidden="true"></canvas><div class="pj-wait" id="pj-wait">Aguarde o início da estimulação</div><div class="pj-hud"><button data-act="pjLocalToggle" id="pj-lt">Iniciar</button><button data-act="pjLocalStop">Interromper</button><button data-act="pjFs">Tela cheia</button><button data-act="pjClose">Fechar</button></div>`;
-  document.body.appendChild(el);document.title='Estimulação · ZOEVITA';PJ.el=el;PJ.cv=el.querySelector('canvas');PJ.g=PJ.cv.getContext('2d');PJ.cfg={...S.cfg};PJ.bye=false;
+  el.innerHTML=`<canvas aria-hidden="true" hidden></canvas><i class="pj-ball" id="pj-ball" aria-hidden="true"></i><div class="pj-wait" id="pj-wait">Aguarde o início da estimulação</div><div class="pj-hud"><button data-act="pjLocalToggle" id="pj-lt">Iniciar</button><button data-act="pjLocalStop">Interromper</button><button data-act="pjFs">Tela cheia</button><button data-act="pjClose">Fechar</button></div>`;
+  document.body.appendChild(el);document.title='Estimulação · ZOEVITA';PJ.el=el;PJ.cv=el.querySelector('canvas');PJ.g=null;PJ.ball=el.querySelector('#pj-ball');PJ.bk='';PJ.cfg={...S.cfg};PJ.bye=false;
   const fit=()=>{PJ.dpr=Math.min(window.devicePixelRatio||1,2);PJ.cv.width=Math.round(innerWidth*PJ.dpr);PJ.cv.height=Math.round(innerHeight*PJ.dpr)};fit();PJ.rsH=fit;window.addEventListener('resize',fit);
   el.addEventListener('pointermove',()=>{el.classList.add('hud-on');clearTimeout(PJ.hudT);PJ.hudT=setTimeout(()=>el.classList.remove('hud-on'),2000)});
   PJ.keyH=e=>{if(current!=='estimulo')return;if(e.code==='Space'){e.preventDefault();ACT.pjLocalToggle()}else if(e.key==='Escape'&&PJ.running)pjFinish('interrompido')};document.addEventListener('keydown',PJ.keyH);
   PJ.last=0;PJ.raf=requestAnimationFrame(pjFrame);PJ.stT=setInterval(pjStatus,300);pjUi();send({type:'hello'})}
 function projTeardown(){if(!PJ.el)return;if(PJ.running)pjFinish('interrompido');cancelAnimationFrame(PJ.raf);clearInterval(PJ.stT);PJ.el.remove();PJ.el=null;PJ.cv=null;document.title='ZOEVITA';
   if(PJ.keyH)document.removeEventListener('keydown',PJ.keyH);if(PJ.rsH)window.removeEventListener('resize',PJ.rsH);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function pjBallStyle(c){const k=[c.size,c.dot,c.shape,c.bg].join('|');if(PJ.bk===k||!PJ.ball)return;PJ.bk=k;const b=PJ.ball,r=c.size/2;PJ.el.style.background=c.bg;
+  b.style.width=b.style.height=c.size+'px';
+  b.style.background=c.shape==='esfera'?`radial-gradient(circle at 35% 35%,#fff 0,${c.dot} 35%,${c.dot} 100%)`:c.dot;
+  b.style.boxShadow=c.shape==='circulo'?'none':c.shape==='esfera'?`0 ${r*.2}px ${r*.5}px rgba(0,0,0,.35)`:`0 0 ${r*1.2}px ${r*.25}px ${c.dot}`}
 function pjFrame(ts){const dt=PJ.last?Math.min(ts-PJ.last,100):0;PJ.last=ts;const c=PJ.cfg;
-  if(PJ.running&&!PJ.paused){const prev=PJ.phase;PJ.phase+=dt/(60000/c.ppm);PJ.setMs+=dt;const n=Math.floor(PJ.phase)-Math.floor(prev);for(let i=0;i<n;i++){PJ.passes++;if(PATIENT)ptBeep(PJ.passes%2?1:-1)}
+  if(PJ.running&&!PJ.paused){const prev=PJ.phase;PJ.phase+=dt/(60000/c.ppm);PJ.setMs+=dt;const n=Math.max(0,Math.floor(PJ.phase))-Math.max(0,Math.floor(prev));for(let i=0;i<n;i++){PJ.passes++;if(PATIENT)ptBeep(PJ.passes%2?1:-1)}
     if(c.mode==='tempo'&&PJ.setMs>=c.secs*1000)PJ.ending=true;if((c.mode==='passagens'&&PJ.passes>=c.limit)||(PJ.ending&&n>0)){PJ.phase=PJ.passes;pjFinish('concluído')}}
-  const cv=PJ.cv;if(!cv)return;if(!PJ.g){PJ.raf=requestAnimationFrame(pjFrame);return}const g=PJ.g,W=cv.width,H=cv.height,d=PJ.dpr;g.fillStyle=c.bg;g.fillRect(0,0,W,H);
-  {const p=PJ.phase;const pos=(!PJ.running&&!PJ.passes)?0:c.motion==='linear'?(f=>f<1?-1+2*f:3-2*f)(((p%2)+2)%2):-Math.cos(Math.PI*p);const r=c.size/2*d;const span=Math.max(0,(W/2-r-14*d))*(c.amp/100);
-    drawDot(g,c,W/2+pos*span,H/2,r)}
+  if(!PJ.el)return;const W=PJ.el.clientWidth||innerWidth,H=PJ.el.clientHeight||innerHeight;pjBallStyle(c);
+  {const p=PJ.phase;const pos=(!PJ.running&&!PJ.passes)?0:c.motion==='linear'?(f=>f<1?-1+2*f:3-2*f)(((p%2)+2)%2):-Math.cos(Math.PI*p);const r=c.size/2;const span=Math.max(0,(W/2-r-14))*(c.amp/100);
+    const b=PJ.ball;if(b)b.style.transform=`translate3d(${(W/2+pos*span-r).toFixed(2)}px,${(H/2-r).toFixed(2)}px,0)`}
   if(PJ.el)PJ.raf=requestAnimationFrame(pjFrame)}
 /* Paciente: a estimulação só ocupa a tela enquanto a série está correndo. Parada, pausada, entre séries ou
    encerrada, a tela volta ao vídeo da psicóloga em tela cheia. */
@@ -2952,7 +2970,7 @@ ACT.ptReload=()=>location.reload();
 function ptShowSync(){if(!PATIENT)return;const on=document.body.classList.contains('pj-present')&&!!PJ.running&&!PJ.paused;if(document.body.classList.contains('pj-show')!==on){document.body.classList.toggle('pj-show',on);try{ptVideos()}catch(e){}}
   /* no iPhone o vídeo pode parar ao mudar de tamanho: garante que continua tocando */
   const r=$('#pt-remote');if(r&&r.srcObject&&r.paused&&!r._try){r._try=1;setTimeout(()=>{r._try=0},1500);ptPlay(r)}const l=$('#pt-local');if(l&&l.srcObject&&l.paused&&!l.hidden)l.play().catch(()=>{})}
-function pjStart(cfg){if(cfg)PJ.cfg={...PJ.cfg,...cfg};PJ.t0=Date.now();try{fxStop();dynBreath(false)}catch(e){}PJ.patientPause=false;if(PATIENT){document.body.classList.add('pj-running','pj-present');document.body.classList.toggle('hide-psi',PJ.cfg.showPsi===false)}PJ.running=true;PJ.paused=false;PJ.phase=0;PJ.passes=0;PJ.setMs=0;PJ.ending=false;PJ.bye=false;pjUi();pjStatus()}
+function pjStart(cfg){if(cfg)PJ.cfg={...PJ.cfg,...cfg};PJ.t0=Date.now();try{fxStop();dynBreath(false)}catch(e){}PJ.patientPause=false;if(PATIENT){document.body.classList.add('pj-running','pj-present');document.body.classList.toggle('hide-psi',PJ.cfg.showPsi===false)}PJ.running=true;PJ.paused=false;PJ.phase=-.5;PJ.passes=0;PJ.setMs=0;PJ.ending=false;PJ.bye=false;pjUi();pjStatus()}
 function pjFinish(reason){if(PATIENT)document.body.classList.remove('pj-running');const set={ts:Date.now(),durMs:Math.round(PJ.setMs),passes:PJ.passes,ppm:PJ.cfg.ppm,motion:PJ.cfg.motion,reason,remote:true,test:!!PJ.test};const wasTest=PJ.test&&reason==='concluído';PJ.test=false;if(PATIENT&&wasTest)setTimeout(ptFeedback,200);PJ.running=false;PJ.paused=false;if(set.passes||set.durMs>500)send({type:'set',set});pjUi();pjStatus()}
 function pjStatus(){if(current!=='estimulo')return;send({type:'status',running:PJ.running,paused:PJ.paused,patientPause:!!PJ.patientPause,passes:PJ.passes,setMs:Math.round(PJ.setMs)})}
 function pjUi(){const w=$('#pj-wait');if(w){const bg=(PJ.cfg&&PJ.cfg.bg||'#000').replace('#','');const lum=bg.length>=6?(parseInt(bg.slice(0,2),16)*299+parseInt(bg.slice(2,4),16)*587+parseInt(bg.slice(4,6),16)*114)/1000:0;
@@ -3271,12 +3289,12 @@ ACT.presentStop=()=>presentStop(false);
 /* --- espelho ao vivo da estimulação (o que o paciente vê) --- */
 const MIR={cfg:null,running:false,paused:false,phase:0,passes:0,setMs:0,last:0,raf:0};
 function mirApply(m){MIR.cfg=MIR.cfg||{...S.cfg};if(m.cfg)MIR.cfg={...MIR.cfg,...m.cfg};
-  if(m.type==='start'){Object.assign(MIR,{running:true,paused:false,phase:0,passes:0,setMs:0})}else if(m.type==='pause')MIR.paused=true;else if(m.type==='resume')MIR.paused=false;else if(m.type==='stop')MIR.running=false;else if(m.type==='present'&&!m.on)MIR.running=false}
+  if(m.type==='start'){Object.assign(MIR,{running:true,paused:false,phase:-.5,passes:0,setMs:0})}else if(m.type==='pause')MIR.paused=true;else if(m.type==='resume')MIR.paused=false;else if(m.type==='stop')MIR.running=false;else if(m.type==='present'&&!m.on)MIR.running=false}
 function mirSync(st){if(!st.running){if(MIR.running)MIR.running=false;MIR.passes=st.passes||MIR.passes;return}MIR.paused=!!st.paused;if(Math.abs((st.passes||0)-MIR.passes)>1){MIR.phase=st.passes;MIR.passes=st.passes}}
 function mirStop(){cancelAnimationFrame(MIR.raf);MIR.raf=0;MIR.running=false}
 function mirLoop(){cancelAnimationFrame(MIR.raf);MIR.last=0;const fr=ts=>{const cv=$('#mir');if(!cv||!MEET.present){MIR.raf=0;return}
   const c=MIR.cfg||S.cfg;const dt=MIR.last?Math.min(ts-MIR.last,100):0;MIR.last=ts;
-  if(MIR.running&&!MIR.paused){const prev=MIR.phase;MIR.phase+=dt/(60000/c.ppm);MIR.setMs+=dt;MIR.passes+=Math.floor(MIR.phase)-Math.floor(prev)}
+  if(MIR.running&&!MIR.paused){const prev=MIR.phase;MIR.phase+=dt/(60000/c.ppm);MIR.setMs+=dt;MIR.passes+=Math.max(0,Math.floor(MIR.phase))-Math.max(0,Math.floor(prev))}
   const wrap=$('#mir-wrap');const pd=RTC.pdims||{w:16,h:9};const ar=pd.w/pd.h;const bw=wrap.clientWidth,bh=wrap.clientHeight;let w=bw,h=bw/ar;if(h>bh){h=bh;w=bh*ar}
   const dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px'}
   const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle=c.bg;g.fillRect(0,0,W,H);const k=W/((RTC.pdims&&RTC.pdims.w)||1280);
@@ -3520,7 +3538,7 @@ function ptBeep(side){const c=PJ.cfg;if(!c||!c.audio||!ptAC||c.vol<=0)return;try
 function renderPatient(){document.body.classList.add('pt-mode');document.title='Teleconsulta · Karina Ximenes';const logo=($('.brand-logo')||{}).src||'';
   let el=$('#pt-room');if(!el){el=document.createElement('div');el.id='pt-room';el.className='pt-room';document.body.appendChild(el)}
   el.innerHTML=`<div class="pt-head">${logo?`<img src="${logo}" alt="">`:''}<div><b>${esc(profile().name)}</b><small>Teleconsulta</small></div></div>
-  <div class="pt-stage"><video id="pt-screen" autoplay playsinline muted></video><video id="pt-remote" autoplay playsinline></video><video id="pt-local" autoplay playsinline muted hidden></video><div class="pt-msg" id="pt-msg"></div></div>
+  <div class="pt-stage"><video id="pt-screen" autoplay playsinline muted></video><video id="pt-remote-bg" autoplay playsinline muted aria-hidden="true"></video><video id="pt-remote" autoplay playsinline></video><video id="pt-local" autoplay playsinline muted hidden></video><div class="pt-msg" id="pt-msg"></div></div>
   <div class="pt-bar" id="pt-bar"></div><button class="pt-stop" data-act="ptStop">PARAR</button><button class="pt-pause" data-act="ptPause">Pedir pausa</button>`;
   current='estimulo';renderProj();PJ.cfg={...DEF_CFG};ptState(ptJoined?RTC.state:'idle')}
 function ptState(st,info){RTC.state=st;if(st==='bye'||st==='idle')ptSoundBtn(false);const m=$('#pt-msg');if(!m)return;
@@ -3539,7 +3557,7 @@ function ptState(st,info){RTC.state=st;if(st==='bye'||st==='idle')ptSoundBtn(fal
 function ptPlay(v){if(!v||!v.srcObject)return;const p=v.play();if(p&&p.catch)p.catch(()=>{if(v.id!=='pt-remote')return;v.muted=true;v.play().then(()=>ptSoundBtn(true)).catch(()=>ptSoundBtn(true))})}
 function ptSoundBtn(on){let b=$('#pt-sound');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('button');b.id='pt-sound';b.className='pt-sound';b.setAttribute('data-act','ptSound');b.innerHTML=`${IC.mic||''}<span>Toque para ouvir a psicóloga</span>`;document.body.appendChild(b)}
 ACT.ptSound=()=>{const r=$('#pt-remote');try{ptAC&&ptAC.resume&&ptAC.resume()}catch(e){}if(r){r.muted=false;r.play().then(()=>ptSoundBtn(false)).catch(()=>{r.muted=true;r.play().catch(()=>{})})}else ptSoundBtn(false)};
-function ptVideos(){const sv=$('#pt-screen');if(sv&&sv.srcObject!==RTC.screen){sv.srcObject=RTC.screen||null;ptPlay(sv)}document.body.classList.toggle('pt-screen',!!RTC.screen);const r=$('#pt-remote'),l=$('#pt-local');if(r&&r.srcObject!==RTC.remote){r.srcObject=RTC.remote||null;ptPlay(r)}if(l){if(l.srcObject!==RTC.local)l.srcObject=RTC.local||null;l.hidden=!RTC.local||!RTC.local.getVideoTracks().length||RTC.state==='pre'||RTC.state==='idle'}
+function ptVideos(){const sv=$('#pt-screen');if(sv&&sv.srcObject!==RTC.screen){sv.srcObject=RTC.screen||null;ptPlay(sv)}document.body.classList.toggle('pt-screen',!!RTC.screen);const r=$('#pt-remote'),l=$('#pt-local'),rb=$('#pt-remote-bg');if(r&&r.srcObject!==RTC.remote){r.srcObject=RTC.remote||null;ptPlay(r)}if(rb&&rb.srcObject!==RTC.remote){rb.srcObject=RTC.remote||null;if(RTC.remote)rb.play().catch(()=>{})}if(l){if(l.srcObject!==RTC.local)l.srcObject=RTC.local||null;l.hidden=!RTC.local||!RTC.local.getVideoTracks().length||RTC.state==='pre'||RTC.state==='idle'}
   const m=$('#pt-msg');if(m&&RTC.state==='on'){m.hidden=!!RTC.remote;if(!RTC.remote)m.innerHTML='<h1>Conectando o vídeo…</h1>'}}
 function ptPre(){if(RTC.state!=='pre')return;ptState('pre');const v=$('#pre-v');if(v)v.srcObject=RTC.local||null;meterStart('#pre-lvl')}
 ACT.ptPrep=async()=>{try{ptAC=ptAC||new(window.AudioContext||window.webkitAudioContext)();ptAC.resume&&ptAC.resume()}catch(e){}await rtcMedia();RTC.state='pre';ptPre()};
