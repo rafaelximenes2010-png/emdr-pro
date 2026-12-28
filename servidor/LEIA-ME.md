@@ -1,0 +1,28 @@
+# ZOEVITA · servidor seguro
+
+Guarda os prontuários fora do aparelho, sem que o servidor consiga lê-los.
+
+## Como protege
+- **Criptografia de ponta a ponta.** O app compacta e cifra todos os dados (AES-256-GCM) antes de enviar. A chave do cofre é criada no aparelho e guardada no servidor só "embrulhada" pela senha da psicóloga e pelo código de recuperação. Nem quem administra a Cloudflare lê os dados.
+- **Login.** E-mail + senha, sem aplicativo autenticador (a pedido). A senha nunca sai do aparelho: dela se derivam a chave de login e a chave do cofre, com PBKDF2-SHA256 de 600 mil iterações. O 2º fator (TOTP) existe no servidor, mas está desligado no app.
+- **Proteções de acesso.** Bloqueio após 5 senhas erradas (espera progressiva até 1 h), limite de tentativas por IP, sessões por aparelho (até 30 dias, encerram após 3 dias sem uso), "Desconectar os outros aparelhos", só o app pode chamar o servidor (CORS), registro de acessos sem conteúdo clínico.
+- **Código de recuperação.** Criado junto com a conta (aparece uma vez). Se a senha for esquecida, ele abre o cofre e define uma senha nova; os outros aparelhos são desconectados. **Sem a senha e sem o código, ninguém recupera os dados.**
+
+## Cópias (backup)
+- Cada salvamento vira uma versão; as últimas 30 ficam sempre guardadas.
+- Todo dia às 03h (Recife) o servidor marca uma cópia do dia (30 dias) e do mês (12 meses).
+- Restaurar uma cópia não apaga nada: a versão atual também fica guardada.
+- Continua valendo a cópia protegida por senha baixada no aparelho (Personalizar › Cópia de segurança).
+
+## Peças
+- `worker.js`: Cloudflare Worker (API em `/api/*`).
+- `schema.sql`: tabelas do banco D1.
+- `../lib/servidor.js`: parte do app (login, criptografia, envio e conflitos entre aparelhos).
+- `teste.mjs`: 31 verificações do servidor (`npx wrangler dev` e depois `node servidor/teste.mjs`).
+- `teste-telas.mjs`: 22 verificações das telas em dois aparelhos simulados (computador e celular).
+
+## Variáveis do Worker (Secrets)
+`PEPPER` (texto aleatório longo), `TOTP_KEY` (32 bytes em base64), `SETUP_CODE` (convite para criar a conta), `ORIGINS` (endereços do app, separados por vírgula). Banco D1 ligado como `DB`. Gatilho cron `0 6 * * *`.
+
+## Custo
+Cabe no plano gratuito da Cloudflare (Workers e D1: 5 GB, 100 mil gravações por dia). Um consultório usa uma fração disso.

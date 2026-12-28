@@ -28,7 +28,7 @@
   const V = "1.0", D = "15/11/2026", MIN = "Minuta para revisão jurídica";
 
   const docs = [
-  { id: "privacidade", slug: "privacidade", title: "Política de Privacidade e Proteção de Dados", short: "Privacidade", version: V, date: D, status: MIN,
+  { id: "privacidade", slug: "privacidade", title: "Política de Privacidade e Proteção de Dados", short: "Privacidade", version: "1.1", date: "28/12/2026", status: MIN,
     intro: "Esta Política explica, em linguagem direta, quais dados pessoais a ZOEVITA trata, para quê, com qual base legal, com quem são compartilhados, por quanto tempo são guardados e como você exerce seus direitos, conforme a Lei nº 13.709/2018 (LGPD).",
     sections: [
       { h: "1. Quem somos e quem responde pelos dados", p: [
@@ -38,8 +38,8 @@
         "[REVISÃO JURÍDICA: confirmar a qualificação de controlador e operador em cada operação e formalizar o contrato de operação de dados com cada profissional.]"
       ]},
       { h: "2. Onde os dados ficam hoje", p: [
-        "Na versão atual, os dados clínicos e cadastrais ficam guardados no próprio aparelho do profissional (memória local do navegador ou do aplicativo). A ZOEVITA não mantém cópia central do prontuário e não tem acesso ao conteúdo clínico.",
-        "Isso significa que a guarda, a cópia de segurança e a proteção física do aparelho são responsabilidade do profissional. A plataforma oferece bloqueio por PIN, bloqueio por inatividade e cópia de segurança protegida por senha para apoiar essa guarda."
+        "Os dados clínicos e cadastrais ficam guardados no aparelho do profissional, criptografados. Quando o profissional cria a conta no servidor seguro, uma cópia também é guardada na nuvem (Cloudflare). Ela é criptografada no aparelho antes de sair, com uma chave que só a senha ou o código de recuperação do profissional abre. A ZOEVITA e a Cloudflare não conseguem ler o conteúdo clínico.",
+        "Sem a conta no servidor seguro, os dados ficam só no aparelho, e as cópias dependem do profissional. A guarda da senha, do código de recuperação e do aparelho é responsabilidade do profissional. A plataforma oferece bloqueio por PIN, bloqueio por inatividade e cópia de segurança protegida por senha para apoiar essa guarda."
       ]},
       { h: "3. Dados que tratamos", ul: [
         "Profissional: nome, registro no CRP, especialidade, contatos, preferências de uso, aceites dos termos e registros de atividade no aparelho.",
@@ -63,6 +63,7 @@
       { h: "5. Compartilhamento com fornecedores", p: ["A ZOEVITA não vende dados, não os usa para publicidade e não usa prontuários para treinar inteligência artificial ou para análises secundárias. Fornecedores técnicos envolvidos:"], ul: [
         "GitHub (Microsoft), Estados Unidos: hospedagem do código do aplicativo e do site. Recebe dados técnicos de acesso (IP, navegador).",
         "Cloudflare, rede global: servidor de notificações. Recebe endereço de entrega, horários e códigos de sala, sem nomes nem dados clínicos.",
+        "Cloudflare, servidor seguro (quando ativado pelo profissional): guarda a cópia criptografada do prontuário, ilegível para a Cloudflare, e os dados da conta profissional (nome, e-mail, CRP, aparelhos conectados e registro de acessos). [REVISÃO JURÍDICA: definir a região de armazenamento e a hipótese de transferência internacional.]",
         "Serviços de notificação do sistema (Apple, Google ou Mozilla, conforme o aparelho): entregam o aviso ao aparelho.",
         "PeerJS (servidores públicos de sinalização e retransmissão): estabelecem a conexão da teleconsulta. O vídeo trafega criptografado de ponta a ponta entre os aparelhos (DTLS-SRTP).",
         "Reconhecimento de fala do navegador (Google no Chrome, Apple no Safari): usado apenas se a transcrição for ativada com autorização do paciente; o áudio é processado pelo fornecedor do navegador."
@@ -72,6 +73,7 @@
         "Documentos psicológicos e o material que os fundamenta: no mínimo 5 (cinco) anos, conforme as normas do CFP (Resolução CFP nº 06/2019, art. 15), podendo ser ampliado por lei ou decisão judicial.",
         "Dados financeiros: pelo prazo exigido pela legislação fiscal. [REVISÃO JURÍDICA: confirmar prazo.]",
         "Lembretes no servidor de notificações: apagados até 25 minutos após o envio. Inscrição do aparelho: até ser desativada.",
+        "Servidor seguro: últimas 30 versões, uma cópia por dia dos últimos 30 dias e uma por mês do último ano. Uma informação apagada no aplicativo pode continuar nessas cópias até o fim desses prazos.",
         "Registros do Canal de Privacidade: pelo prazo necessário para comprovar o atendimento. [A PREENCHER: prazo.]",
         "Após os prazos, os dados são eliminados de forma segura ou anonimizados, salvo obrigação legal de guarda."
       ]},
@@ -80,7 +82,7 @@
       { h: "10. Atualizações desta Política", p: ["Mudanças relevantes geram nova versão, com data, e são comunicadas no aplicativo. O histórico de versões fica disponível na Central de Privacidade."] }
     ]},
 
-  { id: "seguranca", slug: "seguranca", title: "Política de Segurança da Informação", short: "Segurança", version: V, date: D, status: MIN,
+  { id: "seguranca", slug: "seguranca", title: "Política de Segurança da Informação", short: "Segurança", version: "1.1", date: "28/12/2026", status: MIN,
     intro: "Esta Política descreve as medidas técnicas e operacionais de segurança da ZOEVITA. Os itens indicam se o controle está em funcionamento ou ainda planejado. A ZOEVITA não declara ser 100% segura nem possui certificação de segurança.",
     sections: [
       { h: "1. Princípios", ul: ["Mínimo acesso necessário: cada perfil vê apenas o que precisa.", "Sigilo clínico acima de conveniência técnica.", "Rastreabilidade das ações sensíveis.", "Transparência sobre o que ainda não está implementado."] },
@@ -93,13 +95,14 @@
         "Cópia de segurança protegida por senha (criptografia AES-256-GCM com chave derivada por PBKDF2).",
         "Notificações sem dados clínicos e sem nome do paciente na tela bloqueada, salvo escolha do profissional.",
         "Gravação de sessão desligada por padrão e condicionada à autorização registrada do paciente.",
+        "Dados guardados no aparelho em banco criptografado (AES-256-GCM), com cópia automática diária dos últimos 14 dias.",
+        "Servidor seguro, quando ativado: conta da psicóloga com CRP, por e-mail e senha; criptografia de ponta a ponta; bloqueio após tentativas erradas; cópias automáticas; lista de aparelhos conectados.",
         "Bibliotecas de terceiros empacotadas com o aplicativo, com versão fixa."
       ]},
       { h: "3. Controles planejados (ainda não implementados)", ul: [
-        "Contas individuais com senha forte e autenticação multifator (MFA) para profissionais. Hoje os perfis são locais ao aparelho.",
-        "Criptografia dos dados armazenados no aparelho com chave do usuário (hoje a proteção é o bloqueio do aplicativo e do próprio aparelho).",
-        "Servidor central com isolamento por profissional e por vínculo com o paciente.",
-        "Backups automáticos criptografados fora do aparelho e testes periódicos de restauração.",
+        "Autenticação em dois fatores para a conta da psicóloga e contas individuais para a equipe. Hoje a conta usa e-mail e senha, e os perfis da equipe são locais ao aparelho.",
+        "Criptografia dos dados no aparelho com chave derivada da senha do usuário (hoje a chave é gerada e guardada no próprio aparelho).",
+        "Rotina formal de testes periódicos de restauração das cópias.",
         "Monitoramento de atividades suspeitas e alertas.",
         "Rotina formal de atualização de dependências e gestão de vulnerabilidades, com revisão a cada versão.",
         "Revisão periódica de permissões em contas reais."
@@ -108,8 +111,8 @@
         "Senhas e PIN: não compartilhar; PIN com no mínimo 6 dígitos; trocar ao suspeitar de exposição.",
         "Aparelho: manter bloqueio de tela, sistema atualizado e criptografia do aparelho ligada.",
         "Cópias de segurança: sempre com senha, guardadas em local protegido; nunca enviar por e-mail ou mensagem.",
-        "Acesso administrativo técnico: administradores técnicos não têm acesso rotineiro ao conteúdo clínico. Acesso excepcional exigirá justificativa escrita, autorização do profissional responsável e registro. [Hoje não existe acesso técnico ao conteúdo clínico, pois ele fica no aparelho.]",
-        "Continuidade: em caso de perda do aparelho, restaurar a última cópia de segurança em outro aparelho."
+        "Acesso administrativo técnico: administradores técnicos não têm acesso rotineiro ao conteúdo clínico. Acesso excepcional exigirá justificativa escrita, autorização do profissional responsável e registro. [Hoje não existe acesso técnico ao conteúdo clínico: no aparelho e no servidor ele fica criptografado.]",
+        "Continuidade: em caso de perda do aparelho, entrar na conta do servidor seguro em outro aparelho ou restaurar a última cópia de segurança baixada."
       ]},
       { h: "5. Incidentes e vazamentos", ol: [
         "Quem identificar suspeita de incidente comunica imediatamente pelo Canal de Privacidade (tipo \"Comunicação de incidente\").",
@@ -138,7 +141,7 @@
     intro: "O sigilo é dever ético da psicóloga e do psicólogo. A ZOEVITA foi desenhada para apoiar esse dever.",
     sections: [
       { h: "1. Como a plataforma protege o sigilo", ul: [
-        "Cada profissional acessa somente os prontuários do próprio aparelho e de seus pacientes.",
+        "Cada profissional acessa somente os prontuários de seus pacientes, no próprio aparelho ou pela própria conta no servidor seguro.",
         "A Recepção vê agenda e cadastro, mas não vê prontuário. O Administrador configura o sistema, mas não vê conteúdo clínico.",
         "Toda abertura de prontuário, alteração, exportação e impressão fica registrada.",
         "O paciente, pelo link da teleconsulta, vê somente a própria sala. Não há área em que um paciente veja dados de outro.",
@@ -220,18 +223,19 @@
 
   /* Termo mostrado ao paciente na sala, antes da primeira consulta online.
      Ao mudar o texto, suba a "version": quem aceitou a versão antiga recebe a nova na próxima sessão. */
-  const termoPaciente = { version: "1.0", date: "27/12/2026", status: MIN, title: "Termo de atendimento psicológico online",
+  const termoPaciente = { version: "1.1", date: "28/12/2026", status: MIN, title: "Termo de atendimento psicológico online",
     sections: [
       { h: "1. Como é o atendimento", p: ["O atendimento é feito por vídeo, em horário combinado, pela sala da ZOEVITA. Você pode tirar dúvidas, fazer uma pausa ou encerrar o acompanhamento a qualquer momento.", "Valores, duração, frequência, faltas e remarcações são combinados diretamente com a psicóloga."] },
       { h: "2. Sigilo", p: ["O que você conta é protegido pelo sigilo profissional. A psicóloga só pode quebrá-lo nas situações previstas no Código de Ética, contando apenas o necessário."] },
       { h: "3. Tecnologia usada", p: ["A sala funciona pelo navegador. O vídeo e o áudio trafegam criptografados entre o seu aparelho e o da psicóloga. Nenhuma tecnologia é totalmente livre de falhas."], ul: ["Fique em um lugar reservado e, se puder, use fones.", "Não compartilhe o link da sua sessão.", "Se a conexão cair, abra o mesmo link de novo ou fale com a psicóloga pelo contato combinado."] },
       { h: "4. Gravação", p: ["A sessão não é gravada nem transcrita sem a sua autorização. Se for preciso, ela será pedida à parte, e você pode recusar."] },
       { h: "5. Urgências", p: ["Esta sala não é um serviço de emergência. Em situação de risco, ligue para o SAMU (192) ou procure o pronto atendimento mais próximo. O CVV atende pelo 188, 24 horas.", "Se houver risco, a psicóloga pode indicar atendimento presencial. Mantenha com ela a cidade onde você está e um contato de emergência atualizados."] },
-      { h: "6. Seus dados", p: ["A psicóloga registra seu cadastro, as sessões e a evolução do atendimento em prontuário, porque as normas da profissão exigem e para cuidar de você.", "Esses registros ficam guardados com ela, em sigilo, por no mínimo 5 anos. Não são vendidos nem usados para publicidade.", "Você pode pedir acesso, correção e informações sobre seus dados à psicóloga ou pelo e-mail " + ORG.email + "."] },
+      { h: "6. Seus dados", p: ["A psicóloga registra seu cadastro, as sessões e a evolução do atendimento em prontuário, porque as normas da profissão exigem e para cuidar de você.", "Esses registros ficam guardados em sigilo por no mínimo 5 anos, no aparelho dela e, de forma criptografada, em um serviço de nuvem que não consegue lê-los. Não são vendidos nem usados para publicidade.", "Você pode pedir acesso, correção e informações sobre seus dados à psicóloga ou pelo e-mail " + ORG.email + "."] },
       { h: "7. Registro deste aceite", p: ["Ao aceitar, ficam guardados o nome digitado, a data, a hora, o navegador usado e este texto. Você pode pedir uma cópia à psicóloga.", "Foro: o da jurisdição da inscrição principal da psicóloga no Conselho Regional de Psicologia."] }
     ]};
 
   const changes = [
+    { v: "1.2", date: "28/12/2026", text: "Privacidade e Segurança: inclui o servidor seguro (cópia criptografada na nuvem, prazos das cópias e fornecedor). Termo de atendimento online: explica onde os registros ficam guardados." },
     { v: "1.1", date: "27/12/2026", text: "Consentimentos: inclui o aceite do termo de atendimento online pelo paciente, na sala de teleconsulta." },
     { v: "1.0", date: D, text: "Primeira versão (minuta) da Central de Privacidade, Segurança e Ética: 9 documentos, aceite registrado, canal com protocolo." }
   ];

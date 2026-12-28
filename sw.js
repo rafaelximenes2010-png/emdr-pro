@@ -1,6 +1,6 @@
 /* Service worker do EMDR PRO: guarda o app para funcionar offline.
    Ao publicar uma nova versão, altere CACHE (ex.: emdrpro-v2) para forçar a atualização. */
-const CACHE = "emdrpro-v37";
+const CACHE = "emdrpro-v38";
 const RUNTIME = "emdrpro-externos-v1";
 const INBOX = "emdr-inbox"; // fontes e bibliotecas de PDF/Excel
 const FILES = ["./", "./index.html",
@@ -9,7 +9,7 @@ const FILES = ["./", "./index.html",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon-180-v3.png", "./icons/apple-touch-icon-167-v3.png", "./icons/apple-touch-icon-152-v3.png", "./icons/apple-touch-icon-120-v3.png", "./icons/logo-app-v3.png",
   "./fonts/eb-garamond-latin-400-italic.woff2", "./fonts/eb-garamond-latin-400-normal.woff2", "./fonts/eb-garamond-latin-500-italic.woff2", "./fonts/eb-garamond-latin-500-normal.woff2", "./fonts/eb-garamond-latin-600-normal.woff2", "./fonts/eb-garamond-latin-ext-400-italic.woff2", "./fonts/eb-garamond-latin-ext-400-normal.woff2", "./fonts/eb-garamond-latin-ext-500-italic.woff2", "./fonts/eb-garamond-latin-ext-500-normal.woff2", "./fonts/eb-garamond-latin-ext-600-normal.woff2", "./fonts/figtree-latin-400-normal.woff2", "./fonts/figtree-latin-500-normal.woff2", "./fonts/figtree-latin-600-normal.woff2", "./fonts/figtree-latin-700-normal.woff2", "./fonts/figtree-latin-ext-400-normal.woff2", "./fonts/figtree-latin-ext-500-normal.woff2", "./fonts/figtree-latin-ext-600-normal.woff2", "./fonts/figtree-latin-ext-700-normal.woff2", "./fonts/fonts.css", "./fonts/ibm-plex-mono-latin-400-normal.woff2", "./fonts/ibm-plex-mono-latin-500-normal.woff2", "./fonts/ibm-plex-mono-latin-ext-400-normal.woff2", "./fonts/ibm-plex-mono-latin-ext-500-normal.woff2",
-  "./lib/jspdf.umd.min.js", "./lib/xlsx.full.min.js", "./lib/peerjs.min.js"];
+  "./lib/servidor.js", "./lib/jspdf.umd.min.js", "./lib/xlsx.full.min.js", "./lib/peerjs.min.js"];
 const EXTERNOS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
@@ -29,6 +29,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   if (url.origin !== location.origin) return; // sala de vídeo e links externos passam direto
+  if (url.pathname.startsWith("/api/")) return; // servidor seguro: nunca guardar em cache
   if (url.pathname.includes("/site/")) return; // site público: fica fora do cache do aplicativo
   // Páginas: tenta a rede primeiro (pega a versão nova) e cai para a cópia offline
   if (e.request.mode === "navigate") {
