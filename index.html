@@ -1035,7 +1035,7 @@ body.zv-locked .app{visibility:hidden}
 .pt-trb .rec-live{color:#F3A0A0}
 
 /* v5.7.3 — Leveza na sessão */
-.fx-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9000}
+.fx-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .lev{display:flex;flex-direction:column;gap:10px}
 .lev-h{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mt-mut,var(--muted));margin-top:6px}
 .lev-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -1153,7 +1153,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.9.0';
+const APP_VERSION='5.9.1';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1985,6 +1985,9 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.9.1',date:'28/12/2026',title:'Entrada do paciente e reações na sessão',items:[
+  ['correcao','Entrada do paciente','A chamada passa a usar um servidor de retransmissão quando a internet do celular ou da empresa não deixa ligar um aparelho direto ao outro. As duas telas agora dizem o que está acontecendo: sala ainda não aberta, ou conexão que não completou.'],
+  ['melhoria','Reações e acessórios','As reações da Leveza aparecem dentro do vídeo do atendimento, não por cima do app, e somem sozinhas em 5 segundos. Os acessórios também ficam 5 segundos e não ficam guardados para a próxima sessão.']]},
  {v:'5.9.0',date:'28/12/2026',title:'Configurações de tela, valor por paciente e aceite do termo',items:[
   ['novo','Valor da consulta na ficha','Cada paciente tem o próprio valor, no cadastro. Em branco, vale o valor padrão do Financeiro.'],
   ['novo','Conta como entrada de dinheiro','Caixinha em cada consulta, já marcada. Ao desmarcar, o sistema pede a justificativa e a sessão fica registrada à parte, fora de recebido, a receber e atraso.'],
@@ -2996,6 +2999,14 @@ const PATIENT=!!SALA;
 LIBS.peer=[['lib/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'],()=>window.Peer];
 const RTC={peer:null,conn:null,call:null,local:null,remote:null,role:null,room:null,state:'off',tries:0,dialT:0,mic:true,cam:true};
 const hostId=room=>`kxemdr-${room}-psi`;
+/* Retransmissão (TURN da Cloudflare): faz o vídeo passar quando a rede do celular ou da empresa
+   não deixa ligar um aparelho direto ao outro. Se o servidor não responder, segue com os padrões do PeerJS. */
+const ICE_URL='https://zoevita-turn.rafael-ximenes-2010.workers.dev/ice';
+const ICE_DEF=[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
+let ICE={at:0,list:null};
+async function rtcIce(){if(ICE.list&&Date.now()-ICE.at<3*3600e3)return ICE.list;try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),3500);const r=await fetch(ICE_URL,{signal:ctl.signal,cache:'no-store'});clearTimeout(t);
+  if(r.ok){const j=await r.json();if(j&&Array.isArray(j.iceServers)&&j.iceServers.length){ICE={at:Date.now(),list:[...j.iceServers,...ICE_DEF]};return ICE.list}}}catch(e){}return null}
+async function rtcPeerOpts(){const l=await rtcIce();return l?{debug:0,config:{iceServers:l,sdpSemantics:'unified-plan'}}:{debug:0}}
 function silentStream(){try{const ac=new(window.AudioContext||window.webkitAudioContext)();const d=ac.createMediaStreamDestination();return d.stream}catch(e){return new MediaStream()}}
 async function rtcMedia(){if(RTC.local)return RTC.local;const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return null;
   const dv=k=>{const id=PATIENT?'':telaDev(k);return id?{deviceId:{ideal:id}}:{}};
@@ -3008,22 +3019,23 @@ function rtcStop(){clearTimeout(RTC.dialT);const role=RTC.role;bgTeardown();RTC.
   if(RTC.local)RTC.local.getTracks().forEach(t=>t.stop());Object.assign(RTC,{peer:null,conn:null,call:null,local:null,remote:null,state:'off',tries:0});if(role)rtcUi()}
 async function rtcHost(room,force){if(!room)return;if(!force&&(RTC.pendingHost===room||(RTC.role==='psi'&&RTC.room===room&&RTC.peer&&!RTC.peer.destroyed)))return;RTC.pendingHost=room;try{await loadLib('peer')}catch(e){RTC.pendingHost=null;rtcState('err','Não foi possível carregar a sala de vídeo. Verifique a internet.');return}
   rtcStop();RTC.role='psi';RTC.room=room;if(S.teleLive){RTC.cam=S.teleLive.cam!==false;RTC.mic=S.teleLive.mic!==false}rtcState('start');await rtcMedia();if(RTC.role!=='psi'){RTC.pendingHost=null;return}
-  const pr=new Peer(hostId(room),{debug:0});RTC.peer=pr;RTC.pendingHost=null;
+  const po=await rtcPeerOpts();if(RTC.role!=='psi'||RTC.room!==room){RTC.pendingHost=null;return}const pr=new Peer(hostId(room),po);RTC.peer=pr;RTC.pendingHost=null;RTC.stuck=false;
   pr.on('open',()=>{RTC.tries=0;rtcState(RTC.conn&&RTC.conn.open?'on':'wait')});
   pr.on('call',c=>{if(!RTC.admitted){try{c.close()}catch(e){}return}try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=c;c.answer(RTC.local||silentStream());c.on('stream',st=>{RTC.remote=st;rtcUi()});c.on('close',()=>{if(RTC.call===c){RTC.remote=null;rtcUi()}})});
   pr.on('connection',c=>{try{RTC.conn&&RTC.conn!==c&&RTC.conn.close()}catch(e){}RTC.conn=c;RTC.admitted=false;
-    c.on('open',()=>{rtcState('on');send({type:'cfg',cfg:S.cfg});send({type:'cam',on:RTC.cam&&!!(RTC.local&&RTC.local.getVideoTracks().length)});if(TR.on)trxTellPatient();const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente entrou na sala de teleconsulta',a&&a.pid);toast('O paciente entrou na sala')});
+    clearTimeout(RTC.stuckT);RTC.stuckT=setTimeout(()=>{if(RTC.conn===c&&!c.open&&RTC.role==='psi'){RTC.stuck=true;rtcState('wait');toast('O paciente tentou entrar, mas a internet não deixou a conexão completar.')}},15000);
+    c.on('open',()=>{clearTimeout(RTC.stuckT);RTC.stuck=false;rtcState('on');send({type:'cfg',cfg:S.cfg});send({type:'cam',on:RTC.cam&&!!(RTC.local&&RTC.local.getVideoTracks().length)});if(TR.on)trxTellPatient();const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente entrou na sala de teleconsulta',a&&a.pid);toast('O paciente entrou na sala')});
     c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;MEET.termWait=null;MEET.termReq=null;PJC.ts=0;PJC.st=null;RTC.rtt=null;rtcState('wait')}})});
   pr.on('disconnected',()=>{if(RTC.role==='psi'){try{pr.reconnect()}catch(e){}}});
   pr.on('error',e=>{if(e&&e.type==='unavailable-id'&&RTC.tries++<10){rtcState('start','Reabrindo a sala…');setTimeout(()=>{if(RTC.role==='psi'&&RTC.room===room)rtcHost(room,true)},3000)}else if(e&&e.type!=='peer-unavailable')rtcState('err','A sala caiu ('+(e.type||'erro')+'). Toque em Reabrir a sala.')})}
 async function rtcJoin(room){try{await loadLib('peer')}catch(e){ptState('err','Não foi possível abrir a sala. Verifique a internet e tente de novo.');return}
-  RTC.role='pac';RTC.room=room;await rtcMedia();ptState('wait');
-  const pr=new Peer(undefined,{debug:0});RTC.peer=pr;pr.on('open',()=>rtcDial());
+  RTC.role='pac';RTC.room=room;await rtcMedia();RTC.jt0=Date.now();RTC.miss=0;RTC.reach=0;ptState('wait');
+  const po=await rtcPeerOpts();const pr=new Peer(po);RTC.peer=pr;pr.on('open',()=>rtcDial());
   pr.on('call',c=>{if(c.metadata&&c.metadata.kind==='screen'){try{RTC.screenCall&&RTC.screenCall.close()}catch(e){}RTC.screenCall=c;c.answer();c.on('stream',st=>{RTC.screen=st;ptVideos()});c.on('close',()=>{if(RTC.screenCall===c){RTC.screen=null;RTC.screenCall=null;ptVideos()}})}else{try{c.close()}catch(e){}}});
   pr.on('disconnected',()=>{if(RTC.role==='pac'){try{pr.reconnect()}catch(e){}}});
-  pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,4000)}else if(e&&e.type!=='unavailable-id')ptState('err','A conexão caiu. Toque em Entrar novamente.')})}
+  pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){RTC.miss++;ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,4000)}else if(e&&e.type==='network'||e&&e.type==='server-error'||e&&e.type==='socket-error'){ptState('err','Não foi possível falar com o servidor da sala. Verifique a internet e toque em Tentar de novo.')}else if(e&&e.type!=='unavailable-id')ptState('err','A conexão caiu. Toque em Tentar de novo.')})}
 function rtcDial(){if(RTC.role!=='pac'||!RTC.peer||RTC.peer.destroyed)return;if(RTC.conn&&RTC.conn.open)return;const id=hostId(RTC.room);
-  const c=RTC.peer.connect(id,{reliable:true});c.on('open',()=>{RTC.conn=c;ptState('lobby');send({type:'hello',termo:1,w:innerWidth,h:innerHeight,name:ptName()})});
+  const c=RTC.peer.connect(id,{reliable:true});clearTimeout(RTC.dialW);RTC.dialW=setTimeout(()=>{if(!c.open&&RTC.role==='pac'&&!(RTC.conn&&RTC.conn.open)){RTC.reach++;try{c.close()}catch(e){}ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,2000)}},15000);c.on('open',()=>{clearTimeout(RTC.dialW);RTC.conn=c;ptState('lobby');send({type:'hello',termo:1,w:innerWidth,h:innerHeight,name:ptName()})});
   c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){ptTermoClose();RTC.conn=null;RTC.remote=null;try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=null;if(PJ.running)pjFinish('conexão perdida');if(RTC.role==='pac'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,3000)}}})}
 function rtcToggle(kind){if(!RTC.local)return;const tr=kind==='mic'?RTC.local.getAudioTracks():RTC.local.getVideoTracks();RTC[kind]=!RTC[kind];if(!PATIENT&&S.teleLive){S.teleLive[kind]=RTC[kind];save()}tr.forEach(t=>t.enabled=RTC[kind]);if(kind==='cam'&&!PATIENT)send({type:'cam',on:RTC.cam});if(kind==='cam'&&BG.raw)BG.raw.enabled=RTC.cam;if(PATIENT){RTC.state==='pre'?ptPre():ptBar()}else meetRender()}
 ACT.rtcMic=()=>rtcToggle('mic');ACT.rtcCam=()=>rtcToggle('cam');
@@ -3134,7 +3146,7 @@ ACT.meetOpen=()=>{MEET.open=true;MEET.min=false;meetRender()};
 ACT.meetMin=()=>{MEET.min=true;trayClose();meetRender()};
 ACT.meetMax=()=>{MEET.min=false;meetRender()};
 ACT.meetPane=d=>{MEET.pane=MEET.pane===d.p?null:d.p;trayClose();meetRender()};
-function meetStatusTxt(){const con=!!(RTC.conn&&RTC.conn.open);return con?(RTC.remote?'Paciente conectado':'Conectando o vídeo…'):RTC.state==='err'?'Sala fora do ar':RTC.state==='start'?'Abrindo a sala…':'Aguardando o paciente'}
+function meetStatusTxt(){const con=!!(RTC.conn&&RTC.conn.open);return con?(RTC.remote?'Paciente conectado':'Conectando o vídeo…'):RTC.state==='err'?'Sala fora do ar':RTC.state==='start'?'Abrindo a sala…':RTC.stuck?'O paciente tentou entrar, mas a internet não deixou a conexão completar. Continuamos tentando.':'Aguardando o paciente'}
 function meetRender(){const a=meetLive();if(!a||!MEET.open){meetClose();return}
   if(canClinical()&&!RTC.role&&a.room)rtcHost(a.room);
   const el=meetEl();const p={nome:apptName(a)};const pname=x=>x.nome;const logo=($('.brand-logo')||{}).src||'';const recOn=!!(REC.mr&&REC.mr.state==='recording');const con=!!(RTC.conn&&RTC.conn.open);
@@ -3370,12 +3382,17 @@ const EMO_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOn
 const stimBusy=()=>PATIENT?!!PJ.running:!!(PJC.st&&PJC.st.running);
 /* ---------- reações (animação por cima da tela, nas duas pontas) ---------- */
 const FX={cv:null,g:null,parts:[],raf:0,cap:null,capT:0};
-function fxCanvas(){if(FX.cv&&document.body.contains(FX.cv))return;const c=document.createElement('canvas');c.className='fx-layer';c.setAttribute('aria-hidden','true');document.body.appendChild(c);FX.cv=c;FX.g=c.getContext('2d');fxSize()}
-function fxSize(){if(!FX.cv)return;const d=Math.min(2,devicePixelRatio||1);FX.cv.width=innerWidth*d;FX.cv.height=innerHeight*d;FX.d=d}
+/* a animação fica dentro do quadro do vídeo do atendimento (não por cima do app) e dura 5 segundos */
+const FX_MS=5000;
+function fxHost(){if(PATIENT)return $('.pt-stage');const r=$('#rtc-remote');return r?r.closest('.mt-tile'):null}
+function fxCanvas(){const host=fxHost();if(!host){if(FX.cv)FX.cv.remove();return false}if(!FX.cv){const c=document.createElement('canvas');c.className='fx-layer';c.setAttribute('aria-hidden','true');FX.cv=c;FX.g=c.getContext('2d')}
+  if(FX.cv.parentNode!==host)host.appendChild(FX.cv);fxSize();return true}
+function fxDim(){const r=FX.cv&&FX.cv.getBoundingClientRect();return{W:Math.max(1,r?r.width:innerWidth),H:Math.max(1,r?r.height:innerHeight)}}
+function fxSize(){if(!FX.cv)return;const d=Math.min(2,devicePixelRatio||1),{W,H}=fxDim();if(FX.cv.width!==Math.round(W*d)||FX.cv.height!==Math.round(H*d)){FX.cv.width=Math.round(W*d);FX.cv.height=Math.round(H*d)}FX.d=d}
 window.addEventListener('resize',fxSize);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function fxBurst(x,y,n,cols,sp){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=rnd(.3,1)*sp;FX.parts.push({t:'p',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.06,life:rnd(55,85),c:cols[i%cols.length],r:rnd(1.6,3)})}}
-function fxPlay(k){const it=FX_LIST.find(f=>f.k===k);if(!it)return;fxCanvas();const W=innerWidth,H=innerHeight,P=FX.parts;
+function fxPlay(k){const it=FX_LIST.find(f=>f.k===k);if(!it)return;if(!fxCanvas())return;FX.parts=[];FX.cap=null;const{W,H}=fxDim(),P=FX.parts;FX.t0=Date.now();clearTimeout(FX.endT);FX.endT=setTimeout(fxStop,FX_MS+100);
   const emo=(e,n,mode)=>{for(let i=0;i<n;i++){const s=rnd(26,52);if(mode==='up')P.push({t:'e',e,x:rnd(.05,.95)*W,y:H+rnd(10,260),vx:rnd(-.4,.4),vy:-rnd(1.6,3.2),sw:rnd(0,6),s,life:rnd(140,220)});
     else if(mode==='fall')P.push({t:'e',e,x:rnd(0,W),y:-rnd(10,300),vx:rnd(-.6,.6),vy:rnd(1.2,2.6),sw:rnd(0,6),s,life:rnd(160,240)});
     else P.push({t:'e',e,x:rnd(.05,.95)*W,y:rnd(.08,.8)*H,vx:0,vy:0,sw:0,s,life:rnd(60,140),tw:1,d:rnd(0,40)})}};
@@ -3388,25 +3405,26 @@ function fxPlay(k){const it=FX_LIST.find(f=>f.k===k);if(!it)return;fxCanvas();co
     paz:()=>{emo('🕊️',8,'up');emo('🍃',8,'fall')},arcoiris:()=>{emo('🌈',5,'tw');emo('☁️',5,'up')},abraco:()=>{emo('🤗',10,'up');emo('💛',8,'up')}})[k]();
   if(it.cap){FX.cap=it.cap;FX.capT=Date.now()}
   if(!FX.raf)FX.raf=requestAnimationFrame(fxTick)}
-function fxTick(){const g=FX.g,d=FX.d||1,W=innerWidth,H=innerHeight;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const keep=[];
+function fxTick(){FX.raf=0;if(!FX.parts.length&&!FX.cap){fxStop();return}if(!fxCanvas()){fxStop();return}const g=FX.g,d=FX.d||1,{W,H}=fxDim();g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const keep=[];
+  const el=Date.now()-FX.t0;if(el>=FX_MS){fxStop();return}const fade=Math.min(1,(FX_MS-el)/700);
   for(const p of FX.parts){if(p.d>0){p.d--;keep.push(p);continue}
-    if(p.t==='r'){p.y+=p.vy;p.vy+=.12;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fill();if(p.y<=p.boom||p.vy>=0){fxBurst(p.x,p.y,70,[p.c,'#ffffff',p.c],rnd(3.5,5.5));continue}keep.push(p);continue}
-    p.life--;if(p.life<=0)continue;const a=Math.min(1,p.life/40);g.globalAlpha=a;
+    if(p.t==='r'){p.y+=p.vy;p.vy+=.12;g.globalAlpha=fade;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.6,0,7);g.fill();if(p.y<=p.boom||p.vy>=0){fxBurst(p.x,p.y,70,[p.c,'#ffffff',p.c],rnd(3.5,5.5));continue}keep.push(p);continue}
+    p.life--;if(p.life<=0)continue;const a=Math.min(1,p.life/40)*fade;g.globalAlpha=a;
     if(p.t==='p'){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
     else if(p.t==='c'){p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.rot+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.rot*2)));g.restore()}
     else if(p.t==='b'){p.x+=p.vx+Math.sin(p.y/50+p.sw)*.6;p.y+=p.vy;const gr=g.createRadialGradient(p.x-p.r*.35,p.y-p.r*.35,p.r*.1,p.x,p.y,p.r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.7,'rgba(190,220,255,.12)');gr.addColorStop(1,'rgba(255,255,255,.5)');g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
     else{p.x+=p.vx+Math.sin(p.y/45+p.sw)*.5;p.y+=p.vy;const sc=p.tw?.6+.4*Math.sin((p.life)/9):1;g.font=`${p.s*sc}px ${EMO_FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(p.e,p.x,p.y)}
     g.globalAlpha=1;if(p.y<-120||p.y>H+400||p.x<-200||p.x>W+200)continue;keep.push(p)}
   FX.parts=keep;const ct=Date.now()-FX.capT;
-  if(FX.cap&&ct<3600){const a=Math.min(1,ct/300,(3600-ct)/400);g.globalAlpha=a;g.font=`600 ${Math.min(46,W/14)}px "EB Garamond",Georgia,serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(FX.cap).width+60;
+  if(FX.cap&&ct<3600){const a=Math.min(1,ct/300,(3600-ct)/400)*fade;g.globalAlpha=a;g.font=`600 ${Math.min(46,W/14)}px "EB Garamond",Georgia,serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(FX.cap).width+60;
     g.fillStyle='rgba(20,24,18,.55)';const y=H*.2;g.beginPath();g.roundRect?g.roundRect(W/2-w/2,y-34,w,68,34):g.rect(W/2-w/2,y-34,w,68);g.fill();g.fillStyle='#F3EFE3';g.fillText(FX.cap,W/2,y+2);g.globalAlpha=1}else FX.cap=null;
-  if(FX.parts.length||FX.cap)FX.raf=requestAnimationFrame(fxTick);else{FX.raf=0;g.clearRect(0,0,W,H)}}
-function fxStop(){FX.parts=[];FX.cap=null}
+  if(FX.parts.length||FX.cap)FX.raf=requestAnimationFrame(fxTick);else fxStop()}
+function fxStop(){FX.parts=[];FX.cap=null;clearTimeout(FX.endT);if(FX.raf)cancelAnimationFrame(FX.raf);FX.raf=0;if(FX.cv){if(FX.g){FX.g.setTransform(1,0,0,1,0,0);FX.g.clearRect(0,0,FX.cv.width,FX.cv.height)}FX.cv.remove()}}
 ACT.fx=d=>{if(stimBusy()){toast('As reações ficam guardadas durante a estimulação.');return}if(!(RTC.conn&&RTC.conn.open))toast('Só você vê: o paciente ainda não está na sala.');fxPlay(d.k);send({type:'fx',k:d.k});
   const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit(`Reação enviada na teleconsulta: ${(FX_LIST.find(f=>f.k===d.k)||{}).n||d.k}`,a&&a.pid)};
 /* ---------- acessórios no vídeo da psicóloga (posição pelo rosto, no próprio aparelho) ---------- */
 BG.acc='none';BG.face=null;BG.faceP=null;BG.box=null;BG.fn=0;
-try{BG.acc=localStorage.getItem('zoevita.acessorio')||'none';if(!ACC_LIST.some(a=>a.k===BG.acc))BG.acc='none'}catch(e){}
+try{localStorage.removeItem('zoevita.acessorio')}catch(e){}/* acessório aparece por 5 segundos e some; não fica guardado para a próxima sessão */
 async function bgLoadFace(){if(BG.face)return BG.face;if(!BG.faceP)BG.faceP=(async()=>{const V=await import('./lib/mediapipe/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks('lib/mediapipe/wasm');
   const mk=delegate=>V.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'lib/mediapipe/blaze_face_short_range.tflite',delegate},runningMode:'VIDEO',minDetectionConfidence:.5});
   let f;try{f=await mk('GPU')}catch(e){f=await mk('CPU')}BG.face=f;return f})().catch(e=>{BG.faceP=null;throw e});return BG.faceP}
@@ -3423,7 +3441,7 @@ function bgDrawAcc(g,W,H,v){const a=ACC_LIST.find(x=>x.k===BG.acc);const b=BG.bo
   else if(a.ear){const ear=b.lear||b.rear;const ex=ear?ear.x*sx:cx+w*.45,ey=ear?ear.y*sy-w*.35:top;g.translate(ex,ey);g.rotate(ang);g.font=`${w*.45}px ${EMO_FONT}`;g.textBaseline='middle';g.fillText(a.e,0,0)}
   else{g.translate(cx,top+w*.12);g.rotate(ang);const s=a.k==='coroa'?w*.85:a.hat?w*.55:w*1.15;g.font=`${s}px ${EMO_FONT}`;g.textBaseline='bottom';g.fillText(a.e,0,a.hat?-w*.02:w*.08)}
   g.restore()}
-async function accSet(k){BG.acc=k;try{localStorage.setItem('zoevita.acessorio',k)}catch(e){}BG.box=null;
+async function accSet(k){clearTimeout(BG.accT);BG.acc=k;BG.box=null;if(k!=='none')BG.accT=setTimeout(()=>{if(BG.acc===k)accSet('none')},FX_MS);
   if(k!=='none'){try{await bgLoadFace()}catch(e){toast('Não foi possível carregar os acessórios neste aparelho.');BG.acc='none';levUi();return}}
   await bgEnsure();levUi()}
 ACT.accSet=d=>accSet(d.k);
@@ -3469,7 +3487,7 @@ function ptState(st,info){RTC.state=st;const m=$('#pt-msg');if(!m)return;
     pre:`<div class="pre"><h1 style="font-size:1.5rem">Confira câmera e microfone</h1><div class="pre-vid"><video id="pre-v" autoplay playsinline muted></video>${RTC.local&&RTC.local.getVideoTracks().length&&RTC.cam?'':'<div class="off-msg">Câmera desligada</div>'}</div>
       <div class="dev-meter"><span id="pre-lvl"></span></div><div class="pre-row"><button class="pt-ib ${RTC.cam?'':'off'}" data-act="rtcCam">${RTC.cam?IC.cam:IC.camoff}<span>Câmera</span></button><button class="pt-ib ${RTC.mic?'':'off'}" data-act="rtcMic">${RTC.mic?IC.mic:IC.micoff}<span>Microfone</span></button><button class="pt-ib" data-act="devices">${IC.gear}<span>Dispositivos</span></button></div>
       ${RTC.local?'':'<p>Não conseguimos acessar a câmera e o microfone. Você pode entrar mesmo assim, ou tocar no cadeado da barra de endereço e permitir.</p>'}<div class="field" style="width:100%;text-align:left"><label for="pt-name" style="color:#B9C0A8">Seu nome</label><input id="pt-name" value="${esc(ptName())}" placeholder="Como quer ser chamado(a)" autocomplete="given-name" style="background:#272C23;color:#F3EFE3;border-color:#343A2F"></div><button class="btn primary huge" style="max-width:320px" data-act="ptJoin">Pedir para participar</button></div>`,
-    wait:`<h1>Você está na sala</h1><p>Aguardando a psicóloga iniciar o atendimento. Mantenha esta tela aberta.</p>`,
+    wait:RTC.reach?`<h1>Conectando…</h1><p>A psicóloga está na sala, mas a internet deste aparelho está demorando para ligar a chamada. Continuamos tentando.</p><p style="font-size:.9rem">Se demorar, troque de rede (Wi-Fi ou dados móveis) e toque em Tentar de novo.</p><button class="btn primary" style="max-width:320px" data-act="ptJoin">Tentar de novo</button>`:(RTC.miss>=3?`<h1>Você está na sala</h1><p>A psicóloga ainda não abriu esta sala. Mantenha esta tela aberta: você entra assim que ela abrir.</p><p style="font-size:.9rem">Se ela já está na chamada, peça um convite novo.</p>`:`<h1>Você está na sala</h1><p>Aguardando a psicóloga iniciar o atendimento. Mantenha esta tela aberta.</p>`),
     lobby:`<h1>Pedido enviado</h1><p>Aguarde: a psicóloga vai permitir sua entrada em instantes.</p>`,
     denied:`<h1>Entrada não permitida</h1><p>Se acha que foi um engano, fale com a psicóloga.</p>`,
     on:'',err:`<h1>Não conectou</h1><p>${esc(info||'Verifique a internet.')}</p><button class="btn primary huge" style="max-width:320px" data-act="ptJoin">Tentar de novo</button>`,
