@@ -463,7 +463,7 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 @media (max-width:560px){.mt-btn span.t{display:none}.mt-btn{min-width:44px;padding:8px 6px}.mt-leave span{display:none}.mt-leave{padding:0 12px}}
 /* paciente no padrão Teams */
 .pt-room{background:var(--mt-bg)!important}
-.pt-head{background:var(--mt-top);border-bottom:1px solid var(--mt-line)}
+.pt-room .pt-head{background:var(--mt-top);border-bottom:1px solid var(--mt-line)}
 .pt-bar{background:var(--mt-top);border-top:1px solid var(--mt-line)}
 .pt-ib{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:66px;padding:8px 10px;border-radius:10px;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:.72rem;cursor:pointer}
 .pt-ib svg{width:22px;height:22px}
@@ -527,10 +527,10 @@ input[type="range"]{width:100%;accent-color:var(--accent)}
 /* tela do paciente */
 .pt-mode .app,.pt-mode #inst,.pt-mode .inst-arrow{display:none!important}
 .pt-room{position:fixed;inset:0;background:#141A11;color:#F3EFE3;display:flex;flex-direction:column;font-family:var(--f-body)}
-.pt-head{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
-.pt-head img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #D6BE82}
-.pt-head b{font-family:var(--f-display);font-size:1.2rem;font-weight:500;display:block;line-height:1.1}
-.pt-head small{color:#D6BE82;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase}
+.pt-room .pt-head{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.pt-room .pt-head img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #D6BE82}
+.pt-room .pt-head b{font-family:var(--f-display);font-size:1.2rem;font-weight:500;display:block;line-height:1.1}
+.pt-room .pt-head small{color:#D6BE82;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase}
 .pt-stage{position:relative;flex:1;min-height:0;background:#0C100A}
 .pt-stage #pt-remote{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0C100A}
 .pt-stage #pt-local{position:absolute;right:12px;top:12px;width:28%;max-width:160px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid rgba(255,255,255,.55);transform:scaleX(-1)}
@@ -938,6 +938,9 @@ mark.lg-todo{background:var(--gold-soft);color:inherit;border-radius:4px;padding
 .zv-acc-d{border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
 .zv-acc-d summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:.9rem}
 .zv-acc-txt{max-height:40vh;overflow-y:auto;padding:0 14px 12px;font-size:.88rem}
+.tela-prev{width:100%;height:120px;border-radius:10px;border:1px solid var(--line);display:block}.tela-bg{max-height:330px}.tela-keep{display:flex;gap:6px;flex-wrap:wrap}.tela-live{margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.tm-txt{max-height:38vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:4px 14px 12px;font-size:.92rem;line-height:1.5}
+.tm-txt h3{font-size:.98rem;margin:12px 0 4px}.tm-txt p{margin:0 0 6px}.tm-txt ul{margin:0 0 6px;padding-left:18px}
 .zv-chk{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;line-height:1.45;cursor:pointer}
 .zv-chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--accent);flex:none}
 .zv-pin{font:600 1.5rem var(--f-mono);letter-spacing:.3em;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);color:var(--ink);width:100%}
@@ -1081,6 +1084,7 @@ body.zv-locked .app{visibility:hidden}
       <a href="#emdr" data-r="emdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12h20" stroke-dasharray="2 3"/><circle cx="16" cy="12" r="4"/></svg>Estimulação EMDR</a>
       <a href="#agenda" data-r="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
       <a href="#teleconsulta" data-r="teleconsulta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Teleconsulta</a>
+      <a href="#tela" data-r="tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M7 8.5h10M7 12.5h10"/><circle cx="14" cy="8.5" r="1.6" fill="currentColor"/><circle cx="10" cy="12.5" r="1.6" fill="currentColor"/></svg>Configurações de tela</a>
       <a href="#pacientes" data-r="pacientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>Pacientes e prontuários</a>
       <a href="#financeiro" data-r="financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Financeiro</a>
       <a href="#relatorios" data-r="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Relatórios</a>
@@ -1149,7 +1153,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.8.0';
+const APP_VERSION='5.9.0';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:24,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:30,secs:30},
@@ -1315,7 +1319,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 $('#role').addEventListener('change',e=>{const nv=e.target.value;roleGuard(nv,()=>{e.target.value=nv;S.role=nv;audit(`Troca de perfil para ${({psi:'Psicóloga',rec:'Recepção',adm:'Administrador'})[e.target.value]}`);save();if(current==='emdr')emdrTeardown(),current=null;route();toast(`Perfil: ${me().name}`)})});
-function applyNav(){$$('.nav-links a').forEach(a=>a.hidden=!on(a.dataset.r)||(a.dataset.r==='personalizar'&&!canAdmin()));$('#nav-soon').hidden=S.prefs.nav.fase2===false;$('#nav-prof').hidden=role()!=='psi';$('#nav-upd').hidden=S.seenUpd===APP_VERSION||current==='atualizacoes';const tg=$('.brand-txt small');if(tg)tg.textContent=profile().tagline||'';renderDemoBar()}
+function applyNav(){$$('.nav-links a').forEach(a=>a.hidden=!on(a.dataset.r)||(a.dataset.r==='personalizar'&&!canAdmin())||(a.dataset.r==='tela'&&!canClinical()));$('#nav-soon').hidden=S.prefs.nav.fase2===false;$('#nav-prof').hidden=role()!=='psi';$('#nav-upd').hidden=S.seenUpd===APP_VERSION||current==='atualizacoes';const tg=$('.brand-txt small');if(tg)tg.textContent=profile().tagline||'';renderDemoBar()}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
 /* ---------- ações delegadas ---------- */
@@ -1501,23 +1505,31 @@ function openAppt(id,pre={}){
     <div class="row2"><div class="field"><label for="a-mod">Modalidade</label><select id="a-mod"><option value="presencial">Presencial</option><option value="online" ${(a?a.mod:pre.mod)==='online'?'selected':''}>Teleconsulta (on-line)</option></select></div>
       <div class="field"><label for="a-st">Status</label><select id="a-st">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${(a?a.status:'agendado')===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
     <div class="field"><label for="a-note">Observação administrativa</label><input id="a-note" value="${esc(a?.note||'')}" placeholder="Não registre conteúdo clínico aqui"></div>
+    ${contaHtml('a-conta',!(a&&a.semCaixa),a?.just||'')}
     ${p?`<p class="hint">Comparecimento de ${esc(pname(p))}: ${attendance(p.id)}</p>`:''}
     ${a&&a.mod==='online'&&on('teleconsulta')?inviteHtml(a):''}
     <p class="form-err" id="a-err" hidden></p>
     <div class="form-actions">${a&&a.demo&&canAdmin()?`<button type="button" class="btn danger" data-act="demoDel" data-k="appt" data-id="${a.id}">Excluir exemplo</button>`:''}${a&&canClinical()&&on('emdr')&&a.status!=='cancelado'?`<button type="button" class="btn ghost" data-act="emdrFor" data-pid="${a.pid}">Iniciar EMDR</button>`:''}${a?`<button type="button" class="btn ghost" data-act="openPatient" data-pid="${a.pid}">Abrir cadastro</button>`:''}<span class="sp"></span><button type="button" class="btn ghost" data-close>Fechar</button><button class="btn primary" type="submit">Salvar</button></div>
   </form>`);
+  contaBind('a-conta');
   $('#f-appt').onsubmit=e=>{e.preventDefault();
     const pid=$('#a-pid').value,dd=$('#a-day').value,tt=$('#a-time').value,dur=Math.max(10,+$('#a-dur').value||50),status=$('#a-st').value;
     const err=$('#a-err');const fail=m=>{err.textContent=m;err.hidden=false};
     if(!pid)return fail('Selecione o paciente.');if(!dd||!tt)return fail('Informe data e horário.');
     const s=P(dd+'T'+tt);
     if(status!=='cancelado'){const c=conflict(s,dur,a?.id);if(c)return fail(c+' Escolha outro horário.')}
-    const rec={pid,start:isoL(s),dur,mod:$('#a-mod').value,status,note:$('#a-note').value.trim()};
+    const semCaixa=!$('#a-conta').checked,just=semCaixa?$('#a-conta-j').value.trim():'';if(semCaixa&&!just){$('#a-conta-j').focus();return fail('Escreva a justificativa para não contar como entrada.')}
+    if(a&&semCaixa&&!a.semCaixa&&S.fin.charges.some(c=>c.apptId===a.id&&c.status==='pago'))return fail('Esta consulta já consta como paga. Estorne o pagamento no Financeiro antes de desmarcar.');
+    if(semCaixa!==!!(a&&a.semCaixa))audit(semCaixa?'Consulta marcada para não contar como entrada':'Consulta volta a contar como entrada',pid);
+    const rec={pid,start:isoL(s),dur,mod:$('#a-mod').value,status,note:$('#a-note').value.trim(),semCaixa,just};
     if(a){const moved=a.start!==rec.start;const stCh=a.status!==rec.status;Object.assign(a,rec);audit(moved?`Reagendamento para ${fmtD(s)} ${fmtT(s)}`:stCh?`Status da consulta: ${STATUS[status]}`:'Consulta atualizada',pid);toast(moved?'Consulta reagendada':'Consulta atualizada')}
     else{S.appts.push({id:uid(),...rec});audit(`Consulta agendada para ${fmtD(s)} ${fmtT(s)}`,pid);toast('Consulta agendada')}
     save();closeModal();route();
   };
 }
+/* Caixinha por consulta: vem marcada; ao desmarcar, abre a justificativa. */
+function contaHtml(id,on,just){return `<div class="field conta"><label class="check"><input type="checkbox" id="${id}" ${on?'checked':''} aria-controls="${id}-b"> Conta como entrada de dinheiro</label><div class="field" id="${id}-b" ${on?'hidden':''}><label for="${id}-j">Justificativa</label><textarea id="${id}-j" rows="2" maxlength="300" placeholder="Ex.: consulta dispensada, permuta">${esc(just)}</textarea><p class="hint" style="margin:0">Aparece no Financeiro e nos relatórios. Não registre conteúdo clínico aqui.</p></div></div>`}
+function contaBind(id){const c=$('#'+id);if(c)c.onchange=()=>{$('#'+id+'-b').hidden=c.checked;if(!c.checked)$('#'+id+'-j').focus()}}
 function attendance(pid){const l=S.appts.filter(a=>a.pid===pid&&P(a.start)<new Date());const r=l.filter(a=>a.status==='realizado').length,c=l.filter(a=>a.status==='cancelado').length,f=l.filter(a=>a.status==='ausencia').length;return `${r} realizadas, ${c} canceladas, ${f} ausências`}
 
 ACT.newBlock=()=>openBlock();ACT.editBlock=d=>openBlock(d.id);
@@ -1598,9 +1610,11 @@ function tabCadastro(p){
     <div><dt>Data de nascimento</dt><dd>${fmtD(P(p.nasc+'T00:00'))} (${age(p.nasc)} anos)</dd></div><div><dt>Situação</dt><dd>${SIT[p.sit]}</dd></div>
     <div><dt>Telefone</dt><dd>${esc(fmtTel(p.tel))||'—'}</dd></div><div><dt>E-mail</dt><dd>${esc(p.email)||'—'}</dd></div>
     <div><dt>Contato de emergência</dt><dd>${esc([p.emerg,fmtTel(p.emergTel)].filter(Boolean).join(' · '))||'—'}</dd></div><div><dt>Responsável legal</dt><dd>${esc(p.resp)||(minor?'<span style="color:var(--bad)">Obrigatório para menor de idade</span>':'Não se aplica')}</dd></div>
+    <div><dt>Valor da consulta</dt><dd>${brl(priceFor(p.id))}${S.fin.prices[p.id]==null?' <span class="pill encerrado">padrão</span>':''}</dd></div>
    </dl></section>
-  <section class="panel"><h2>Documentos e consentimentos</h2><div class="doclist">${DOCS.filter(([k])=>k!=='resp'||minor||p.resp).map(([k,l])=>{const v=p.docs?.[k];return `<div class="docrow"><span style="flex:1;min-width:0">${l}</span>${v?`<span class="pill finalizado">Assinado em ${fmtD(new Date(v))}</span><button class="btn sm ghost" data-act="docToggle" data-k="${k}">Desfazer</button>`:`<span class="pill rascunho">Pendente</span><button class="btn sm" data-act="docToggle" data-k="${k}">Registrar assinatura</button>`}</div>`}).join('')}</div>
-   <p class="hint">Na fase 2, o paciente assina pelo portal. Aqui a psicóloga registra assinaturas colhidas presencialmente.</p></section>
+  <section class="panel"><h2>Documentos e consentimentos</h2><div class="doclist">${DOCS.filter(([k])=>k!=='resp'||minor||p.resp).map(([k,l])=>{const v=p.docs?.[k];return `<div class="docrow"><span style="flex:1;min-width:0">${l}</span>${v?`<span class="pill finalizado">${(p.aceites||[]).some(x=>x.ts===v)?'Aceite online em':'Assinado em'} ${fmtD(new Date(v))}</span><button class="btn sm ghost" data-act="docToggle" data-k="${k}">Desfazer</button>`:`<span class="pill rascunho">Pendente</span><button class="btn sm" data-act="docToggle" data-k="${k}">Registrar assinatura</button>`}</div>`}).join('')}</div>
+   ${(p.aceites||[]).map(r=>`<div class="docrow"><span style="flex:1;min-width:0">Termo aceito na teleconsulta · versão ${esc(r.v)}<br><span class="meta">${esc(r.name)}${r.rel?` (${esc(r.rel)})`:''} · ${fmtDT(r.ts)}</span></span><button class="btn sm" data-act="aceiteVer" data-pid="${p.id}" data-id="${r.id}">Ver termo e PDF</button></div>`).join('')}
+   <p class="hint">${termoOn()?'Se o termo de atendimento ou o aviso de privacidade estiver pendente, o paciente dá o aceite na próxima teleconsulta, antes de entrar.':'O aceite na teleconsulta está desligado até a psicóloga aprovar o termo, em Configurações de tela.'} Use Registrar assinatura só para o que foi assinado presencialmente.</p></section>
   <section class="panel"><h2>Histórico de atendimentos</h2><p class="hint">${attendance(p.id)}</p><div class="alist">${past.length?past.map(a=>apptRow(a,true)).join(''):'<p class="empty">Sem consultas.</p>'}</div></section>`;
 }
 ACT.docToggle=d=>{const p=getP(ui.pid);p.docs=p.docs||{};const on=!p.docs[d.k];p.docs[d.k]=on?Date.now():null;audit(`${on?'Registro':'Remoção'} de assinatura: ${DOCS.find(x=>x[0]===d.k)[1]}`,p.id);save();renderPacientes()};
@@ -1615,6 +1629,8 @@ function openPatientForm(id,pre={},after){
    <div class="row2"><div class="field"><label for="pf-tel">Telefone</label>${telField('pf-tel',p.tel)}</div><div class="field"><label for="pf-email">E-mail</label><input id="pf-email" type="email" value="${esc(p.email)}"></div></div>
    <div class="row2"><div class="field"><label for="pf-emerg">Nome do contato de emergência</label><input id="pf-emerg" value="${esc(p.emerg)}" placeholder="Nome e vínculo (ex.: Ana Lima, irmã)"></div><div class="field"><label for="pf-emergTel">Telefone do contato</label>${telField('pf-emergTel',p.emergTel)}</div></div>
    <div class="field"><label for="pf-resp">Responsável legal</label><input id="pf-resp" value="${esc(p.resp)}" placeholder="Obrigatório para menores de 18 anos"></div>
+   <div class="field"><label for="pf-valor">Valor da consulta (R$)</label><input id="pf-valor" type="number" inputmode="decimal" min="0" step="0.01" value="${id&&S.fin.prices[id]!=null?S.fin.prices[id]:''}" placeholder="Em branco: valor padrão (${brl(S.prefs.fin.price)})"></div>
+   <p class="hint" style="margin:0">Um valor novo vale para as próximas cobranças.</p>
    <p class="hint">Use apenas dados fictícios nesta demonstração.</p>
    <p class="form-err" id="pf-err" hidden></p>
    <div class="form-actions"><span class="sp"></span><button type="button" class="btn ghost" data-close>Fechar</button><button class="btn primary">Salvar</button></div></form>`,true);
@@ -1622,9 +1638,10 @@ function openPatientForm(id,pre={},after){
     if(!v('nome')){err.textContent='Informe o nome completo.';err.hidden=false;return}
     if(!v('nasc')){err.textContent='Informe a data de nascimento.';err.hidden=false;return}
     if(age(v('nasc'))<18&&!v('resp')){err.textContent='Paciente menor de idade: informe o responsável legal.';err.hidden=false;return}
-    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:telVal('pf-tel'),email:v('email'),emerg:v('emerg'),emergTel:telVal('pf-emergTel'),resp:v('resp'),sit:$('#pf-sit').value};
+    const rec={nome:v('nome'),social:v('social'),nasc:v('nasc'),tel:telVal('pf-tel'),email:v('email'),emerg:v('emerg'),emergTel:telVal('pf-emergTel'),resp:v('resp'),sit:$('#pf-sit').value};const vEl=$('#pf-valor'),val=vEl.value;if((vEl.validity&&vEl.validity.badInput)||(val!==''&&!(+val>=0))){err.textContent='Confira o valor da consulta.';err.hidden=false;return}
     if(id){Object.assign(getP(id),rec);audit('Cadastro atualizado',id)}
     else{const np={id:uid(),...rec,created:Date.now(),docs:{}};S.patients.push(np);ui.pid=np.id;ui.ptab='cadastro';audit('Paciente cadastrado',np.id)}
+    {const pid=id||ui.pid;if(val==='')delete S.fin.prices[pid];else S.fin.prices[pid]=+val}
     save();after&&after();closeModal();toast('Cadastro salvo');if(current!=='pacientes')go('pacientes');else renderPacientes()};
 }
 
@@ -1723,6 +1740,7 @@ const E={running:false,paused:false,phase:0,passes:0,setMs:0,lastTs:0,raf:0,sess
 ACT.emdrFor=d=>{ui.emdrPid=d.pid;closeModal();go('emdr')};
 function renderEmdr(){
   if(!canClinical()){$('#view').innerHTML=`<div class="view-in"><div class="locked"><span class="eyebrow">Acesso restrito</span><h2>Estimulação bilateral</h2><p class="muted" style="margin:0">Disponível apenas para o perfil de psicóloga. Troque o perfil no menu para demonstrar.</p></div></div>`;return}
+  if(!S.teleLive&&!E.running&&!E.sessionStart)telaCfg();
   const c=S.cfg;
   const active=S.patients.filter(p=>p.sit!=='encerrado').sort((a,b)=>pname(a).localeCompare(pname(b)));
   $('#view').innerHTML=`<div class="view-in">${S.teleLive?`<div class="rec-strip" role="region" aria-label="Teleconsulta em andamento"><span class="live-dot"></span><b>Teleconsulta em andamento</b><span class="sp"></span>${recBtn('page')}<button class="btn sm" data-act="meetOpen">Voltar à reunião</button></div>`:`<div id="pres-strip">${presStrip()}</div>`}
@@ -1755,6 +1773,7 @@ function renderEmdr(){
         <div class="eyebrow" style="margin-top:4px">Minhas configurações</div>
         <div class="preset-row" id="mypresets"></div>
         <div style="display:flex;gap:6px"><input class="search" id="c-pname" placeholder="Nome da configuração" style="flex:1;min-width:0"><button class="btn sm" data-act="eSavePreset">Salvar atual</button></div>
+        <div class="tela-keep"><button class="btn sm" data-act="telaKeep">Salvar como padrão</button><button class="btn sm ghost" data-act="telaBack">Voltar ao meu padrão</button></div><p class="hint" style="margin:0">Os ajustes daqui valem só para esta consulta.</p>
         <p class="disclaim">Pontos de partida ajustáveis. Não representam protocolo clínico recomendado; velocidade, amplitude e duração são definidas pela profissional.</p>
       </section>
       <section><div class="eyebrow">Movimento</div>
@@ -1831,7 +1850,7 @@ function updateCfgLabels(){
 function markSw(){$$('[data-act=eDot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c.toUpperCase()===S.cfg.dot.toUpperCase()));$$('[data-act=eBg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c.toUpperCase()===S.cfg.bg.toUpperCase()));$('#c-dot').value=S.cfg.dot;$('#c-bg').value=S.cfg.bg}
 ACT.eDot=d=>{S.cfg.dot=d.c;markSw();save()};
 ACT.eBg=d=>{S.cfg.bg=d.c;markSw();save()};
-function applyCfgToControls(){const c=S.cfg;['ppm','amp','size','limit','secs','vol','tone'].forEach(k=>$('#c-'+k).value=c[k]);$('#c-motion').value=c.motion;$('#c-mode').value=c.mode;$('#c-audio').checked=c.audio;markSw();readCfg()}
+function applyCfgToControls(){const c=S.cfg;['ppm','amp','size','limit','secs','vol','tone'].forEach(k=>$('#c-'+k).value=c[k]);$('#c-motion').value=c.motion;$('#c-mode').value=c.mode;$('#c-audio').checked=c.audio;$('#c-shape').value=c.shape||'luminoso';markSw();readCfg()}
 ACT.ePreset=d=>{const p=BUILTIN.find(x=>x.id===d.id)||S.presets.find(x=>x.id===d.id);if(!p)return;const {id,name,...rest}=p;Object.assign(S.cfg,rest);applyCfgToControls();save();toast(`Configuração “${p.name}” aplicada`)};
 ACT.eSavePreset=()=>{const n=$('#c-pname').value.trim()||`Configuração ${S.presets.length+1}`;const {audio,...cfg}=S.cfg;S.presets.push({id:uid(),name:n,...cfg,audio});$('#c-pname').value='';save();renderPresets();toast('Configuração salva')};
 ACT.eDelPreset=(d,b,e)=>{e.stopPropagation();S.presets=S.presets.filter(x=>x.id!==d.id);save();renderPresets()};
@@ -1863,7 +1882,7 @@ function renderSetLog(){const el=$('#setlog');if(!el)return;
 }
 ACT.eNewSession=(d,b)=>{if(E.running)return toast('Interrompa o set atual primeiro');
   if(E.sets.length&&!b.dataset.arm){b.dataset.arm=1;b.textContent='Descartar sets e reiniciar?';setTimeout(()=>{delete b.dataset.arm;b.textContent='Nova sessão'},3500);return}
-  delete b.dataset.arm;b.textContent='Nova sessão';S.sessNotes='';$('#c-notes').value='';save();E.sets=[];E.sessionStart=null;E.setMs=0;E.passes=0;E.phase=0;renderSetLog();updateTransport();toast('Sessão reiniciada')};
+  delete b.dataset.arm;b.textContent='Nova sessão';S.sessNotes='';$('#c-notes').value='';save();E.sets=[];E.sessionStart=null;E.setMs=0;E.passes=0;E.phase=0;renderSetLog();updateTransport();telaCfg();applyCfgToControls();toast('Sessão reiniciada')};
 ACT.eAttach=()=>{if(E.running)return toast('Interrompa o set atual primeiro');const pid=$('#c-pid').value;if(!pid){toast('Selecione o paciente para anexar');$('#c-pid').focus();return}
   if(!E.sets.length)return;const sets=E.sets.slice();const notes=S.sessNotes||'';S.sessNotes='';E.sets=[];E.sessionStart=null;save();
   ui.pid=pid;ui.ptab='emdr';audit('Sets de estimulação anexados a novo registro EMDR',pid);go('pacientes');setTimeout(()=>openEmdrRec(null,sets,notes),60)};
@@ -1966,6 +1985,16 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.9.0',date:'28/12/2026',title:'Configurações de tela, valor por paciente e aceite do termo',items:[
+  ['novo','Valor da consulta na ficha','Cada paciente tem o próprio valor, no cadastro. Em branco, vale o valor padrão do Financeiro.'],
+  ['novo','Conta como entrada de dinheiro','Caixinha em cada consulta, já marcada. Ao desmarcar, o sistema pede a justificativa e a sessão fica registrada à parte, fora de recebido, a receber e atraso.'],
+  ['novo','Configurações de tela','No menu à esquerda: defina uma vez câmera, microfone, fundo, painel lateral, estimulação EMDR, tema e tamanho do texto. Toda consulta começa nesse padrão.'],
+  ['melhoria','Ajuste só para uma consulta','O que você muda durante uma consulta vale só para ela. A próxima volta ao seu padrão. Se gostar do ajuste da estimulação, toque em Salvar como padrão.'],
+  ['novo','Aprovação do termo pela psicóloga','O termo só aparece para os pacientes depois que a psicóloga ler e aprovar o texto, em Configurações de tela. Até lá, tudo segue como antes.'],
+  ['novo','Termo antes da primeira consulta online','Depois de aprovado: Quem ainda não tem os termos registrados lê o termo e dá o aceite antes de entrar na sala. O sistema guarda nome, data, hora, versão e o texto aceito.'],
+  ['novo','Termo guardado na ficha','Em Pacientes, aba Cadastro, Documentos e consentimentos: veja o termo aceito e baixe em PDF. A pendência do painel sai sozinha.'],
+  ['melhoria','Sem travar o atendimento','O paciente pode escolher conversar antes, e a psicóloga pode admitir a qualquer momento. O termo continua pendente e volta na próxima sessão.'],
+  ['correcao','Nome no topo da ficha','O nome do paciente voltou a ficar legível no alto da ficha.']]},
  {v:'5.8.0',date:'27/12/2026',title:'Novidades no sino',items:[
   ['novo','Novidades no sino','O sino no alto da tela ganhou a aba Novidades, com o que mudou nas últimas versões do ZOEVITA. Quando sai uma versão nova, o sino mostra um aviso até você abrir as novidades. Nada é enviado para fora do aparelho.']]},
  {v:'5.7.9',date:'27/12/2026',title:'Prévia do convite sempre atualizada',items:[
@@ -2187,12 +2216,15 @@ const EXP_CATS=['Aluguel','Formação e supervisão','Infraestrutura','Materiais
 const PAY_METHODS=['Pix','Cartão','Dinheiro','Transferência'];
 const priceFor=pid=>S.fin.prices[pid]!=null?+S.fin.prices[pid]:+S.prefs.fin.price;
 const isLate=c=>c.status==='pendente'&&c.due<todayKey();
+/* 'semcaixa': sessão com valor, mas sem recebimento em dinheiro. Fica registrada e visível, fora de recebido, a receber, atraso e faturado. */
+const cobra=c=>c.status!=='isento'&&c.status!=='semcaixa',aberta=c=>c.status==='pendente'||c.status==='semcaixa';
 const fsum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
 function syncCharges(){if(!S.fin)return;const F=S.fin,pf=S.prefs.fin;const byAppt=new Map(F.charges.filter(c=>c.apptId).map(c=>[c.apptId,c]));let ch=false;
   for(const a of S.appts){const bill=a.status==='realizado'||(pf.ausencia&&a.status==='ausencia');const c=byAppt.get(a.id);
-    if(bill&&!c&&a.pid){const d=P(a.start);F.charges.push({id:uid(),demo:!!a.demo,apptId:a.id,pid:a.pid,date:dkey(d),due:dkey(addDays(d,+pf.prazo||0)),amount:priceFor(a.pid),desc:`${a.status==='ausencia'?'Ausência':'Sessão'} ${a.dur} min · ${a.mod==='online'?'on-line':'presencial'}`,status:'pendente'});ch=true}
-    else if(!bill&&c&&c.status==='pendente'){F.charges=F.charges.filter(x=>x!==c);ch=true}}
-  const ids=new Set(S.appts.map(a=>a.id));const n0=F.charges.length;F.charges=F.charges.filter(c=>!c.apptId||ids.has(c.apptId)||c.status!=='pendente');if(F.charges.length!==n0)ch=true;
+    if(c&&bill&&aberta(c)){const st=a.semCaixa?'semcaixa':'pendente',j=a.semCaixa?a.just||'':'';if(c.status!==st||(c.just||'')!==j){c.status=st;if(j)c.just=j;else delete c.just;ch=true}}
+    if(bill&&!c&&a.pid){const d=P(a.start);F.charges.push({id:uid(),demo:!!a.demo,apptId:a.id,pid:a.pid,date:dkey(d),due:dkey(addDays(d,+pf.prazo||0)),amount:priceFor(a.pid),desc:`${a.status==='ausencia'?'Ausência':'Sessão'} ${a.dur} min · ${a.mod==='online'?'on-line':'presencial'}`,status:a.semCaixa?'semcaixa':'pendente',...(a.semCaixa?{just:a.just||''}:{})});ch=true}
+    else if(!bill&&c&&aberta(c)){F.charges=F.charges.filter(x=>x!==c);ch=true}}
+  const ids=new Set(S.appts.map(a=>a.id));const n0=F.charges.length;F.charges=F.charges.filter(c=>!c.apptId||ids.has(c.apptId)||!aberta(c));if(F.charges.length!==n0)ch=true;
   if(ch)save()}
 function seedFin(){S.fin={prices:{},charges:[],expenses:[],seq:0}}
 function ocupacao(mk){const[y,m]=mk.split('-').map(Number);const a=S.prefs.agenda;const dim=new Date(y,m,0).getDate();let avail=0;
@@ -2200,8 +2232,8 @@ function ocupacao(mk){const[y,m]=mk.split('-').map(Number);const a=S.prefs.agend
   const used=S.appts.filter(x=>x.start.slice(0,7)===mk&&x.status!=='cancelado').reduce((s,x)=>s+x.dur,0);return avail>0?Math.round(used/avail*100):0}
 function finMonth(mk){const F=S.fin;const paid=F.charges.filter(c=>c.status==='pago'&&(c.paidAt||'').slice(0,7)===mk);
   const pend=F.charges.filter(c=>c.status==='pendente');const late=pend.filter(isLate);const exp=F.expenses.filter(e=>e.date.slice(0,7)===mk);
-  const fat=F.charges.filter(c=>c.date.slice(0,7)===mk&&c.status!=='isento');
-  return{recebido:fsum(paid),aReceber:fsum(pend)-fsum(late),atraso:fsum(late),nAtraso:late.length,despesas:fsum(exp),faturado:fsum(fat),resultado:fsum(paid)-fsum(exp),ocup:ocupacao(mk),nSess:fat.length}}
+  const fat=F.charges.filter(c=>c.date.slice(0,7)===mk&&cobra(c));const sc=F.charges.filter(c=>c.date.slice(0,7)===mk&&c.status==='semcaixa');
+  return{recebido:fsum(paid),aReceber:fsum(pend)-fsum(late),atraso:fsum(late),nAtraso:late.length,despesas:fsum(exp),faturado:fsum(fat),resultado:fsum(paid)-fsum(exp),ocup:ocupacao(mk),nSess:fat.length,semCaixa:fsum(sc),nSemCaixa:sc.length}}
 function extenso(v){const u=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'],dz=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],ce=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
   const t3=n=>{if(!n)return'';if(n===100)return'cem';const p=[];const C=Math.floor(n/100),r=n%100;if(C)p.push(ce[C]);if(r){if(r<20)p.push(u[r]);else{const D=Math.floor(r/10),U=r%10;p.push(U?dz[D]+' e '+u[U]:dz[D])}}return p.join(' e ')};
   const re=Math.floor(v+1e-9),ct=Math.round((v-re)*100);const parts=[];
@@ -2222,8 +2254,8 @@ function renderFinanceiro(){
   syncCharges();if(!fm)fm=todayKey().slice(0,7);const k=finMonth(fm);const[y,m]=fm.split('-').map(Number);
   let body='';
   if(ftab==='cobrancas'){
-    const list=S.fin.charges.filter(c=>ff==='atraso'?isLate(c):c.date.slice(0,7)===fm&&(ff==='todas'||(ff==='pendentes'&&c.status==='pendente')||(ff==='pagas'&&c.status==='pago'))).sort((a,b)=>b.date.localeCompare(a.date));
-    body=`<div class="panel-head"><div class="seg" role="group" aria-label="Filtrar cobranças">${[['todas','Todas'],['pendentes','A receber'],['atraso','Em atraso (todas)'],['pagas','Pagas']].map(([v,l])=>`<button data-act="ff" data-v="${v}" aria-pressed="${ff===v}">${l}</button>`).join('')}</div><span class="sp"></span><span class="hint">${list.length} cobranças · ${brl(fsum(list.filter(c=>c.status!=='isento')))}</span></div>
+    const list=S.fin.charges.filter(c=>ff==='atraso'?isLate(c):c.date.slice(0,7)===fm&&(ff==='todas'||(ff==='pendentes'&&c.status==='pendente')||(ff==='pagas'&&c.status==='pago')||(ff==='semcaixa'&&c.status==='semcaixa'))).sort((a,b)=>b.date.localeCompare(a.date));
+    body=`<div class="panel-head"><div class="seg" role="group" aria-label="Filtrar cobranças">${[['todas','Todas'],['pendentes','A receber'],['atraso','Em atraso (todas)'],['pagas','Pagas'],['semcaixa','Sem entrada em dinheiro']].map(([v,l])=>`<button data-act="ff" data-v="${v}" aria-pressed="${ff===v}">${l}</button>`).join('')}</div><span class="sp"></span><span class="hint">${list.length} cobranças · ${brl(fsum(ff==='semcaixa'?list:list.filter(cobra)))}</span></div>
     ${list.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Data</th><th>Paciente</th><th>Descrição</th><th class="num">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${list.map(chargeRow).join('')}</tbody></table></div>`:'<p class="empty">Nenhuma cobrança neste filtro.</p>'}`;
   }else if(ftab==='despesas'){
     const list=S.fin.expenses.filter(e=>e.date.slice(0,7)===fm).sort((a,b)=>b.date.localeCompare(a.date));const byCat={};list.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+(+e.amount));
@@ -2247,16 +2279,17 @@ function renderFinanceiro(){
     <button type="button" class="stat" data-act="drill" data-k="resultado" data-m="${fm}" aria-haspopup="true" aria-expanded="false"><span class="n money">${brl(k.resultado)}</span><span class="l">Resultado do mês <span class="caret">▾</span></span></button>
     ${on('agenda')?`<button type="button" class="stat" data-act="drill" data-k="ocupacao" data-m="${fm}" aria-haspopup="true" aria-expanded="false"><span class="n">${k.ocup}%</span><span class="l">Ocupação da agenda <span class="caret">▾</span></span></button>`:''}
   </div>
+  ${k.nSemCaixa?`<p class="hint" style="margin:0"><b>Sem entrada em dinheiro neste mês:</b> ${k.nSemCaixa} ${k.nSemCaixa===1?'sessão':'sessões'} · ${brl(k.semCaixa)}. Não entra nos totais acima.</p>`:''}
   ${finChart()}
   <section class="panel"><div class="tabs" role="tablist">${[['cobrancas','Cobranças'],['despesas','Despesas'],['pacientes','Por paciente']].map(([t,l])=>`<button role="tab" aria-selected="${ftab===t}" data-act="ftab" data-t="${t}">${l}</button>`).join('')}</div>${body}</section>
   </div>`;
 }
 function chargeRow(c){const p=getP(c.pid);const late=isLate(c);
-  const sit=c.status==='pago'?`<span class="pill finalizado">Pago ${fmtShort(c.paidAt)} · ${esc(c.method)}</span>`:c.status==='isento'?'<span class="pill encerrado">Isento</span>':late?`<span class="pill st-cancelado">Em atraso · venceu ${fmtShort(c.due)}</span>`:`<span class="pill rascunho">A receber · vence ${fmtShort(c.due)}</span>`;
-  const acts=c.status==='pendente'?`<button class="btn sm primary" data-act="fPay" data-id="${c.id}">Receber</button>${dd('⋯',[{label:'Editar valor',hint:'Ajusta o valor só desta cobrança',act:'fEdit',data:{id:c.id}},{label:'Isentar',hint:'Marca como sem cobrança, por exemplo sessão social',act:'fExempt',data:{id:c.id}}],'icon-btn',true)}`
+  const sit=c.status==='pago'?`<span class="pill finalizado">Pago ${fmtShort(c.paidAt)} · ${esc(c.method)}</span>`:c.status==='isento'?'<span class="pill encerrado">Isento</span>':c.status==='semcaixa'?'<span class="pill encerrado">Sem entrada em dinheiro</span>':late?`<span class="pill st-cancelado">Em atraso · venceu ${fmtShort(c.due)}</span>`:`<span class="pill rascunho">A receber · vence ${fmtShort(c.due)}</span>`;
+  const acts=c.status==='pendente'?`<button class="btn sm primary" data-act="fPay" data-id="${c.id}">Receber</button>${dd('⋯',[{label:'Editar valor',hint:'Ajusta o valor só desta cobrança',act:'fEdit',data:{id:c.id}},{label:'Isentar',hint:'Marca como sem cobrança, por exemplo sessão social',act:'fExempt',data:{id:c.id}},{label:'Não contar como entrada',hint:'Pede a justificativa. Fica registrada, fora dos totais',act:'fSemCaixa',data:{id:c.id}}],'icon-btn',true)}`
     :c.status==='pago'?`<button class="btn sm" data-act="fReceipt" data-id="${c.id}">Recibo</button>${dd('⋯',[{label:'Estornar pagamento',hint:'Volta a cobrança para “a receber”',act:'fUnpay',data:{id:c.id}}],'icon-btn',true)}`
-    :dd('⋯',[{label:'Reabrir cobrança',hint:'Volta a cobrança para “a receber”',act:'fUnpay',data:{id:c.id}}],'icon-btn',true);
-  return `<tr><td class="mono">${fmtShort(c.date)}</td><td>${esc(pname(p))}</td><td>${esc(c.desc)}${c.demo?' '+DEMOS:''}</td><td class="num mono">${brl(c.amount)}</td><td>${sit}</td><td class="acts">${acts}${c.demo&&canAdmin()?`<button class="btn sm ghost danger" data-act="demoDel" data-k="charge" data-id="${c.id}">Excluir exemplo</button>`:''}</td></tr>`}
+    :dd('⋯',[...(c.status==='semcaixa'?[{label:'Editar justificativa',hint:'Muda o texto registrado',act:'fSemCaixa',data:{id:c.id}}]:[]),{label:'Reabrir cobrança',hint:'Volta a cobrança para “a receber”',act:'fUnpay',data:{id:c.id}}],'icon-btn',true);
+  return `<tr><td class="mono">${fmtShort(c.date)}</td><td>${esc(pname(p))}</td><td>${esc(c.desc)}${c.demo?' '+DEMOS:''}${c.status==='semcaixa'&&c.just?`<br><span class="meta">Justificativa: ${esc(c.just)}</span>`:''}</td><td class="num mono">${brl(c.amount)}</td><td>${sit}</td><td class="acts">${acts}${c.demo&&canAdmin()?`<button class="btn sm ghost danger" data-act="demoDel" data-k="charge" data-id="${c.id}">Excluir exemplo</button>`:''}</td></tr>`}
 const fCh=id=>S.fin.charges.find(x=>x.id===id);
 ACT.ftab=d=>{ftab=d.t;renderFinanceiro()};ACT.ff=d=>{ff=d.v;renderFinanceiro()};
 ACT.fMonth=d=>{const n=+d.n;if(!n)fm=todayKey().slice(0,7);else{const[y,m]=fm.split('-').map(Number);fm=dkey(new Date(y,m-1+n,1)).slice(0,7)}renderFinanceiro()};
@@ -2265,7 +2298,10 @@ ACT.fPay=d=>{const c=fCh(d.id);modal('Registrar pagamento',`<form id="f-pay" cla
   <div class="form-actions"><span class="sp"></span><button type="button" class="btn ghost" data-close>Fechar</button><button class="btn primary">Confirmar recebimento</button></div></form>`);
   $('#f-pay').onsubmit=e=>{e.preventDefault();const v=+$('#py-v').value;if(!(v>0)){toast('Informe um valor maior que zero');return}
     Object.assign(c,{status:'pago',paidAt:$('#py-d').value||todayKey(),method:$('#py-m').value,amount:v,receipt:c.receipt||++S.fin.seq});save();closeModal();renderFinanceiro();toast(`Pagamento registrado · recibo nº ${String(c.receipt).padStart(4,'0')}`)}};
-ACT.fUnpay=d=>{const c=fCh(d.id);c.status='pendente';delete c.paidAt;delete c.method;save();renderFinanceiro();toast('Cobrança reaberta')};
+ACT.fUnpay=d=>{const c=fCh(d.id);c.status='pendente';delete c.just;if(c.apptId){const a=S.appts.find(x=>x.id===c.apptId);if(a){delete a.semCaixa;delete a.just}}delete c.paidAt;delete c.method;save();renderFinanceiro();toast('Cobrança reaberta')};
+ACT.fSemCaixa=d=>{const c=fCh(d.id);modal('Conta como entrada?',`<form id="f-sc" class="form"><p class="hint" style="margin:0">${esc(pname(getP(c.pid)))} · ${esc(c.desc)} · ${brl(c.amount)}</p>${contaHtml('sc-c',false,c.just||'')}<p class="form-err" id="sc-e" hidden></p><div class="form-actions"><span class="sp"></span><button type="button" class="btn ghost" data-close>Fechar</button><button class="btn primary">Salvar</button></div></form>`);contaBind('sc-c');
+  $('#f-sc').onsubmit=e=>{e.preventDefault();const on=$('#sc-c').checked,j=$('#sc-c-j').value.trim();if(!on&&!j){$('#sc-e').textContent='Escreva a justificativa.';$('#sc-e').hidden=false;return}
+    const a=c.apptId&&S.appts.find(x=>x.id===c.apptId);if(a){a.semCaixa=!on;a.just=on?'':j}c.status=on?'pendente':'semcaixa';if(on)delete c.just;else c.just=j;audit(on?'Consulta volta a contar como entrada':'Consulta marcada para não contar como entrada',c.pid);save();closeModal();renderFinanceiro();toast('Salvo')}};
 ACT.fExempt=d=>{fCh(d.id).status='isento';save();renderFinanceiro();toast('Cobrança isenta')};
 ACT.fEdit=d=>{const c=fCh(d.id);modal('Editar valor',`<form id="f-ed" class="form"><div class="field"><label for="ed-v">Valor desta cobrança (R$)</label><input id="ed-v" type="number" min="0" step="0.01" value="${c.amount}"></div><div class="form-actions"><span class="sp"></span><button type="button" class="btn ghost" data-close>Fechar</button><button class="btn primary">Salvar</button></div></form>`);
   $('#f-ed').onsubmit=e=>{e.preventDefault();const v=+$('#ed-v').value;if(!(v>=0))return;c.amount=v;save();closeModal();renderFinanceiro();toast('Valor atualizado')}};
@@ -2549,7 +2585,7 @@ function renderTele(){
 }
 ACT.teleNew=()=>openAppt(null,{mod:'online'});
 ACT.teleStart=d=>{if(!canClinical())return;if(S.teleLive){toast('Já existe um atendimento em andamento');return}const a=S.appts.find(x=>x.id===d.id);if(!a)return;
-  S.teleLive={apptId:a.id,start:Date.now(),notes:'',toRecord:true,autoRec:!!(a.rec||(S.prefs.tele&&S.prefs.tele.autoRec))};if(a.status==='agendado')a.status='confirmado';teleLink(a);audit('Teleconsulta iniciada',a.pid);save();Object.assign(MEET,{open:true,min:false,pane:null,present:null,admitted:null,knock:null});RTC.peerName='';RTC.admitted=false;if(current==='teleconsulta')renderTele();else go('teleconsulta');meetRender()};
+  S.teleLive={apptId:a.id,start:Date.now(),notes:'',toRecord:true,autoRec:!!(a.rec||(S.prefs.tele&&S.prefs.tele.autoRec))};if(a.status==='agendado')a.status='confirmado';const tl=telaStart();teleLink(a);audit('Teleconsulta iniciada',a.pid);save();Object.assign(MEET,{open:true,min:false,pane:tl.pane||null,present:null,admitted:null,knock:null,termWait:null,termReq:null});RTC.peerName='';RTC.admitted=false;if(current==='teleconsulta')renderTele();else go('teleconsulta');meetRender()};
 ACT.teleCancel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';audit('Teleconsulta cancelada',a.pid);save();renderTele();toast('Teleconsulta cancelada')};
 ACT.teleEnd=async()=>{const L=S.teleLive;if(!L)return;if(REC.mr&&REC.mr.state!=='inactive')await recStop();if(TR.on)trStop();try{send({type:'bye'})}catch(e){}setTimeout(rtcStop,400);const a=S.appts.find(x=>x.id===L.apptId);if(!a){S.teleLive=null;save();renderTele();return}
   const end=Date.now();const durMin=Math.max(1,Math.round((end-L.start)/60000));const notes=(L.notes||'').trim();
@@ -2661,13 +2697,14 @@ const dm=x=>x&&x.demo?'Sim':'';
 const per=()=>`${rp.from}_a_${rp.to}`;
 const pnm=id=>pname(getP(id));
 function finTables(){const f=finRange();const months={};const addM=(k,field,v)=>{const m=k.slice(0,7);months[m]=months[m]||{'Mês':`${m.slice(5,7)}/${m.slice(0,4)}`,'Faturado (R$)':0,'Recebido (R$)':0,'Despesas (R$)':0};months[m][field]+=+v};
-  S.fin.charges.filter(c=>c.status!=='isento'&&inR(c.date)).forEach(c=>addM(c.date,'Faturado (R$)',c.amount));f.paid.forEach(c=>addM(c.paidAt,'Recebido (R$)',c.amount));f.exp.forEach(e=>addM(e.date,'Despesas (R$)',e.amount));
+  S.fin.charges.filter(c=>cobra(c)&&inR(c.date)).forEach(c=>addM(c.date,'Faturado (R$)',c.amount));f.paid.forEach(c=>addM(c.paidAt,'Recebido (R$)',c.amount));f.exp.forEach(e=>addM(e.date,'Despesas (R$)',e.amount));
   const mon=Object.keys(months).sort().map(k=>({...months[k],'Resultado (R$)':months[k]['Recebido (R$)']-months[k]['Despesas (R$)']}));
   const years={};mon.forEach(m=>{const y=m['Mês'].slice(3);const Y=years[y]=years[y]||{'Ano':y,'Faturado (R$)':0,'Recebido (R$)':0,'Despesas (R$)':0,'Resultado (R$)':0};['Faturado (R$)','Recebido (R$)','Despesas (R$)','Resultado (R$)'].forEach(k=>Y[k]+=m[k])});
-  const byP={};S.fin.charges.filter(c=>inR(c.date)||inR(c.paidAt)).forEach(c=>{const r=byP[c.pid]=byP[c.pid]||{'Paciente':pnm(c.pid),'Sessões cobradas':0,'Recebido (R$)':0,'Em aberto (R$)':0,'Demonstração':dm(getP(c.pid))};if(inR(c.date)&&c.status!=='isento')r['Sessões cobradas']++;if(c.status==='pago'&&inR(c.paidAt))r['Recebido (R$)']+=+c.amount;if(c.status==='pendente')r['Em aberto (R$)']+=+c.amount});
+  const byP={};S.fin.charges.filter(c=>inR(c.date)||inR(c.paidAt)).forEach(c=>{const r=byP[c.pid]=byP[c.pid]||{'Paciente':pnm(c.pid),'Sessões cobradas':0,'Recebido (R$)':0,'Em aberto (R$)':0,'Sem entrada em dinheiro (R$)':0,'Demonstração':dm(getP(c.pid))};if(inR(c.date)&&cobra(c))r['Sessões cobradas']++;if(inR(c.date)&&c.status==='semcaixa')r['Sem entrada em dinheiro (R$)']+=+c.amount;if(c.status==='pago'&&inR(c.paidAt))r['Recebido (R$)']+=+c.amount;if(c.status==='pendente')r['Em aberto (R$)']+=+c.amount});
   return{f,mon,years:Object.values(years),byP:Object.values(byP)}}
 ACT.xFin=()=>{const t=finTables(),f=t.f;xlsx(`financeiro_${per()}.xlsx`,[['Resumo mensal',t.mon],['Faturamento anual',t.years],
   ['Recebimentos',f.paid.map(c=>({'Data do pagamento':fmtK(c.paidAt),'Paciente':pnm(c.pid),'Descrição':c.desc,'Forma':c.method,'Valor (R$)':+c.amount,'Recibo':c.receipt?String(c.receipt).padStart(4,'0'):'','Demonstração':dm(c)}))],
+  ['Sem entrada em dinheiro',S.fin.charges.filter(c=>c.status==='semcaixa'&&inR(c.date)).map(c=>({'Data':fmtK(c.date),'Paciente':pnm(c.pid),'Descrição':c.desc,'Valor (R$)':+c.amount,'Justificativa':c.just||'','Demonstração':dm(c)}))],
   ['Pendentes',f.pend.map(c=>({'Data':fmtK(c.date),'Vencimento':fmtK(c.due),'Paciente':pnm(c.pid),'Descrição':c.desc,'Valor (R$)':+c.amount,'Situação':isLate(c)?'Em atraso':'No prazo','Demonstração':dm(c)}))],
   ['Despesas',f.exp.map(e=>({'Data':fmtK(e.date),'Descrição':e.desc,'Categoria':e.cat,'Valor (R$)':+e.amount,'Demonstração':dm(e)}))],['Por paciente',t.byP]])};
 ACT.pFin=()=>{const t=finTables(),f=t.f;openDoc({title:'Relatório financeiro',sub:`Período de ${fmtK(rp.from)} a ${fmtK(rp.to)}`,file:`relatorio-financeiro-${per()}`,blocks:[{kv:[['Recebido',brl(f.rec)],['Pendente',brl(f.pen)],['Despesas',brl(f.des)],['Resultado',brl(f.rec-f.des)]]},
@@ -2682,7 +2719,7 @@ ACT.pPat=()=>{const pr=patRange();const rows=patRows();openDoc({title:'Relatóri
 function indCheck(){if(!rp.pid){toast('Selecione o paciente');$('#rp-pid')&&$('#rp-pid').focus();return null}const p=getP(rp.pid);const clin=rp.clin&&canClinical();if(clin)audit('Exportação do histórico individual com informações clínicas',p.id);return{p,clin}}
 ACT.xInd=()=>{const c=indCheck();if(!c)return;const{p,clin}=c;const l=S.appts.filter(a=>a.pid===p.id&&inR(a.start)).sort(byStart);
   const sheets=[['Atendimentos',l.map(a=>{const s=P(a.start);const t=S.tele.find(x=>x.apptId===a.id);return{'Data':fmtD(s),'Hora':fmtT(s),'Modalidade':a.mod==='online'?'Teleconsulta':'Presencial','Duração prevista (min)':a.dur,'Duração real (min)':t?t.durMin:'','Situação':STATUS[a.status]}})]];
-  if(on('financeiro'))sheets.push(['Financeiro',S.fin.charges.filter(x=>x.pid===p.id&&(inR(x.date)||inR(x.paidAt))).map(x=>({'Data':fmtK(x.date),'Descrição':x.desc,'Valor (R$)':+x.amount,'Situação':x.status==='pago'?`Pago em ${fmtK(x.paidAt)}`:x.status==='isento'?'Isento':isLate(x)?'Em atraso':'A receber'}))]);
+  if(on('financeiro'))sheets.push(['Financeiro',S.fin.charges.filter(x=>x.pid===p.id&&(inR(x.date)||inR(x.paidAt))).map(x=>({'Data':fmtK(x.date),'Descrição':x.desc,'Valor (R$)':+x.amount,'Situação':x.status==='pago'?`Pago em ${fmtK(x.paidAt)}`:x.status==='isento'?'Isento':x.status==='semcaixa'?'Sem entrada em dinheiro':isLate(x)?'Em atraso':'A receber','Justificativa':x.just||''}))]);
   if(clin){sheets.push(['Evoluções',S.evol.filter(e=>e.pid===p.id&&inR(e.date)).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({'Data':fmtK(e.date),'Situação':e.status==='rascunho'?'Rascunho':'Finalizado','Autoria':e.author,'Texto':e.text}))]);
     sheets.push(['EMDR',S.emdr.filter(r=>r.pid===p.id&&inR(r.date)).sort((a,b)=>a.date.localeCompare(b.date)).map(r=>({'Data':fmtK(r.date),'Fase':r.fase?`${r.fase}. ${FASES[r.fase-1]}`:'','Alvo':r.alvo,'Cognição negativa':r.cn,'Cognição positiva':r.cp,'VOC':r.voc,'SUD inicial':r.sudi,'SUD final':r.sudf,'Observações':r.obs}))]);
     sheets.push(['Teleconsultas',S.tele.filter(t=>t.pid===p.id&&inR(dkey(new Date(t.start)))).map(t=>({'Início':fmtDT(t.start),'Duração (min)':t.durMin,'Anotações':t.notes}))])}
@@ -2845,6 +2882,8 @@ function onPjMsg(m){if(!m||!m.id||pjSeen.has(m.id))return;pjSeen.add(m.id);if(pj
     if(PATIENT)ptMsg(m);
   }else{
     if(m.type==='consent'&&S.teleLive){S.teleLive.consent=!!m.value;S.teleLive.consentBy='paciente, pelo link';const a=S.appts.find(x=>x.id===S.teleLive.apptId);audit(m.value?'Paciente autorizou gravação e transcrição pelo link da sala':'Paciente não autorizou gravação e transcrição',a&&a.pid);save();toast(m.value?'O paciente autorizou a gravação e a transcrição':'O paciente não autorizou a gravação e a transcrição');renderTele();if(m.value&&!(REC.mr||TR.on)){if(S.teleLive&&S.teleLive.autoRec)ACT.recGo();else if(MEET.open)ACT.recAsk()}}
+    else if(m.type==='termo-ok'&&S.teleLive)termoAccepted(m);
+    else if(m.type==='termo-later'&&S.teleLive)termoLater(m);
     else if(m.type==='tr'&&S.teleLive&&m.text){TRX.pacN++;trAppend(String(m.text).slice(0,2000),'Paciente');if(TRX.pt!=='on'){TRX.pt='on';trxStatus()}}
     else if(m.type==='tr-st'){TRX.pt=String(m.st||'');trxStatus()}
     else if(m.type==='humor'&&S.teleLive){levMood(m.v);const a=S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente respondeu Como você está agora',a&&a.pid)}
@@ -2918,6 +2957,7 @@ function stimPanelHtml(){const c=S.cfg;const sets=(S.teleLive&&S.teleLive.sets)|
    <label class="check"><input type="checkbox" id="pj-showpsi" data-cfg="showPsi" ${c.showPsi!==false?'checked':''}> Mostrar meu vídeo ao paciente durante a estimulação</label>
    <button class="btn" data-act="pjTest" id="pj-test" disabled>Testar tolerância (10 passagens lentas)</button>
    <p class="hint" style="margin:0">No teste, ao final o paciente responde se está confortável. A resposta aparece aqui.</p></div>`}
+  <div class="emdr-sec"><div class="tela-keep"><button class="btn sm" data-act="telaKeep">Salvar como padrão</button><button class="btn sm ghost" data-act="telaBack">Voltar ao meu padrão</button></div><p class="hint" style="margin:0">Os ajustes daqui valem só para esta consulta.</p></div>
   <div class="emdr-sec"><b>Séries desta sessão</b><div id="pj-sets">${pjSetsHtml(sets)}</div></div></aside>`}
 const pjSetsHtml=sets=>sets.length?`<div class="setlog">${sets.map((x,i)=>`<div><span class="mono muted">${i+1}</span><span>${x.passes} ${x.passes===1?'passagem':'passagens'} · ${fmtDur(x.durMs)} · ${x.ppm}/min${x.test?' · teste':''}${x.feedback?' · '+esc(x.feedback):''}</span><span class="pill ${x.reason==='concluído'?'finalizado':'rascunho'}">${x.reason}</span></div>`).join('')}</div>`:'<p class="hint" style="margin:0">Os sets realizados aparecem aqui e vão para o prontuário ao encerrar o atendimento.</p>';
 function pjSetsUi(){const el=$('#pj-sets');if(el)el.innerHTML=pjSetsHtml((S.teleLive&&S.teleLive.sets)||[])}
@@ -2958,20 +2998,22 @@ const RTC={peer:null,conn:null,call:null,local:null,remote:null,role:null,room:n
 const hostId=room=>`kxemdr-${room}-psi`;
 function silentStream(){try{const ac=new(window.AudioContext||window.webkitAudioContext)();const d=ac.createMediaStreamDestination();return d.stream}catch(e){return new MediaStream()}}
 async function rtcMedia(){if(RTC.local)return RTC.local;const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return null;
-  try{RTC.local=await md.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}})}
-  catch(e){try{RTC.local=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e2){RTC.local=null}}
+  const dv=k=>{const id=PATIENT?'':telaDev(k);return id?{deviceId:{ideal:id}}:{}};
+  try{RTC.local=await md.getUserMedia({video:{...(telaDev('video')&&!PATIENT?{}:{facingMode:'user'}),width:{ideal:640},height:{ideal:480},...dv('video')},audio:{echoCancellation:true,noiseSuppression:true,...dv('audio')}})}
+  catch(e){try{RTC.local=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,...dv('audio')}})}catch(e2){RTC.local=null}}
+  if(!PATIENT&&RTC.local){RTC.local.getVideoTracks().forEach(t=>t.enabled=RTC.cam);RTC.local.getAudioTracks().forEach(t=>t.enabled=RTC.mic)}
   if(!PATIENT&&RTC.local&&RTC.local.getVideoTracks().length&&(bgSaved()!=='none'||BG.acc!=='none'))bgApply(bgSaved(),true);return RTC.local}
 function rtcState(st,info){RTC.state=st;RTC.info=info||'';rtcUi()}
 function rtcStop(){clearTimeout(RTC.dialT);const role=RTC.role;bgTeardown();RTC.role=null;try{RTC.call&&RTC.call.close()}catch(e){}try{RTC.conn&&RTC.conn.close()}catch(e){}try{RTC.peer&&RTC.peer.destroy()}catch(e){}
   if(RTC.local)RTC.local.getTracks().forEach(t=>t.stop());Object.assign(RTC,{peer:null,conn:null,call:null,local:null,remote:null,state:'off',tries:0});if(role)rtcUi()}
 async function rtcHost(room,force){if(!room)return;if(!force&&(RTC.pendingHost===room||(RTC.role==='psi'&&RTC.room===room&&RTC.peer&&!RTC.peer.destroyed)))return;RTC.pendingHost=room;try{await loadLib('peer')}catch(e){RTC.pendingHost=null;rtcState('err','Não foi possível carregar a sala de vídeo. Verifique a internet.');return}
-  rtcStop();RTC.role='psi';RTC.room=room;rtcState('start');await rtcMedia();if(RTC.role!=='psi'){RTC.pendingHost=null;return}
+  rtcStop();RTC.role='psi';RTC.room=room;if(S.teleLive){RTC.cam=S.teleLive.cam!==false;RTC.mic=S.teleLive.mic!==false}rtcState('start');await rtcMedia();if(RTC.role!=='psi'){RTC.pendingHost=null;return}
   const pr=new Peer(hostId(room),{debug:0});RTC.peer=pr;RTC.pendingHost=null;
   pr.on('open',()=>{RTC.tries=0;rtcState(RTC.conn&&RTC.conn.open?'on':'wait')});
   pr.on('call',c=>{if(!RTC.admitted){try{c.close()}catch(e){}return}try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=c;c.answer(RTC.local||silentStream());c.on('stream',st=>{RTC.remote=st;rtcUi()});c.on('close',()=>{if(RTC.call===c){RTC.remote=null;rtcUi()}})});
   pr.on('connection',c=>{try{RTC.conn&&RTC.conn!==c&&RTC.conn.close()}catch(e){}RTC.conn=c;RTC.admitted=false;
     c.on('open',()=>{rtcState('on');send({type:'cfg',cfg:S.cfg});send({type:'cam',on:RTC.cam&&!!(RTC.local&&RTC.local.getVideoTracks().length)});if(TR.on)trxTellPatient();const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit('Paciente entrou na sala de teleconsulta',a&&a.pid);toast('O paciente entrou na sala')});
-    c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;PJC.ts=0;PJC.st=null;RTC.rtt=null;rtcState('wait')}})});
+    c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;MEET.termWait=null;MEET.termReq=null;PJC.ts=0;PJC.st=null;RTC.rtt=null;rtcState('wait')}})});
   pr.on('disconnected',()=>{if(RTC.role==='psi'){try{pr.reconnect()}catch(e){}}});
   pr.on('error',e=>{if(e&&e.type==='unavailable-id'&&RTC.tries++<10){rtcState('start','Reabrindo a sala…');setTimeout(()=>{if(RTC.role==='psi'&&RTC.room===room)rtcHost(room,true)},3000)}else if(e&&e.type!=='peer-unavailable')rtcState('err','A sala caiu ('+(e.type||'erro')+'). Toque em Reabrir a sala.')})}
 async function rtcJoin(room){try{await loadLib('peer')}catch(e){ptState('err','Não foi possível abrir a sala. Verifique a internet e tente de novo.');return}
@@ -2981,9 +3023,9 @@ async function rtcJoin(room){try{await loadLib('peer')}catch(e){ptState('err','N
   pr.on('disconnected',()=>{if(RTC.role==='pac'){try{pr.reconnect()}catch(e){}}});
   pr.on('error',e=>{if(e&&e.type==='peer-unavailable'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,4000)}else if(e&&e.type!=='unavailable-id')ptState('err','A conexão caiu. Toque em Entrar novamente.')})}
 function rtcDial(){if(RTC.role!=='pac'||!RTC.peer||RTC.peer.destroyed)return;if(RTC.conn&&RTC.conn.open)return;const id=hostId(RTC.room);
-  const c=RTC.peer.connect(id,{reliable:true});c.on('open',()=>{RTC.conn=c;ptState('lobby');send({type:'hello',w:innerWidth,h:innerHeight,name:ptName()})});
-  c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){RTC.conn=null;RTC.remote=null;try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=null;if(PJ.running)pjFinish('conexão perdida');if(RTC.role==='pac'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,3000)}}})}
-function rtcToggle(kind){if(!RTC.local)return;const tr=kind==='mic'?RTC.local.getAudioTracks():RTC.local.getVideoTracks();RTC[kind]=!RTC[kind];tr.forEach(t=>t.enabled=RTC[kind]);if(kind==='cam'&&!PATIENT)send({type:'cam',on:RTC.cam});if(kind==='cam'&&BG.raw)BG.raw.enabled=RTC.cam;if(PATIENT){RTC.state==='pre'?ptPre():ptBar()}else meetRender()}
+  const c=RTC.peer.connect(id,{reliable:true});c.on('open',()=>{RTC.conn=c;ptState('lobby');send({type:'hello',termo:1,w:innerWidth,h:innerHeight,name:ptName()})});
+  c.on('data',m=>onPjMsg(m));c.on('close',()=>{if(RTC.conn===c){ptTermoClose();RTC.conn=null;RTC.remote=null;try{RTC.call&&RTC.call.close()}catch(e){}RTC.call=null;if(PJ.running)pjFinish('conexão perdida');if(RTC.role==='pac'){ptState('wait');clearTimeout(RTC.dialT);RTC.dialT=setTimeout(rtcDial,3000)}}})}
+function rtcToggle(kind){if(!RTC.local)return;const tr=kind==='mic'?RTC.local.getAudioTracks():RTC.local.getVideoTracks();RTC[kind]=!RTC[kind];if(!PATIENT&&S.teleLive){S.teleLive[kind]=RTC[kind];save()}tr.forEach(t=>t.enabled=RTC[kind]);if(kind==='cam'&&!PATIENT)send({type:'cam',on:RTC.cam});if(kind==='cam'&&BG.raw)BG.raw.enabled=RTC.cam;if(PATIENT){RTC.state==='pre'?ptPre():ptBar()}else meetRender()}
 ACT.rtcMic=()=>rtcToggle('mic');ACT.rtcCam=()=>rtcToggle('cam');
 ACT.rtcReopen=()=>{if(S.teleLive){const a=S.appts.find(x=>x.id===S.teleLive.apptId);if(a){teleLink(a);RTC.pendingHost=null;rtcHost(a.room,true)}}};
 ACT.consentReq=()=>{if(!(RTC.conn&&RTC.conn.open)){toast('O paciente ainda não está na sala');return}send({type:'consent-req'});toast('Pedido de autorização enviado ao paciente')};
@@ -2999,7 +3041,37 @@ function shareStop(){const sh=RTC.sharing;if(!sh)return;RTC.sharing=null;if(MEET
   try{sh.call&&sh.call.close()}catch(e){}send({type:'share',on:false});if(current==='teleconsulta')renderTele()}
 ACT.shareToggle=()=>{RTC.sharing?shareStop():shareStart()};
 
-function hostHello(m){const a=meetLive();if(!a)return;RTC.peerName=(m.name||'').slice(0,60)||RTC.peerName;
+/* v5.9.0 — aceite do termo de atendimento online, pedido ao paciente antes de entrar na sala.
+   A psicóloga envia o texto; o paciente devolve o aceite; o registro (com o texto aceito) fica na ficha, neste aparelho. */
+const termoCrpOk=()=>{const c=String(profile().crp||'');return /\d{3,}/.test(c)&&!/\/0+$/.test(c)};
+const termoOn=()=>!!(LG.termoPaciente&&S.termoOk&&S.termoOk.v===LG.termoPaciente.version);
+const isMinor=p=>!!(p&&p.nasc)&&age(p.nasc)<18;
+function termoDue(p){const t=LG.termoPaciente;if(!p||!t)return false;if(!(p.docs&&p.docs.tcle&&p.docs.lgpd))return true;const u=(p.aceites||[])[0];return !!u&&u.v!==t.version}
+function termoSend(a){const p=getP(a.pid),t=LG.termoPaciente;if(!p||!t)return false;const minor=isMinor(p),pr=profile();
+  MEET.termReq={rid:uid(),pid:p.id,apptId:a.id,minor,v:t.version,title:t.title,sections:t.sections,psi:pr.name,crp:pr.crp};
+  send({type:'termo-req',rid:MEET.termReq.rid,minor,v:t.version,title:t.title,sections:t.sections,psi:pr.name,crp:pr.crp});audit(`Termo de atendimento online v${t.version} apresentado ao paciente`,p.id);return true}
+function termoAccepted(m){const q=MEET.termReq;if(!q||m.rid!==q.rid)return;const p=getP(q.pid);const name=String(m.name||'').trim().slice(0,120);if(!p||!name)return;
+  MEET.termReq=null;const ts=Date.now();const old=new Set((p.aceites||[]).map(x=>x.ts));
+  const r={id:uid(),ts,v:q.v,title:q.title,sections:q.sections,psi:q.psi,crp:q.crp,name,minor:q.minor,rel:q.minor?String(m.rel||'').trim().slice(0,60):'',apptId:q.apptId,ua:String(m.ua||'').slice(0,200)};
+  p.aceites=[r,...(p.aceites||[])];p.docs=p.docs||{};['tcle','lgpd'].forEach(k=>{if(!p.docs[k]||old.has(p.docs[k]))p.docs[k]=ts});
+  audit(`Aceite do termo de atendimento online v${q.v} registrado pela sala (${q.minor?'responsável':'paciente'}: ${name})`,p.id);save();send({type:'termo-done',ts});
+  toast(q.minor?'Termo aceito pelo responsável. Confira a autorização do responsável legal na ficha.':'Termo aceito e guardado na ficha do paciente');termoGo()}
+function termoLater(m){const q=MEET.termReq;if(!q||m.rid!==q.rid)return;MEET.termReq=null;if(S.teleLive)S.teleLive.termLater=true;audit('Paciente preferiu conversar antes de aceitar o termo de atendimento online',q.pid);toast('O paciente quer conversar antes de aceitar o termo. Ele continua pendente.');termoGo()}
+function termoGo(){const w=MEET.termWait;MEET.termWait=null;if(w)hostEnter(w);else if(MEET.open)meetRender()}
+ACT.termoAdmit=()=>{const w=MEET.termWait;MEET.termWait=null;MEET.termReq=null;if(!w)return;RTC.admitted=true;MEET.ready=false;send({type:'admit'});recAutoAsk();const a=meetLive();if(S.teleLive)S.teleLive.termLater=true;audit('Paciente admitido antes do aceite do termo de atendimento online',a&&a.pid);meetRender()};
+ACT.termoAsk=()=>{const a=meetLive();if(!a||!a.pid)return;if(!(RTC.conn&&RTC.conn.open)){toast('O paciente ainda não está na sala');return}if(!termoOn()){toast('Leia e aprove o termo em Configurações de tela');return}if(!termoCrpOk()){toast('Preencha o seu CRP no cadastro da psicóloga para enviar o termo');return}if(termoSend(a))toast('Termo enviado para a tela do paciente')};
+function termoPane(a){const p=a.pid&&getP(a.pid);if(!p||!LG.termoPaciente)return'';const due=termoDue(p);
+  return `<div class="invite" style="margin-top:12px"><b>Termo de atendimento online</b><div class="row"><span class="pill ${due?'rascunho':'finalizado'}">${due?'Pendente':'Registrado'}</span>${due&&termoOn()?'<button type="button" class="btn sm" data-act="termoAsk">Pedir aceite agora</button>':''}</div>${due?`<span class="hint" style="margin:0">${!termoOn()?'O termo ainda não foi aprovado por você. Leia e ative em Configurações de tela.':termoCrpOk()?'O termo aparece sozinho quando o paciente pede para entrar.':'Preencha o seu CRP no cadastro da psicóloga. Sem ele, o termo não é enviado.'}</span>`:''}</div>`}
+function aceiteDoc(p,r){const bl=[...demoB(p),{h:'Registro do aceite'},{kv:[['Paciente',p.nome],[r.minor?'Aceito pelo responsável legal':'Aceito por',r.name+(r.rel?` (${r.rel})`:'')],['Data e hora',fmtDT(r.ts)],['Versão do termo',r.v],['Forma','Aceite eletrônico na sala de teleconsulta, com nome digitado e confirmação item a item'],['Itens confirmados','1. Leu e concorda com o atendimento psicológico online nas condições do termo. 2. Está ciente do uso dos seus dados.'],['Navegador usado',r.ua],['Código do registro',r.id]]}];
+  r.sections.forEach(x=>{bl.push({h:x.h});(x.p||[]).forEach(t=>bl.push({p:t}));(x.ul||[]).forEach(t=>bl.push({p:'• '+t}))});bl.push({p:`Psicóloga responsável: ${r.psi} · ${r.crp}`});
+  return{title:r.title,sub:`Paciente: ${pname(p)}`,blocks:bl,conf:1,file:`termo-aceito-${pname(p)}-${dkey(new Date(r.ts))}`}}
+ACT.aceiteVer=d=>{const p=getP(d.pid);const r=p&&(p.aceites||[]).find(x=>x.id===d.id);if(r)openDoc(aceiteDoc(p,r))};
+function hostHello(m){const a=meetLive();if(!a)return;RTC.peerName=(m.name||'').slice(0,60)||RTC.peerName;MEET.termWait=null;MEET.termReq=null;
+  if(a.pid&&m.termo&&termoOn()&&!S.teleLive.termLater&&termoDue(getP(a.pid))){
+    if(!termoCrpOk())toast('Termo não enviado: preencha o seu CRP no cadastro da psicóloga');
+    else if(termoSend(a)){RTC.admitted=false;MEET.knock=null;MEET.termWait=m;toast('O paciente está lendo o termo de atendimento');if(MEET.open)meetRender();return}}
+  hostEnter(m)}
+function hostEnter(m){const a=meetLive();if(!a)return;
   const auto=(a.pid&&S.prefs.tele.autoAdmit!==false)||(MEET.admitted&&MEET.admitted===(m.name||''));
   if(auto){RTC.admitted=true;send({type:'admit'});MEET.knock=null;recAutoAsk()}else{RTC.admitted=false;MEET.knock={name:m.name||''};try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}toast(`${m.name||'Alguém'} pediu para participar`);ntfLocal({id:'sala-'+Date.now(),kind:'sala',title:'Pedido para entrar na reunião',body:`${m.name||'Alguém'} está na sala de espera. Toque para abrir.`,bodyAnon:'Há alguém na sala de espera. Toque para abrir.',url:'./#teleconsulta'})}
   if(MEET.open)meetRender()}
@@ -3081,10 +3153,10 @@ function meetRender(){const a=meetLive();if(!a||!MEET.open){meetClose();return}
     :`<div class="mt-grid"><div class="mt-tile"><video id="rtc-remote" autoplay playsinline></video>${RTC.remote?'':`<div class="mt-wait"><b>${esc(pname(p))}</b><span>${esc(meetStatusTxt())}</span>${con?'':`<span style="max-width:40ch">Envie o convite. Quando o paciente tocar no link, ele aparece aqui.</span><div class="mt-qbar"><a class="btn wa" href="${esc(waLink(a))}" target="_blank" rel="noopener" data-act="inviteSent" data-nav="1" data-via="WhatsApp" data-id="${a.id}">Enviar por WhatsApp</a><button class="btn dark" data-act="copyLink" data-id="${a.id}">Copiar convite</button></div>`}</div>`}<span class="lbl">${esc(pname(p))}</span>
         <div class="mt-self"><video id="rtc-local" autoplay playsinline muted></video></div></div></div>`;
   const paneTitle={emdr:'Estimulação Bilateral — EMDR',notas:'Notas da sessão',gravar:'Gravação e transcrição',convite:'Convidar o paciente',leveza:'Leveza na sessão'}[MEET.pane];
-  const paneBody=MEET.pane==='convite'?inviteHtml(a)+linkPatientHtml(a):MEET.pane==='emdr'?stimPanelHtml():MEET.pane==='notas'?`<div class="field">${info('tl-notes','Anotações da sessão','Salvas automaticamente. Ao encerrar, podem ir para o prontuário como evolução em rascunho.')}<textarea id="tl-notes" rows="14" placeholder="Anotações durante o atendimento">${esc(S.teleLive.notes||'')}</textarea></div><label class="check"><input type="checkbox" id="tl-link" ${S.teleLive.toRecord!==false?'checked':''}> Ao encerrar, enviar ao prontuário (evolução em rascunho)</label>`
+  const paneBody=MEET.pane==='convite'?inviteHtml(a)+termoPane(a)+linkPatientHtml(a):MEET.pane==='emdr'?stimPanelHtml():MEET.pane==='notas'?`<div class="field">${info('tl-notes','Anotações da sessão','Salvas automaticamente. Ao encerrar, podem ir para o prontuário como evolução em rascunho.')}<textarea id="tl-notes" rows="14" placeholder="Anotações durante o atendimento">${esc(S.teleLive.notes||'')}</textarea></div><label class="check"><input type="checkbox" id="tl-link" ${S.teleLive.toRecord!==false?'checked':''}> Ao encerrar, enviar ao prontuário (evolução em rascunho)</label>`
     :MEET.pane==='gravar'?recPanelHtml():MEET.pane==='leveza'?levHtml():MEET.pane==='convite'?inviteHtml(a):'';
   const ready=MEET.ready&&!con?`<div class="ready" role="dialog" aria-label="Sua reunião está pronta"><div class="panel-head"><h3>Sua reunião está pronta</h3><span class="sp"></span><button class="icon-btn" data-act="readyClose" aria-label="Fechar">×</button></div><p class="hint" style="margin:0">Envie este link para quem vai participar. Código: <b class="code">${fmtCode(a.room)}</b></p><div class="linkbox"><span>${esc(teleLink(a))}</span><button class="btn sm" data-act="copyLink" data-id="${a.id}">Copiar convite</button></div><div class="mt-qbar" style="justify-content:flex-start"><a class="btn sm wa" href="${esc(waLink(a))}" target="_blank" rel="noopener" data-act="inviteSent" data-nav="1" data-via="WhatsApp" data-id="${a.id}">WhatsApp</a><a class="btn sm" href="${esc(mailLink(a))}" data-act="inviteSent" data-nav="1" data-via="e-mail" data-id="${a.id}">E-mail</a></div>${a.pid?'':'<p class="hint" style="margin:0">Quem entrar pelo link vai pedir para participar, e você decide se admite.</p>'}</div>`:'';
-  const knock=MEET.knock?`<div class="knock" role="alertdialog" aria-label="Pedido para participar"><b>${esc(MEET.knock.name||'Alguém')} quer participar desta reunião</b><span class="hint" style="margin:0">Admita só quem você espera atender.</span><div class="row"><button class="btn sm" data-act="knockDeny">Negar</button><button class="btn sm primary" data-act="knockAdmit">Admitir</button></div></div>`:'';
+  const knock=MEET.knock?`<div class="knock" role="alertdialog" aria-label="Pedido para participar"><b>${esc(MEET.knock.name||'Alguém')} quer participar desta reunião</b><span class="hint" style="margin:0">Admita só quem você espera atender.</span><div class="row"><button class="btn sm" data-act="knockDeny">Negar</button><button class="btn sm primary" data-act="knockAdmit">Admitir</button></div></div>`:MEET.termWait?`<div class="knock" role="status"><b>${esc(MEET.termWait.name||pname(p))} está lendo o termo de atendimento</b><span class="hint" style="margin:0">A entrada segue depois do aceite. Se precisar, admita agora: o termo continua pendente.</span><div class="row"><button class="btn sm primary" data-act="termoAdmit">Admitir agora</button></div></div>`:'';
   el.innerHTML=`<header class="mt-top"><div class="mt-who">${logo?`<img src="${logo}" alt="">`:''}<div style="min-width:0"><b>${esc(pname(p))}</b><small><span class="mono" id="tl-clock">00:00</span><span id="mt-st">${esc(meetStatusTxt())}</span>${recOn?'<span style="color:#F3A0A0">● Gravando</span>':''}</small></div></div>
    <nav class="mt-tools" aria-label="Controles da reunião">${paneBtn('convite',IC.people,'Convidar')}${paneBtn('notas',IC.notes,'Notas')}${paneBtn('gravar',IC.rec,'Gravar e transcrever')}${paneBtn('emdr',IC.emdr,'EMDR')}${paneBtn('leveza',IC.spark,'Leveza')}<span class="mt-sep"></span>
    ${tb('rtcCam',RTC.cam?IC.cam:IC.camoff,'Câmera',RTC.cam?'':'off')}${tb('bgPick',IC.bg,'Fundo',BG.sel!=='none'&&BG.out?'pressed':'')}${tb('rtcMic',RTC.mic?IC.mic:IC.micoff,'Microfone',RTC.mic?'':'off')}
@@ -3224,7 +3296,7 @@ function bgPutInLocal(tr){if(!RTC.local)return;RTC.local.getVideoTracks().forEac
 /* Vídeos que mostram a própria câmera precisam ser religados para mostrar a faixa nova. */
 function bgRebind(){['#rtc-local','#bg-pv','#pre-v','#pt-local'].forEach(q=>{const v=$(q);if(v&&RTC.local){v.srcObject=null;v.srcObject=RTC.local;v.play&&v.play().catch(()=>{})}})}
 function bgImg(id){if(BG.imgId===id&&BG.img)return;const b=bgFind(id);BG.img=null;BG.imgId=id;if(!b||b.blur)return;const im=new Image();im.onload=()=>{if(BG.imgId===id)BG.img=im};im.src=bgSrc(id)}
-/* Aplica um fundo. Guarda a escolha para as próximas teleconsultas. */
+/* Aplica um fundo na consulta atual. O padrão vem de Configurações de tela (S.tela.bg), aplicado ao iniciar. */
 async function bgApply(id,quiet){const b=bgFind(id)||bgFind('none');id=b.id;try{localStorage.setItem(BG_KEY,id)}catch(e){}
   if(id==='none'){BG.sel='none';await bgEnsure();bgUi();return true}
   const vt=RTC.local&&RTC.local.getVideoTracks()[0];if(!vt&&!BG.raw){BG.sel=id;bgUi();if(!quiet)toast('Sem câmera agora. O fundo será usado quando a câmera ligar.');return false}
@@ -3272,18 +3344,18 @@ ACT.bgPick=()=>{meterStop();BG.sel=BG.out?BG.sel:bgSaved();const mine=bgMine();
   const tile=b=>`<button class="bg-tile" data-act="bgSet" data-bg="${esc(b.id)}" aria-pressed="${b.id===BG.sel}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:7}px"></span>`:`<img src="${esc(b.mine?b.data:`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small>${b.mine?`<span class="bg-del" data-act="bgDel" data-bg="${esc(b.id)}" role="button" aria-label="Remover esta imagem">×</span>`:''}</button>`;
   modal('Fundo da câmera',`<div class="bg-wrap"><div class="bg-pv"><video id="bg-pv" autoplay playsinline muted></video>${RTC.local&&RTC.local.getVideoTracks().length?'':'<span>Câmera desligada</span>'}</div><p class="hint" id="bg-st" style="margin:6px 0 0"></p>
    <div class="bg-grid" id="bg-grid">${BG_LIST.map(tile).join('')}${mine.map(m=>tile({id:m.id,n:'Minha imagem',mine:1,data:m.data})).join('')}<label class="bg-tile bg-add"><input type="file" accept="image/*" id="bg-file" hidden><span class="bg-none">+ Imagem</span><small>Usar minha imagem</small></label></div>
-   <p class="hint" style="margin:0">O recorte é feito neste aparelho; a imagem não sai dele. Fica melhor com luz de frente e fundo real sem muita bagunça. A escolha vale para as próximas teleconsultas.</p>
+   <p class="hint" style="margin:0">O recorte é feito neste aparelho; a imagem não sai dele. Fica melhor com luz de frente e fundo real sem muita bagunça. Aqui a escolha vale só para esta consulta. O fundo padrão fica em Configurações de tela.</p>
    <div class="form-actions"><span class="sp"></span><button class="btn primary" data-act="bgClose">Pronto</button></div></div>`);
   bgUi();const fi=$('#bg-file');if(fi)fi.onchange=()=>{const f=fi.files&&fi.files[0];if(f)bgAddMine(f)}};
 ACT.bgSet=async d=>{await bgApply(d.bg)};
 ACT.bgClose=()=>closeModal();
 ACT.bgDel=d=>{const l=bgMine().filter(m=>m.id!==d.bg);try{localStorage.setItem(BG_MINE,JSON.stringify(l))}catch(e){}if(BG.sel===d.bg)bgApply('none');ACT.bgPick()};
-function bgAddMine(file){if(!/^image\//.test(file.type)){toast('Escolha um arquivo de imagem (JPG ou PNG).');return}const url=URL.createObjectURL(file);const im=new Image();
+function bgAddMine(file,done){if(!/^image\//.test(file.type)){toast('Escolha um arquivo de imagem (JPG ou PNG).');return}const url=URL.createObjectURL(file);const im=new Image();
   im.onload=()=>{const s=Math.min(1,1280/im.width,720/im.height);const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
     const data=c.toDataURL('image/jpeg',.84);const id='meu-'+uid();const l=bgMine();l.unshift({id,data});
     while(l.length){try{localStorage.setItem(BG_MINE,JSON.stringify(l.slice(0,6)));break}catch(e){l.pop()}}
     if(!bgMine().some(m=>m.id===id)){toast('Não coube a imagem no aparelho. Remova uma das suas imagens e tente de novo.');return}
-    ACT.bgPick();bgApply(id)};
+    if(done){done(id);return}ACT.bgPick();bgApply(id)};
   im.onerror=()=>{URL.revokeObjectURL(url);toast('Não foi possível abrir essa imagem.')};im.src=url}
 
 /* --- v5.7.3: Leveza na sessão — reações nas duas telas, acessórios no vídeo da psicóloga e dinâmicas curtas ---
@@ -3414,9 +3486,9 @@ ACT.ptJoin=async()=>{const ni=$('#pt-name');if(ni){try{localStorage.setItem('emd
   try{if(navigator.wakeLock)await navigator.wakeLock.request('screen')}catch(e){}
   try{RTC.peer&&RTC.peer.destroy()}catch(e){}RTC.peer=null;RTC.conn=null;RTC.call=null;RTC.role=null;ptState('wait');rtcJoin(SALA);setTimeout(()=>{if(RTC.state==='wait')ntfKnock()},5000);setTimeout(()=>{if(RTC.state==='wait')ntfKnock()},150000)};
 window.addEventListener('resize',()=>{if(PATIENT&&RTC.conn&&RTC.conn.open){clearTimeout(window.__dimT);window.__dimT=setTimeout(()=>send({type:'dims',w:innerWidth,h:innerHeight}),300)}});
-ACT.ptLeave=()=>{if(PJ.running)pjFinish('interrompido pelo paciente');document.body.classList.remove('pj-present','pj-running');ptTrStop();rtcStop();ptJoined=false;ptState('bye')};
+ACT.ptLeave=()=>{ptTermoClose();if(PJ.running)pjFinish('interrompido pelo paciente');document.body.classList.remove('pj-present','pj-running');ptTrStop();rtcStop();ptJoined=false;ptState('bye')};
 ACT.ptStop=()=>{if(PJ.running){pjFinish('interrompido pelo paciente');toast('Estimulação interrompida')}};
-function ptBye(){ptTrStop();document.body.classList.remove('pj-present','pj-running');setTimeout(()=>{rtcStop();ptJoined=false;ptState('bye')},300)}
+function ptBye(){ptTermoClose();ptTrStop();document.body.classList.remove('pj-present','pj-running');setTimeout(()=>{rtcStop();ptJoined=false;ptState('bye')},300)}
 function ptTrStop(){if(ptTR){ptTR.on=false;try{ptTR.r.stop()}catch(e){}ptTR=null}ptTrBanner(false)}
 /* Transcrição da voz do paciente no aparelho dele (quando o computador da psicóloga não consegue transcrever o áudio da sala). */
 function ptTrGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){send({type:'tr-st',st:'none'});return}if(ptTR&&ptTR.on)return;
@@ -3428,6 +3500,24 @@ function ptTrGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 ACT.ptTrGo=()=>{ptTrGo()};
 function ptTrBanner(on,tap){let b=$('#pt-trb');if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pt-trb';b.className='pt-trb';b.setAttribute('role','status');document.body.appendChild(b)}
   b.innerHTML=`<span class="rec-live">●</span><span>Esta sessão está sendo transcrita, com sua autorização.</span>${tap?'<button class="btn sm primary" data-act="ptTrGo">Ativar transcrição</button>':''}`}
+let ptTq=null;
+function ptTermoClose(){clearTimeout(ptTermoClose.t);ptTq=null;const o=$('#pt-termo');if(o)o.remove()}
+function ptTermo(m){ptTermoClose();ptTq=m;const mn=!!m.minor;const o=document.createElement('div');o.id='pt-termo';o.className='zv-acc';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','tm-t');
+  const sec=(m.sections||[]).map(x=>`<h3>${esc(x.h)}</h3>${(x.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${x.ul?`<ul>${x.ul.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`).join('');
+  o.innerHTML=`<div class="zv-acc-box"><h2 id="tm-t">${esc(m.title)}</h2><p>${mn?'O paciente é menor de 18 anos. <b>O responsável legal</b> deve ler e dar o aceite.':'Antes da primeira consulta online, leia o termo e registre seu aceite. Leva cerca de 2 minutos.'}</p>
+   <div class="tm-txt" tabindex="0" role="region" aria-label="Texto do termo">${sec}<p><b>${esc(m.psi)}</b> · ${esc(m.crp)}<br>Versão ${esc(m.v)}</p></div>
+   <label class="zv-chk"><input type="checkbox" id="tm-1"><span>${mn?'Sou responsável legal pelo paciente, li o termo e <b>autorizo o atendimento psicológico online</b>.':'Li o termo e <b>concordo com o atendimento psicológico online</b> nessas condições.'}</span></label>
+   <label class="zv-chk"><input type="checkbox" id="tm-2"><span>Estou ciente de <b>como ${mn?'os dados do paciente':'meus dados'} são usados e guardados</b>.</span></label>
+   <div class="field"><label for="tm-n">${mn?'Nome completo do responsável legal':'Seu nome completo'}</label><input id="tm-n" maxlength="120" autocomplete="name"></div>
+   ${mn?'<div class="field"><label for="tm-r">Vínculo com o paciente</label><input id="tm-r" maxlength="60" placeholder="Ex.: mãe, pai, tutor"></div>':''}
+   <p class="form-err" id="tm-e" role="alert" hidden></p>
+   <button class="btn primary" id="tm-ok" data-act="ptTermoOk">Li e aceito</button><button class="btn ghost" data-act="ptTermoLater">Quero conversar com a psicóloga antes</button></div>`;
+  document.body.appendChild(o);o.scrollTop=0;const t=o.querySelector('.tm-txt');t&&t.focus({preventScroll:true})}
+ACT.ptTermoOk=()=>{if(!ptTq)return;const e=$('#tm-e'),n=$('#tm-n').value.trim().replace(/\s+/g,' '),r=$('#tm-r')?$('#tm-r').value.trim():'';const er=t=>{e.textContent=t;e.hidden=false};
+  if(!$('#tm-1').checked||!$('#tm-2').checked)return er('Marque as duas confirmações para continuar.');if(n.split(' ').length<2)return er('Escreva o nome completo.');if(ptTq.minor&&!r)return er('Informe o vínculo com o paciente.');
+  e.hidden=true;const b=$('#tm-ok');b.disabled=true;b.textContent='Registrando…';send({type:'termo-ok',rid:ptTq.rid,name:n,rel:r,ua:navigator.userAgent});
+  ptTermoClose.t=setTimeout(()=>{const x=$('#tm-ok');if(x){x.disabled=false;x.textContent='Li e aceito';er('Ainda não foi registrado. Verifique a internet e toque de novo.')}},8000)};
+ACT.ptTermoLater=()=>{if(!ptTq)return;send({type:'termo-later',rid:ptTq.rid});ptTermoClose()};
 function ptMsg(m){
   if(m.type==='consent-req'){modal('Autorização',`<p style="margin-top:0">A psicóloga pede autorização para <b>gravar e transcrever</b> esta sessão, para o seu prontuário. A gravação fica guardada apenas com ela, em sigilo.</p><p class="hint">Você pode recusar sem nenhum prejuízo ao atendimento.</p><div class="form-actions"><button class="btn ghost" data-act="ptConsent" data-v="0">Não autorizo</button><span class="sp"></span><button class="btn primary" data-act="ptConsent" data-v="1">Autorizo</button></div>`)}
   else if(m.type==='tr-start'){if(!(RTC.consent||m.consent))return;ptTrGo()}
@@ -3437,7 +3527,9 @@ function ptMsg(m){
   else if(m.type==='dyn'){if(m.k==='respira'){if(!PJ.running||!m.on)dynBreath(!!m.on)}else if(m.k==='humor'&&!PJ.running)ptMood()}
   else if(m.type==='tr-stop')ptTrStop();
   else if(m.type==='ping2')send({type:'pong2',t:m.t});
-  else if(m.type==='admit'){if(RTC.call)return;ptState('on');const call=RTC.peer.call(hostId(RTC.room),RTC.local||silentStream());RTC.call=call;call.on('stream',st=>{RTC.remote=st;ptVideos()});call.on('close',()=>{RTC.remote=null;RTC.call=null;ptVideos()})}
+  else if(m.type==='termo-req')ptTermo(m);
+  else if(m.type==='termo-done'){ptTermoClose();toast('Aceite registrado. Obrigada!')}
+  else if(m.type==='admit'){ptTermoClose();if(RTC.call)return;ptState('on');const call=RTC.peer.call(hostId(RTC.room),RTC.local||silentStream());RTC.call=call;call.on('stream',st=>{RTC.remote=st;ptVideos()});call.on('close',()=>{RTC.remote=null;RTC.call=null;ptVideos()})}
   else if(m.type==='deny'){RTC.role=null;ptState('denied');setTimeout(()=>{try{RTC.peer&&RTC.peer.destroy()}catch(e){}},400)}
   else if(m.type==='share'){if(!m.on){RTC.screen=null;try{RTC.screenCall&&RTC.screenCall.close()}catch(e){}RTC.screenCall=null;ptVideos()}toast(m.on?'A psicóloga está compartilhando a tela':'Compartilhamento de tela encerrado')}}
 ACT.ptPause=()=>{if(!PJ.running||PJ.paused)return;PJ.paused=true;PJ.patientPause=true;pjUi();pjStatus();send({type:'pausereq'});toast('Pausa pedida. Aguarde a psicóloga.')};
@@ -3539,6 +3631,7 @@ function srchScreens(){const L=[
   ['financeiro','Financeiro','cobranças pagamentos recibos despesas','financeiro'],['relatorios','Relatórios','documentos pdf excel','relatorios'],
   ['anotacoes','Anotações','notas lembretes','anotacoes'],['atualizacoes','Atualizações','novidades versão','atualizacoes']];
   const out=L.filter(x=>!x[3]||on(x[3])).map(([r,t,k])=>({ic:SVG_I.go,t,s:'Abrir a tela',k:t+' '+k,run:()=>go(r)}));
+  if(canClinical())out.push({ic:SVG_I.go,t:'Configurações de tela',s:'Padrão de câmera, fundo e estimulação',k:'configuracoes de tela padrao camera microfone fundo estimulacao tema texto',run:()=>go('tela')});
   if(canAdmin())out.push({ic:SVG_I.go,t:'Personalizar',s:'Módulos, painel, agenda e cópia de segurança',k:'personalizar configurações módulos ocultar mostrar',run:()=>go('personalizar')},
     {ic:SVG_I.doc,t:'Cópia de segurança',s:'Baixar ou restaurar os dados deste aparelho',k:'backup copia seguranca restaurar exportar dados',run:()=>{go('personalizar');setTimeout(()=>{const e=$('#pz-backup');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},120)}});
   if(on('agenda'))out.push({ic:SVG_I.cal,t:'Nova consulta',s:'Agendar um horário',k:'nova consulta agendar marcar sessao horario',run:()=>{go('agenda');setTimeout(()=>openAppt(null,{}),80)}});
@@ -3956,6 +4049,67 @@ document.addEventListener('change',e=>{if(e.target.id!=='ui-motion')return;const
 ACT.cfgNtf=()=>ntfOpen('cfg');ACT.cfgGo=d=>go(d.r);ACT.cfgDoc=d=>{go('privacidade');setTimeout(()=>ACT.lgOpen({id:d.id}),60)};
 ACT.cfgBk=()=>{go('personalizar');setTimeout(()=>{const e=$('#pz-backup');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},150)};
 ROUTES.configuracoes=renderConfig;
+
+/* ---------- v5.9.0 · Configurações de tela: o padrão com que toda consulta começa ----------
+   S.tela guarda o padrão. S.cfg, S.teleLive e a chave do fundo são a cópia em uso, livre para mudar em cada consulta. */
+const TELA_CFG=Object.keys(DEF_CFG);const telaPick=c=>{const o={};TELA_CFG.forEach(k=>o[k]=c[k]===undefined?DEF_CFG[k]:c[k]);return o};
+function telaGet(){if(!S.tela)S.tela={cam:true,mic:true,bg:bgSaved(),pane:'',cfg:telaPick(S.cfg||{})};return S.tela}
+function telaCfg(){S.cfg={...S.cfg,...telaPick(telaGet().cfg)}}
+const telaDev=k=>{try{return localStorage.getItem('zv.tela.'+k)||''}catch(e){return''}};
+function telaStart(){const t=telaGet();telaCfg();MIR.cfg=null;S.teleLive.cam=t.cam!==false;S.teleLive.mic=t.mic!==false;const bg=bgFind(t.bg)?t.bg:'none';BG.sel='none';try{localStorage.setItem(BG_KEY,bg)}catch(e){}return t}
+ACT.telaKeep=()=>{telaGet().cfg=telaPick(S.cfg);save();toast('Salvo. As próximas consultas começam assim.')};
+ACT.telaBack=()=>{telaCfg();save();if(MEET.open&&S.teleLive){send({type:'cfg',cfg:S.cfg});meetRender()}else if(current==='emdr')applyCfgToControls();toast('Seu padrão voltou a valer')};
+let telaRaf=0;
+function telaPrev(){cancelAnimationFrame(telaRaf);const t0=performance.now();const fr=ts=>{const cv=$('#tl-prev');if(!cv){telaRaf=0;return}const c=telaGet().cfg,d=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const g=cv.getContext('2d');g.fillStyle=c.bg;g.fillRect(0,0,W,H);const ph=(ts-t0)/(60000/c.ppm),u=((ph%2)+2)%2,pos=c.motion==='linear'?(u<1?-1+2*u:3-2*u):-Math.cos(Math.PI*ph),r=Math.max(2,c.size/2*d*.7);drawDot(g,c,W/2+pos*Math.max(0,W/2-r-8*d)*(c.amp/100),H/2,r);telaRaf=requestAnimationFrame(fr)};telaRaf=requestAnimationFrame(fr)}
+async function telaDevices(){let l=[];try{l=await navigator.mediaDevices.enumerateDevices()}catch(e){}const box=$('#tl-dev');if(!box)return;
+  const sel=(k,lab)=>{const d=l.filter(x=>x.kind===k+'input'&&x.deviceId);const cur=telaDev(k);return `<div class="field"><label for="tl-d-${k}">${lab}</label><select id="tl-d-${k}" data-dev="${k}"><option value="">Automático</option>${d.map((x,i)=>`<option value="${esc(x.deviceId)}" ${x.deviceId===cur?'selected':''}>${esc(x.label||`${lab} ${i+1}`)}</option>`).join('')}${cur&&!d.some(x=>x.deviceId===cur)?`<option value="${esc(cur)}" selected>Dispositivo salvo (não encontrado agora)</option>`:''}</select></div>`};
+  box.innerHTML=sel('video','Câmera')+sel('audio','Microfone')+(l.some(x=>x.label)?'':'<button class="btn sm" data-act="telaPerm" style="align-self:flex-start">Permitir acesso para escolher</button>')}
+ACT.telaPerm=async()=>{for(const c of [{video:true},{audio:true}]){try{(await navigator.mediaDevices.getUserMedia(c)).getTracks().forEach(t=>t.stop())}catch(e){toast(c.video?'Não foi possível acessar a câmera.':'Não foi possível acessar o microfone.')}}telaDevices()};
+function renderTela(){
+  if(!canClinical()){$('#view').innerHTML='<div class="view-in"><div class="locked"><span class="eyebrow">Acesso restrito</span><h2>Configurações de tela</h2><p class="muted" style="margin:0">Disponível apenas para o perfil de psicóloga.</p></div></div>';return}
+  const t=telaGet(),c=t.cfg,x=UIP.get();
+  const sw=(id,l,d,v)=>`<label class="sw-row"><span class="sw-txt"><b>${l}</b><small>${d}</small></span><input type="checkbox" class="switch" id="${id}" ${v?'checked':''} aria-label="${l}"></label>`;
+  const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,l])=>`<button data-act="telaUi" data-k="${k}" data-v="${v}" aria-pressed="${String(x[k])===String(v)}">${l}</button>`).join('')}</div>`;
+  const cor=(k,l)=>`<div class="swatches">${l.map(([n,v])=>`<button type="button" class="sw" data-act="telaCor" data-k="${k}" data-v="${v}" style="background:${v}" aria-label="${n}" aria-pressed="${c[k].toUpperCase()===v}"></button>`).join('')}<label class="sw-custom">Outra <input type="color" data-tc="${k}" value="${c[k]}"></label></div>`;
+  const tile=b=>`<button class="bg-tile" data-act="telaBg" data-bg="${esc(b.id)}" aria-pressed="${b.id===t.bg}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:7}px"></span>`:`<img src="${esc(b.data||`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small></button>`;
+  const op=(l,v)=>l.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
+  $('#view').innerHTML=`<div class="view-in" id="tela"><div class="page-head"><div><div class="eyebrow">Padrão de todas as consultas</div><h1>Configurações de <em>tela</em></h1><div class="sub">Toda consulta começa assim. O que você mudar durante uma consulta vale só para ela. Tudo aqui é salvo na hora.</div></div></div>
+  ${S.teleLive?'<p class="tela-live">Há uma teleconsulta em andamento. O padrão de câmera, fundo e estimulação vale a partir da próxima.</p>':''}
+  <div class="pz-grid">
+   <section class="panel"><h2>Ao entrar na teleconsulta</h2>
+    ${sw('tl-cam','Câmera ligada','Desligada, você entra sem vídeo e liga quando quiser.',t.cam!==false)}
+    ${sw('tl-mic','Microfone ligado','Desligado, você entra sem som e liga quando quiser.',t.mic!==false)}
+    <div class="field"><label for="tl-pane">Painel lateral aberto</label><select id="tl-pane">${op([['','Nenhum'],['notas','Notas da sessão'],['emdr','Estimulação EMDR']],t.pane||'')}</select></div>
+    <div class="form" id="tl-dev"></div></section>
+   ${LG.termoPaciente?`<section class="panel"><h2>Termo de atendimento online</h2><div class="row"><span class="pill ${termoOn()?'finalizado':'rascunho'}">${termoOn()?'Ativo':'Desligado'}</span>${termoOn()?`<span class="meta">Aprovado em ${fmtDT(S.termoOk.ts)}</span>`:''}</div><p class="hint" style="margin:0">${termoOn()?(termoCrpOk()?'Quem ainda não aceitou lê o termo antes de entrar na teleconsulta.':'Falta preencher o seu CRP. Sem ele, o termo não é enviado aos pacientes.'):'Nenhum paciente vê o termo até você ler e aprovar o texto.'}</p><button class="btn sm" data-act="termoRev" style="align-self:flex-start">${termoOn()?'Ver o termo':'Ler e aprovar'}</button></section>`:''}
+   <section class="panel"><h2>Fundo da câmera</h2><div class="bg-grid tela-bg">${BG_LIST.map(tile).join('')}${bgMine().map(m=>tile({id:m.id,n:'Minha imagem',data:m.data})).join('')}<label class="bg-tile bg-add"><input type="file" accept="image/*" id="tl-file" hidden><span class="bg-none">+ Imagem</span><small>Usar minha imagem</small></label></div></section>
+   <section class="panel" id="tl-stim"><h2>Estimulação EMDR</h2><canvas id="tl-prev" class="tela-prev" role="img" aria-label="Prévia da estimulação"></canvas>
+    ${rangeH('tl-ppm','Velocidade',20,150,1,c.ppm,'passagens/min')}${rangeH('tl-amp','Amplitude',30,100,1,c.amp,'%')}${rangeH('tl-size','Tamanho do ponto',10,90,1,c.size,'px')}
+    <div class="row2"><div class="field"><label for="tl-shape">Formato</label><select id="tl-shape" data-tc="shape">${op(SHAPES,c.shape||'luminoso')}</select></div><div class="field"><label for="tl-motion">Movimento</label><select id="tl-motion" data-tc="motion">${op([['suave','Suave nas bordas'],['linear','Constante']],c.motion)}</select></div></div>
+    <div class="flabel">Cor do ponto</div>${cor('dot',DOTS)}<div class="flabel">Fundo da estimulação</div>${cor('bg',BGS)}
+    <div class="row2"><div class="field"><label for="tl-mode">Encerrar o set</label><select id="tl-mode" data-tc="mode">${op([['passagens','Após passagens'],['tempo','Após um tempo'],['livre','Manualmente']],c.mode)}</select></div>${c.mode==='livre'?'':`<div class="field"><label for="tl-lim">${c.mode==='tempo'?'Segundos':'Passagens'} por set</label><input id="tl-lim" type="number" min="${c.mode==='tempo'?5:2}" max="${c.mode==='tempo'?600:400}" value="${c.mode==='tempo'?c.secs:c.limit}"></div>`}</div>
+    <label class="check"><input type="checkbox" data-tc="audio" ${c.audio?'checked':''}> Som alternado nos fones</label>${rangeH('tl-vol','Volume do som',0,100,1,c.vol,'%')}${rangeH('tl-tone','Frequência do tom',200,900,10,c.tone,'Hz')}
+    <label class="check"><input type="checkbox" data-tc="showPsi" ${c.showPsi!==false?'checked':''}> Mostrar meu vídeo ao paciente durante a estimulação</label></section>
+   <section class="panel"><h2>Aparência do aplicativo</h2><div class="field"><span class="flabel">Tema</span>${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro']])}</div><div class="field"><span class="flabel">Tamanho do texto</span>${seg('text',[[90,'A−'],[100,'A'],[112,'A+'],[125,'A++']])}</div><p class="hint">Vale para todas as telas, neste aparelho, na hora.</p></section>
+  </div><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-act="telaReset">Restaurar o padrão original</button></div></div>`;
+  telaDevices();telaPrev();const V=$('#tela');
+  V.oninput=e=>{const m=/^tl-(ppm|amp|size|vol|tone)$/.exec(e.target.id);if(m){c[m[1]]=+e.target.value;$('#'+e.target.id+'-v').textContent=`${e.target.value} ${e.target.dataset.unit}`;clearTimeout(V._t);V._t=setTimeout(save,300)}else if(e.target.type==='color'){c[e.target.dataset.tc]=e.target.value;clearTimeout(V._t);V._t=setTimeout(save,300)}};
+  V.onchange=e=>{const el=e.target;if(el.type==='range')return;if(el.id==='tl-file'){const f=el.files&&el.files[0];if(f)bgAddMine(f,id=>{t.bg=id;save();renderTela()});return}
+    if(el.dataset.dev){try{localStorage.setItem('zv.tela.'+el.dataset.dev,el.value)}catch(x){}toast('Padrão salvo');return}
+    if(el.id==='tl-cam')t.cam=el.checked;else if(el.id==='tl-mic')t.mic=el.checked;else if(el.id==='tl-pane')t.pane=el.value;
+    else if(el.id==='tl-lim'){if(c.mode==='tempo')c.secs=Math.min(600,Math.max(5,+el.value||30));else c.limit=Math.min(400,Math.max(2,+el.value||30));el.value=c.mode==='tempo'?c.secs:c.limit}
+    else if(el.dataset.tc)c[el.dataset.tc]=el.type==='checkbox'?el.checked:el.value;else return;save();toast('Padrão salvo');if(el.dataset.tc==='mode'){const y=$('#main').scrollTop;renderTela();$('#main').scrollTop=y;$('#tl-mode').focus()}else if(el.type==='color')telaCorUi(el.dataset.tc)}}
+function telaCorUi(k){const v=telaGet().cfg[k].toUpperCase();$$(`#tela [data-act=telaCor][data-k=${k}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v.toUpperCase()===v)));const i=$(`#tela input[type=color][data-tc=${k}]`);if(i)i.value=telaGet().cfg[k]}
+ACT.telaCor=d=>{telaGet().cfg[d.k]=d.v;save();telaCorUi(d.k);toast('Padrão salvo')};
+ACT.telaBg=d=>{telaGet().bg=d.bg;save();$$('#tela [data-bg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bg===d.bg)));toast('Padrão salvo')};
+ACT.telaUi=d=>{const x=UIP.get();x[d.k]=d.k==='text'?+d.v:d.v;UIP.set(x);$$(`#tela [data-act=telaUi][data-k=${d.k}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===d.v)))};
+ACT.telaReset=()=>modal('Restaurar o padrão original','<p style="margin-top:0">Câmera, microfone, fundo, painel e estimulação voltam ao padrão original da ZOEVITA. Tema e tamanho do texto não mudam.</p><div class="form-actions"><button class="btn ghost" data-close>Cancelar</button><span class="sp"></span><button class="btn primary" data-act="telaResetOk">Restaurar</button></div>');
+ACT.telaResetOk=()=>{S.tela={cam:true,mic:true,bg:'none',pane:'',cfg:{...DEF_CFG}};['video','audio'].forEach(k=>{try{localStorage.removeItem('zv.tela.'+k)}catch(e){}});save();closeModal();renderTela();toast('Padrão original restaurado')};
+ROUTES.tela=renderTela;
+ACT.termoRev=()=>{const t=LG.termoPaciente;if(!t||!canClinical())return;modal(t.title,`<p class="hint" style="margin-top:0">Versão ${esc(t.version)} · minuta para sua revisão. Se quiser mudar o texto, não aprove ainda e peça o ajuste.</p><div class="tm-txt" tabindex="0">${t.sections.map(x=>`<h3>${esc(x.h)}</h3>${(x.p||[]).map(y=>`<p>${esc(y)}</p>`).join('')}${x.ul?`<ul>${x.ul.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}`).join('')}</div><div class="form-actions">${termoOn()?'<button class="btn danger" data-act="termoOff">Desligar</button>':''}<span class="sp"></span><button class="btn ghost" data-close>Fechar</button>${termoOn()?'':'<button class="btn primary" data-act="termoAprova">Li e aprovo este texto</button>'}</div>`,true)};
+ACT.termoAprova=()=>{if(!canClinical())return;S.termoOk={v:LG.termoPaciente.version,ts:Date.now(),by:profile().name};audit('Termo de atendimento online aprovado pela psicóloga (versão '+S.termoOk.v+')');save();closeModal();renderTela();toast(termoCrpOk()?'Termo ativo para as próximas teleconsultas':'Termo aprovado. Falta preencher o seu CRP.')};
+ACT.termoOff=()=>{if(!canClinical())return;S.termoOk=null;audit('Aceite do termo na teleconsulta desligado');save();closeModal();renderTela();toast('Termo desligado')};
 
 
 /* ---------- Menu da Karina (clique no logo) ---------- */
