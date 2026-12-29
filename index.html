@@ -1171,7 +1171,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.9.5';
+const APP_VERSION='5.9.6';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -2003,6 +2003,11 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.9.6',date:'29/12/2026',title:'Transcrição sem perder trechos',items:[
+  ['correcao','Trechos que sumiam','O reconhecimento de voz do navegador se reinicia sozinho de tempos em tempos. Agora, o que ainda estava sendo reconhecido nesse momento entra na transcrição em vez de se perder, e ele volta a ouvir na hora, tentando de novo se falhar.'],
+  ['correcao','Fim da transcrição','Ao parar, o app espera 2 segundos pelas últimas palavras antes de fechar.'],
+  ['correcao','Falas do paciente','Se a conexão oscilar, as falas transcritas no aparelho do paciente esperam numa fila e chegam assim que ela volta.'],
+  ['melhoria','Vigia da transcrição','Se o reconhecimento parar de vez sem avisar, o app cria outro sozinho.']]},
  {v:'5.9.5',date:'28/12/2026',title:'Série completa de novo e bolinha mais suave',items:[
   ['correcao','Série encerrava depois de uma passagem','Quando a estimulação era iniciada sem tocar em Apresentar na tela do paciente, a confirmação a cada 2 segundos, criada na 5.9.3, encerrava a série. Agora a série vai até o fim, com ou sem Apresentar.'],
   ['melhoria','Movimento da bolinha','Velocidade constante no meio da tela e virada suave perto das bordas, como nos equipamentos profissionais de EMDR.'],
@@ -2872,10 +2877,17 @@ function trxWho(){const now=Date.now(),from=Math.max(TRX.lastFin,now-30000)-300;
 function trxRec(useTrack){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;
   r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];const t=res[0].transcript.trim();
       if(res.isFinal){if(!t)continue;TRX.fin++;const who=useTrack?trxWho():'Psicóloga';if(who==='Paciente')TRX.pacN++;trAppend(t,who)}else interim+=res[0].transcript}
+    TR.interim=interim.trim();TR.interimWho=TR.interim?(useTrack?trxWho():'Psicóloga'):'';TR.heard=Date.now();
     const el=$('#tl-interim');if(el)el.textContent=interim?'… '+interim:''};
+  r.onstart=()=>{TR.alive=Date.now();TR.fails=0};
   r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){if(useTrack){trxFallback('A transcrição pelo áudio da sala não funcionou aqui. Passando para cada um no seu aparelho.');return}TR.on=false;toast('Não foi possível usar o microfone para a transcrição.');trxClose();renderTele()}};
-  r.onend=()=>{if(TR.on&&TR.rec===r){try{useTrack?r.start(TRX.dest.stream.getAudioTracks()[0]):r.start()}catch(e){}}};
+  /* Ao terminar um trecho, o que ainda estava como parcial não pode se perder: entra na transcrição. Depois reinicia. */
+  r.onend=()=>{trFlushInterim();if(TR.on&&TR.rec===r)trRestart(r,useTrack)};
   TR.rec=r;try{useTrack?r.start(TRX.dest.stream.getAudioTracks()[0]):r.start()}catch(e){if(useTrack){trxFallback();return}}}
+function trFlushInterim(){if(TR.interim){trAppend(TR.interim,TR.interimWho||'');TR.interim='';const el=$('#tl-interim');if(el)el.textContent=''}}
+function trRestart(r,useTrack){clearTimeout(TR.rsT);const go=()=>{if(!(TR.on&&TR.rec===r))return;try{useTrack?r.start(TRX.dest.stream.getAudioTracks()[0]):r.start()}catch(e){TR.fails=(TR.fails||0)+1;TR.rsT=setTimeout(go,Math.min(3000,250*TR.fails))}};go()}
+/* Vigia: se o reconhecimento parar de vez sem avisar, cria outro na hora. */
+setInterval(()=>{if(!TR.on||!TR.rec)return;const quiet=Date.now()-Math.max(TR.alive||0,TR.heard||0);if(quiet>45000){const old=TR.rec,useTrack=TRX.mode==='mix';TR.rec=null;try{old.onend=null;old.abort()}catch(e){}trFlushInterim();TR.alive=Date.now();trxRec(useTrack)}},5000);
 function trxClose(){clearInterval(TRX.t);TRX.t=0;try{TRX.ac&&TRX.ac.close()}catch(e){}Object.assign(TRX,{ac:null,dest:null,an:{psi:null,pac:null},src:{psi:null,pac:null},wired:{psi:null,pac:null},lv:[]})}
 /* Avisa a tela do paciente (aviso visível de transcrição) e, no modo de cada aparelho, pede a transcrição de lá. */
 function trxTellPatient(){if(!(RTC.conn&&RTC.conn.open)||!S.teleLive)return;send({type:'tr-on',on:!!TR.on});if(TR.on&&TRX.mode==='dois')send({type:'tr-start',consent:!!S.teleLive.consent})}
@@ -2890,7 +2902,9 @@ ACT.trStart=()=>{const L=S.teleLive;if(!L||!L.consent){toast('Registre a autoriz
   if(srTrackOK()){try{const ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();TRX.ac=ac;TRX.dest=ac.createMediaStreamDestination();trxWire();TRX.t=setInterval(trxLevels,50);TRX.mode='mix'}catch(e){trxClose();TRX.mode='dois'}}else TRX.mode='dois';
   if(TRX.mode==='dois')TRX.pt='aguardando';trxRec(TRX.mode==='mix');trxTellPatient();
   const a=S.appts.find(x=>x.id===L.apptId);audit('Transcrição de teleconsulta iniciada (autorização registrada)',a&&a.pid);renderTele()};
-function trStop(){TR.on=false;try{if(RTC.conn&&RTC.conn.open){send({type:'tr-stop'});send({type:'tr-on',on:false})}}catch(e){}const r=TR.rec;TR.rec=null;try{r&&r.stop()}catch(e){}trxClose();TRX.mode=null}
+function trStop(){TR.on=false;try{if(RTC.conn&&RTC.conn.open){send({type:'tr-stop'});send({type:'tr-on',on:false})}}catch(e){}const r=TR.rec;TR.rec=null;clearTimeout(TR.rsT);try{r&&r.stop()}catch(e){}
+  /* dá 2 s para o último trecho chegar como texto final; o que sobrar como parcial também entra */
+  setTimeout(()=>{trFlushInterim();if(!TR.on){trxClose();TRX.mode=null}},2000)}
 ACT.trStop=()=>{trStop();renderTele()};
 function downloadText(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(`Arquivo gerado: ${name}`)}catch(e){toast('O navegador bloqueou o download. Use o arquivo HTML salvo no computador.')}}
 function transcriptTxt(o){const p=getP(o.pid);const pr=profile();return `TRANSCRIÇÃO DE TELECONSULTA${o.demo?' (DADOS DE DEMONSTRAÇÃO)':''}\nPaciente: ${pname(p)}\nInício: ${fmtDT(o.start)}\nDuração: ${o.durMin?o.durMin+' min':fmtDur(Date.now()-o.start)}\nProfissional: ${pr.name} · ${pr.crp}\nAutorização do paciente para gravação e transcrição: ${o.consent?'registrada':'não registrada'}\n\n--- Transcrição ---\n${o.transcript||'(vazia)'}\n\n--- Anotações da profissional ---\n${o.notes||'(sem anotações)'}\n\nDocumento sigiloso. Uso restrito à finalidade clínica.\n`}
@@ -3584,15 +3598,19 @@ window.addEventListener('resize',()=>{if(PATIENT&&RTC.conn&&RTC.conn.open){clear
 ACT.ptLeave=()=>{ptTermoClose();if(PJ.running)pjFinish('interrompido pelo paciente');document.body.classList.remove('pj-present','pj-running');ptTrStop();rtcStop();ptJoined=false;ptState('bye')};
 ACT.ptStop=()=>{if(PJ.running){pjFinish('interrompido pelo paciente');toast('Estimulação interrompida')}};
 function ptBye(){ptTermoClose();ptTrStop();document.body.classList.remove('pj-present','pj-running');setTimeout(()=>{rtcStop();ptJoined=false;ptState('bye')},300)}
-function ptTrStop(){if(ptTR){ptTR.on=false;try{ptTR.r.stop()}catch(e){}ptTR=null}ptTrBanner(false)}
+function ptTrStop(){if(ptTR){const p=ptTR;p.on=false;try{p.r.stop()}catch(e){}setTimeout(()=>{if(p.interim){ptTrSend(p.interim);p.interim=''}},1500);ptTR=null}ptTrBanner(false)}
 /* Transcrição da voz do paciente no aparelho dele (quando o computador da psicóloga não consegue transcrever o áudio da sala). */
 function ptTrGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){send({type:'tr-st',st:'none'});return}if(ptTR&&ptTR.on)return;
-  const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=false;ptTR={r,on:true};
+  const r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;ptTR={r,on:true,interim:''};
   r.onstart=()=>{send({type:'tr-st',st:'on'});ptTrBanner(true)};
-  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal&&res[0].transcript.trim())send({type:'tr',text:res[0].transcript.trim()})}};
+  r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal){if(res[0].transcript.trim())ptTrSend(res[0].transcript.trim())}else interim+=res[0].transcript}if(ptTR&&ptTR.r===r){ptTR.interim=interim.trim();ptTR.heard=Date.now()}};
   r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){if(ptTR)ptTR.on=false;ptTR=null;send({type:'tr-st',st:'gesto'});ptTrBanner(true,true)}else if(e.error==='audio-capture'){if(ptTR)ptTR.on=false;ptTR=null;send({type:'tr-st',st:'erro'})}};
-  r.onend=()=>{if(ptTR&&ptTR.on&&ptTR.r===r){try{r.start()}catch(e){}}};try{r.start()}catch(e){ptTR=null;send({type:'tr-st',st:'gesto'});ptTrBanner(true,true)}}
+  r.onend=()=>{if(ptTR&&ptTR.r===r&&ptTR.interim){ptTrSend(ptTR.interim);ptTR.interim=''}if(ptTR&&ptTR.on&&ptTR.r===r){let n=0;const go=()=>{if(!(ptTR&&ptTR.on&&ptTR.r===r))return;try{r.start()}catch(e){if(++n<12)setTimeout(go,Math.min(3000,250*n))}};go()}};try{r.start()}catch(e){ptTR=null;send({type:'tr-st',st:'gesto'});ptTrBanner(true,true)}}
 ACT.ptTrGo=()=>{ptTrGo()};
+/* Se a conexão oscilar, as falas do paciente esperam numa fila e são enviadas assim que ela volta. */
+const PT_TRQ=[];function ptTrSend(t){PT_TRQ.push(t);ptTrFlush()}
+function ptTrFlush(){while(PT_TRQ.length&&RTC.conn&&RTC.conn.open){const t=PT_TRQ.shift();try{RTC.conn.send({type:'tr',text:t,id:uid(),ts:Date.now()})}catch(e){PT_TRQ.unshift(t);break}}}
+setInterval(()=>{if(PATIENT&&PT_TRQ.length)ptTrFlush()},1500);
 function ptTrBanner(on,tap){let b=$('#pt-trb');if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pt-trb';b.className='pt-trb';b.setAttribute('role','status');document.body.appendChild(b)}
   b.innerHTML=`<span class="rec-live">●</span><span>Esta sessão está sendo transcrita, com sua autorização.</span>${tap?'<button class="btn sm primary" data-act="ptTrGo">Ativar transcrição</button>':''}`}
 let ptTq=null;
