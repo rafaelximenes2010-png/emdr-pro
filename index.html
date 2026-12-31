@@ -1172,7 +1172,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.10.0';
+const APP_VERSION='5.10.1';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -2004,6 +2004,10 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.10.1',date:'31/12/2026',title:'Desfocar e Desfocar muito corrigidos',items:[
+  ['correcao','Desfoque no iPhone, iPad e Mac','No Safari (iPhone, iPad, Mac e o app do iPhone) o fundo continuava nítido, porque esse navegador não tem o filtro de desfoque que o app usava. Agora o desfoque é feito de outro jeito, que funciona igual em todos os navegadores, e é o que o paciente vê do outro lado.'],
+  ['correcao','Sem contorno borrado em volta da pessoa','O fundo é desfocado sem a pessoa, então não fica mais um vulto borrado do cabelo e dos ombros ao redor. O contorno entre pessoa e fundo ficou mais suave, sem serrilhado.'],
+  ['melhoria','Diferença clara entre as duas opções','Desfocar deixa o fundo suave, ainda dá para perceber o ambiente. Desfocar muito apaga os detalhes do fundo para mais privacidade. Os nomes das opções agora são esses.']]},
  {v:'5.10.0',date:'31/12/2026',title:'Servidor seguro para os prontuários',items:[
   ['seguranca','Prontuários guardados no servidor seguro','Em Personalizar › Servidor seguro, a psicóloga cria a conta com e-mail, senha e CRP. Os dados são cifrados no próprio aparelho (AES-256) antes de sair dele: o servidor guarda só dados ilegíveis, e só a senha dela abre os prontuários.'],
   ['novo','Cópias automáticas no servidor','O servidor guarda as últimas 30 versões, uma cópia por dia dos últimos 30 dias e uma por mês do último ano. Restaurar uma cópia não apaga a versão atual.'],
@@ -3357,7 +3361,7 @@ ACT.devClose=()=>{meterStop();closeModal()};
 
 /* --- v5.7: fundo da câmera (desfoque, fundos prontos e imagem própria), como no Teams ---
    O recorte da pessoa é feito no próprio aparelho (MediaPipe, em lib/mediapipe). Nenhuma imagem sai do aparelho. */
-const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfoque leve',blur:7},{id:'blur2',n:'Desfoque forte',blur:18},
+const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfocar',blur:16},{id:'blur2',n:'Desfocar muito',blur:48},
  {id:'escritorio-estantes-arco',n:'Estantes em arco'},{id:'escritorio-estante-preta',n:'Estante preta com mesa'},{id:'estante-iluminada',n:'Estante iluminada'},{id:'sala-leitura',n:'Sala de leitura'},{id:'escritorio-estante-azul',n:'Estante azul'},
  {id:'consultorio',n:'Consultório'},{id:'consultorio-aconchegante',n:'Consultório aconchegante'},{id:'poltrona',n:'Poltrona'},{id:'home-office',n:'Home office'},
  {id:'escritorio-moderno',n:'Escritório moderno'},{id:'sala-reuniao',n:'Sala de reunião'},{id:'empresarial',n:'Empresarial'},{id:'coworking',n:'Coworking'},
@@ -3422,20 +3426,37 @@ function bgDraw(mask){const w=mask.width,h=mask.height,f=mask.getAsFloat32Array(
   /* Confere de que lado está a pessoa (centro x cantos de cima) e inverte se o modelo vier ao contrário. */
   const at=(x,y)=>f[Math.min(h-1,Math.floor(y*h))*w+Math.min(w-1,Math.floor(x*w))];const center=(at(.5,.55)+at(.45,.7)+at(.55,.7))/3,corner=(at(.04,.06)+at(.96,.06))/2;
   if(center<.3&&corner>.7)BG.inv=Math.min(30,BG.inv+1);else if(center>.7&&corner<.3)BG.inv=Math.max(-30,BG.inv-1);const inv=BG.inv>10;
-  const p=BG.prev,d=BG.md.data;for(let i=0;i<f.length;i++){let a=inv?1-f[i]:f[i];a=p[i]=p[i]*.35+a*.65;a=a<.25?0:a>.75?1:(a-.25)*2;d[i*4+3]=a*255}
+  const p=BG.prev,d=BG.md.data;for(let i=0;i<f.length;i++){let a=inv?1-f[i]:f[i];a=p[i]=p[i]*.35+a*.65;a=a<.2?0:a>.8?1:(a-.2)/.6;a=a*a*(3-2*a);d[i*4+3]=a*255}
   BG.mg.putImageData(BG.md,0,0);const g=BG.g,cv=BG.cv,W=cv.width,H=cv.height,v=BG.vid,b=bgFind(BG.sel)||{};
   g.save();g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';g.drawImage(v,0,0,W,H);
-  g.globalCompositeOperation='destination-in';g.filter='blur(2px)';g.drawImage(BG.mcv,0,0,W,H);g.filter='none';
+  g.globalCompositeOperation='destination-in';if(BG_FILT)g.filter='blur(2px)';g.drawImage(BG.mcv,0,0,W,H);if(BG_FILT)g.filter='none';
   g.globalCompositeOperation='destination-over';
-  if(b.blur){g.filter=`blur(${Math.round(b.blur*W/640)}px)`;g.drawImage(v,-20,-20,W+40,H+40);g.filter='none'}
+  if(b.blur){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bgBlurLayer(v,W,H,b.blur),0,0,W,H)}
   else if(BG.img){const im=BG.img,s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s;
     g.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}
   else{g.fillStyle='#C9C3B4';g.fillRect(0,0,W,H)}
   g.restore();try{bgDrawAcc(g,W,H,v)}catch(e){}}
+/* 5.10: desfoque que funciona em todos os navegadores. O Safari (iPhone, iPad, Mac e o app do iPhone) não tem o filtro de
+   desfoque do canvas, então o fundo saía nítido. Agora o desfoque é feito reduzindo e ampliando a imagem em etapas (igual em
+   qualquer navegador), e só com o fundo: a pessoa é tirada antes, para não deixar um "fantasma" borrado em volta dela.
+   blur = quanto o fundo é reduzido: 16 (Desfocar) e 48 (Desfocar muito). */
+const BG_FILT=(()=>{try{const c=document.createElement('canvas');c.width=c.height=9;const g=c.getContext('2d',{willReadFrequently:true});g.filter='blur(2px)';g.fillStyle='#fff';g.fillRect(4,4,1,1);g.filter='none';return g.getImageData(1,4,1,1).data[3]>0}catch(e){return false}})();
+function bgCv(i,w,h){const L=BG.bl||(BG.bl=[]);let o=L[i];if(!o){const c=document.createElement('canvas');o=L[i]={c,g:c.getContext('2d')}}if(o.c.width!==w||o.c.height!==h){o.c.width=w;o.c.height=h}o.g.imageSmoothingEnabled=true;o.g.imageSmoothingQuality='high';return o}
+function bgBlurLayer(v,W,H,k){const tw=Math.max(8,Math.round(W/k)),th=Math.max(6,Math.round(H/k));
+  /* 1) fundo sem a pessoa, em meia resolução */
+  let w=Math.max(tw,Math.round(W/2)),h=Math.max(th,Math.round(H/2));let a=bgCv(0,w,h),i=1;
+  a.g.globalCompositeOperation='copy';a.g.drawImage(v,0,0,w,h);a.g.globalCompositeOperation='destination-out';a.g.drawImage(BG.mcv,0,0,w,h);a.g.globalCompositeOperation='source-over';
+  /* 2) reduz pela metade a cada etapa até o tamanho final (cada etapa tira a média de 4 pontos: sem tremer) */
+  while(w>tw){const nw=Math.max(tw,Math.round(w/2)),nh=Math.max(th,Math.round(h/2));const b=bgCv(i++,nw,nh);b.g.globalCompositeOperation='copy';b.g.drawImage(a.c,0,0,nw,nh);a=b;w=nw;h=nh}
+  /* 3) completa onde estava a pessoa: repete a camada (fica opaca com a cor do fundo) e, por baixo, o quadro inteiro reduzido */
+  const t=bgCv(i++,w,h);t.g.globalCompositeOperation='copy';t.g.drawImage(a.c,0,0);const s=a.g;s.globalCompositeOperation='source-over';for(let r=0;r<5;r++)s.drawImage(t.c,0,0);s.globalCompositeOperation='destination-over';s.drawImage(v,0,0,w,h);s.globalCompositeOperation='source-over';
+  /* 4) amplia dobrando a cada etapa (vira um desfoque suave, sem quadradinhos) */
+  while(w<W/2){const nw=Math.min(Math.round(W/2),w*2),nh=Math.min(Math.round(H/2),h*2);const b=bgCv(i++,nw,nh);b.g.globalCompositeOperation='copy';b.g.drawImage(a.c,0,0,nw,nh);a=b;w=nw;h=nh}
+  return a.c}
 function bgUi(msg){const el=$('#bg-st');if(el)el.textContent=msg||BG.err||(BG.sel==='none'?'Sem fundo':(bgOn()?'Em uso: ':'Escolhido: ')+((bgFind(BG.sel)||{}).n||''));$$('#bg-grid [data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bg===BG.sel)));
   const pv=$('#bg-pv');if(pv&&RTC.local&&pv.srcObject!==RTC.local){pv.srcObject=RTC.local;pv.play().catch(()=>{})}}
 ACT.bgPick=()=>{meterStop();BG.sel=BG.out?BG.sel:bgSaved();const mine=bgMine();
-  const tile=b=>`<button class="bg-tile" data-act="bgSet" data-bg="${esc(b.id)}" aria-pressed="${b.id===BG.sel}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:7}px"></span>`:`<img src="${esc(b.mine?b.data:`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small>${b.mine?`<span class="bg-del" data-act="bgDel" data-bg="${esc(b.id)}" role="button" aria-label="Remover esta imagem">×</span>`:''}</button>`;
+  const tile=b=>`<button class="bg-tile" data-act="bgSet" data-bg="${esc(b.id)}" aria-pressed="${b.id===BG.sel}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:9}px"></span>`:`<img src="${esc(b.mine?b.data:`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small>${b.mine?`<span class="bg-del" data-act="bgDel" data-bg="${esc(b.id)}" role="button" aria-label="Remover esta imagem">×</span>`:''}</button>`;
   modal('Fundo da câmera',`<div class="bg-wrap"><div class="bg-pv"><video id="bg-pv" autoplay playsinline muted></video>${RTC.local&&RTC.local.getVideoTracks().length?'':'<span>Câmera desligada</span>'}</div><p class="hint" id="bg-st" style="margin:6px 0 0"></p>
    <div class="bg-grid" id="bg-grid">${BG_LIST.map(tile).join('')}${mine.map(m=>tile({id:m.id,n:'Minha imagem',mine:1,data:m.data})).join('')}<label class="bg-tile bg-add"><input type="file" accept="image/*" id="bg-file" hidden><span class="bg-none">+ Imagem</span><small>Usar minha imagem</small></label></div>
    <p class="hint" style="margin:0">O recorte é feito neste aparelho; a imagem não sai dele. Fica melhor com luz de frente e fundo real sem muita bagunça. Aqui a escolha vale só para esta consulta. O fundo padrão fica em Configurações de tela.</p>
@@ -4191,7 +4212,7 @@ function renderTela(){
   const sw=(id,l,d,v)=>`<label class="sw-row"><span class="sw-txt"><b>${l}</b><small>${d}</small></span><input type="checkbox" class="switch" id="${id}" ${v?'checked':''} aria-label="${l}"></label>`;
   const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,l])=>`<button data-act="telaUi" data-k="${k}" data-v="${v}" aria-pressed="${String(x[k])===String(v)}">${l}</button>`).join('')}</div>`;
   const cor=(k,l)=>`<div class="swatches">${l.map(([n,v])=>`<button type="button" class="sw" data-act="telaCor" data-k="${k}" data-v="${v}" style="background:${v}" aria-label="${n}" aria-pressed="${c[k].toUpperCase()===v}"></button>`).join('')}<label class="sw-custom">Outra <input type="color" data-tc="${k}" value="${c[k]}"></label></div>`;
-  const tile=b=>`<button class="bg-tile" data-act="telaBg" data-bg="${esc(b.id)}" aria-pressed="${b.id===t.bg}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:7}px"></span>`:`<img src="${esc(b.data||`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small></button>`;
+  const tile=b=>`<button class="bg-tile" data-act="telaBg" data-bg="${esc(b.id)}" aria-pressed="${b.id===t.bg}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:9}px"></span>`:`<img src="${esc(b.data||`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small></button>`;
   const op=(l,v)=>l.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
   $('#view').innerHTML=`<div class="view-in" id="tela"><div class="page-head"><div><div class="eyebrow">Padrão de todas as consultas</div><h1>Configurações de <em>tela</em></h1><div class="sub">Toda consulta começa assim. O que você mudar durante uma consulta vale só para ela. Tudo aqui é salvo na hora.</div></div></div>
   ${S.teleLive?'<p class="tela-live">Há uma teleconsulta em andamento. O padrão de câmera, fundo e estimulação vale a partir da próxima.</p>':''}
