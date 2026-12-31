@@ -3,6 +3,7 @@
    zoevita.net.br      → site público   (GitHub Pages: /emdr-pro/site/)
    www.zoevita.net.br  → redireciona para zoevita.net.br
    app.zoevita.net.br  → aplicativo      (GitHub Pages: /emdr-pro/)
+   app.zoevita.net.br/api/* → servidor seguro (Worker "zoevita-api", ligação API)
    Separado do SOLA: zona e Worker próprios na mesma conta Cloudflare.
    ===================================================================== */
 const ORIGIN = "https://rafaelximenes2010-png.github.io/emdr-pro";
@@ -17,9 +18,10 @@ const SECURITY = {
 };
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const host = url.hostname;
+    if (host === APP && url.pathname.startsWith("/api/") && env && env.API) return env.API.fetch(request);
     if (host === "www." + APEX) return Response.redirect(`https://${APEX}${url.pathname}${url.search}`, 301);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Método não permitido", { status: 405 });
 

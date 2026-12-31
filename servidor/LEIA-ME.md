@@ -4,9 +4,10 @@ Guarda os prontuários fora do aparelho, sem que o servidor consiga lê-los.
 
 ## Como protege
 - **Criptografia de ponta a ponta.** O app compacta e cifra todos os dados (AES-256-GCM) antes de enviar. A chave do cofre é criada no aparelho e guardada no servidor só "embrulhada" pela senha da psicóloga e pelo código de recuperação. Nem quem administra a Cloudflare lê os dados.
-- **Login com 2 fatores.** E-mail + senha (a senha nunca sai do aparelho: dela se derivam a chave de login e a chave do cofre, com PBKDF2-SHA256 de 600 mil iterações) + código de 6 números do aplicativo autenticador. Sem o 2º fator ligado, o servidor não entrega nem recebe prontuários.
-- **Proteções de acesso.** Bloqueio após 5 senhas erradas (espera progressiva até 1 h), limite de tentativas por IP, códigos do autenticador de uso único, sessões por aparelho (até 30 dias, encerram após 3 dias sem uso), "Desconectar os outros aparelhos", só o app pode chamar o servidor (CORS), registro de acessos sem conteúdo clínico.
-- **Código de recuperação.** Criado junto com a conta (aparece uma vez). Se a senha for esquecida, ele abre o cofre e define uma senha nova; o 2º fator precisa ser ligado de novo e os outros aparelhos são desconectados. **Sem a senha e sem o código, ninguém recupera os dados.**
+- **Login.** E-mail + senha (a senha nunca sai do aparelho: dela se derivam a chave de login e a chave do cofre, com PBKDF2-SHA256 de 600 mil iterações). Sem aplicativo autenticador, a pedido do Rafael (27/12/2026); as rotas do 2º fator ficam no servidor, desligadas e sem tela.
+- **Só a psicóloga abre os prontuários.** A conta criada pelo link de acesso é a da psicóloga responsável, com CRP. Só ela lê e grava o cofre e as cópias; contas de equipe, quando existirem, recebem "acesso negado".
+- **Proteções de acesso.** Bloqueio após 5 senhas erradas (espera progressiva até 1 h), limite de tentativas por IP, sessões por aparelho (até 30 dias, encerram após 3 dias sem uso), "Desconectar os outros aparelhos", só o app pode chamar o servidor (CORS), registro de acessos sem conteúdo clínico.
+- **Código de recuperação.** Criado junto com a conta (aparece uma vez). Se a senha for esquecida, ele abre o cofre e define uma senha nova; os outros aparelhos são desconectados. **Sem a senha e sem o código, ninguém recupera os dados.**
 
 ## Cópias (backup)
 - Cada salvamento vira uma versão; as últimas 30 ficam sempre guardadas.
@@ -26,3 +27,8 @@ Guarda os prontuários fora do aparelho, sem que o servidor consiga lê-los.
 
 ## Custo
 Cabe no plano gratuito da Cloudflare (Workers e D1: 5 GB, 100 mil gravações por dia). Um consultório usa uma fração disso.
+
+## Onde está no ar (31/12/2026, versão 5.10.0 do app)
+- Produção: Worker `zoevita-api` (sem endereço workers.dev) + D1 `zoevita`. O Worker `zoevita-web`, que já serve app.zoevita.net.br, repassa `/api/*` para ele pela ligação de serviço `API` (código em `../push/zoevita-web.js`).
+- Teste: Worker `zoevita-api-teste` (workers.dev) + D1 `zoevita-teste`, só com dados de demonstração e segredos próprios.
+- Link de acesso: `https://app.zoevita.net.br/?convite=CÓDIGO`, com o `SETUP_CODE` de produção (não fica no repositório). Depois que a conta existe, o servidor recusa outra.
