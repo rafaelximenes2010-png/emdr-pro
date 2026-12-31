@@ -1064,6 +1064,21 @@ body.zv-locked .app{visibility:hidden}
 .lev-b[aria-pressed="true"]{border-color:var(--lv);background:color-mix(in srgb,var(--lv) 10%,transparent)}
 .lev-b[aria-pressed="true"] span{background:var(--lv);color:#fff;box-shadow:none}
 .lev-dyn{display:flex;flex-direction:column;gap:6px}.lev-dyn .btn{justify-content:flex-start}
+.lev-on{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.lev-on .sp{flex:1}.lev-on-t{font-size:.78rem;opacity:.8}
+.lev-chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.lev-chip i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.lev-pvt{display:flex;align-items:center;gap:8px;font-size:.82rem;cursor:pointer}
+.lev-pend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px dashed var(--gold,#B8952A);font-size:.82rem}.lev-pend .sp{flex:1}
+.lev-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:4px}
+.lev-tab{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:8px 4px;font:inherit;font-size:.8rem;color:inherit;opacity:.75;cursor:pointer}
+.lev-tab[aria-selected="true"]{border-bottom-color:var(--accent);opacity:1;font-weight:600}
+.lev-b[data-pv="1"],.bg-tile[data-pv="1"]{outline:2px dashed var(--gold,#B8952A);outline-offset:2px}
+.lev-bg{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0}
+.lev-badge{position:absolute;top:6px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--gold,#B8952A)}
+.mt-btn{position:relative}
+canvas.acc-pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);pointer-events:none;border-radius:inherit;z-index:2}
+.call-stage canvas.acc-pv{inset:auto;right:10px;bottom:10px;width:26%;max-width:180px;height:auto;aspect-ratio:4/3;border-radius:10px}
 .dyn-br{position:fixed;inset:0;z-index:8999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(15,19,13,.55);color:#F3EFE3;backdrop-filter:blur(2px)}
 .dyn-ring{position:relative;width:min(56vmin,320px);aspect-ratio:1;display:grid;place-items:center}
 .dyn-ring i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(138,155,116,.75),rgba(138,155,116,.25) 70%,transparent);box-shadow:0 0 60px rgba(214,190,130,.35);transition:transform .12s linear}
@@ -1172,7 +1187,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.10.2';
+const APP_VERSION='5.11.0';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -2004,6 +2019,14 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.11.0',date:'31/12/2026',title:'Leveza ampliada e efeitos organizados',items:[
+  ['novo','Pérolas, flores e natureza no rosto','Colar, brincos e tiara de pérolas, coroa de flores, borboleta pousada e ramo de folhas. Tudo desenhado com traço delicado, preso ao rosto e acompanhando a inclinação da cabeça.'],
+  ['novo','Focinhos','Gato, coelho, cachorro e urso, em cores suaves: orelhas e nariz seguem o rosto em tempo real.'],
+  ['novo','Mais óculos','Redondos dourados e gatinho, além dos óculos escuros.'],
+  ['novo','Reações de natureza','Pérolas, pétalas, borboletas e folhas ao vento, desenhadas pelo app.'],
+  ['novo','Ver antes de mostrar ao paciente','Com essa opção ligada, o fundo, o acessório ou a reação aparecem primeiro só na sua imagem. Toque em Mostrar ao paciente quando estiver do seu jeito.'],
+  ['melhoria','Tudo em um lugar','O painel Leveza tem abas (Reações, Acessórios, Fundo, Dinâmicas) com categorias, mostra no topo o que está em uso e tem Remover tudo, que tira fundo, acessório e reações de uma vez. Os fundos também ficaram separados por categoria.'],
+  ['melhoria','Luz do ambiente','Os acessórios ficam um pouco mais escuros ou mais claros conforme a luz do seu rosto, para parecerem da mesma cena.']]},
  {v:'5.10.2',date:'31/12/2026',title:'Óculos virtuais no lugar certo',items:[
   ['correcao','Óculos centralizados','Os óculos da Leveza agora são desenhados pelo próprio app: cada lente fica centrada no olho, a ponte sobre o nariz e as hastes vão até as orelhas. Antes era um desenho pronto do aparelho, que saía grande e deslocado.'],
   ['melhoria','Acompanham a cabeça','O tamanho segue a distância entre os olhos e a inclinação segue a cabeça. O rosto é acompanhado com mais frequência e com uma suavização que não deixa os acessórios tremerem quando a pessoa está parada.']]},
@@ -3243,7 +3266,7 @@ function meetRender(){const a=meetLive();if(!a||!MEET.open){meetClose();return}
   if(MEET.min){el.innerHTML=`<div class="mini"><div class="mt-tile"><video id="rtc-remote" autoplay playsinline></video>${RTC.remote?'':`<div class="mt-wait" style="font-size:.85rem">${esc(meetStatusTxt())}</div>`}<span class="lbl">${esc(pname(p))}${MEET.present?' · apresentando':''}</span></div>
     <div class="mini-bar"><span class="mono" id="tl-clock" style="color:var(--mt-mut);font-size:.85rem">00:00</span><span class="sp"></span>${recMini()}<button class="btn sm dark" data-act="rtcMic" aria-label="Microfone">${RTC.mic?IC.mic:IC.micoff}</button><button class="btn sm primary" data-act="meetMax">Voltar</button></div></div>`;meetMedia();meetTick();return}
   const tb=(act,icon,label,extra='')=>`<button class="mt-btn ${extra}" data-act="${act}" ${extra.includes('pressed')?'aria-pressed="true"':''}>${icon}<span class="t">${label}</span></button>`;
-  const paneBtn=(id,icon,label)=>`<button class="mt-btn" data-act="meetPane" data-p="${id}" aria-pressed="${MEET.pane===id}">${icon}<span class="t">${label}</span>${id==='gravar'&&recOn?'<i class="rec-badge"></i>':''}</button>`;
+  const paneBtn=(id,icon,label)=>`<button class="mt-btn" data-act="meetPane" data-p="${id}" aria-pressed="${MEET.pane===id}">${icon}<span class="t">${label}</span>${id==='gravar'&&recOn?'<i class="rec-badge"></i>':''}${id==='leveza'&&(BG.acc!=='none'||(BG.out&&BG.sel!=='none'))?'<i class="lev-badge" title="Efeito em uso"></i>':''}</button>`;
   const presentTxt=MEET.present==='paciente'?'Estimulação na tela do paciente':MEET.present==='janela'?'Janela da estimulação':MEET.present==='tela'?'Sua tela':'';
   const stage=MEET.present?`<div class="mt-grid">
       <div class="mt-present"><div class="mt-pbar"><span class="live-dot" style="background:#fff;box-shadow:none"></span>Você está apresentando: ${presentTxt}<span class="sp"></span><button data-act="presentStop">Parar apresentação</button></div>
@@ -3375,6 +3398,9 @@ const BG_LIST=[{id:'none',n:'Nenhum'},{id:'blur1',n:'Desfocar',blur:16},{id:'blu
  {id:'estante-livros',n:'Estante de livros'},{id:'janela-jardim',n:'Janela para o jardim'},{id:'estufa',n:'Estufa'},
  {id:'praia',n:'Praia'},{id:'lago-montanhas',n:'Lago e montanhas'},{id:'lago-floresta',n:'Lago na floresta'},{id:'montanhas',n:'Montanhas'},
  {id:'neutro',n:'Neutro'},{id:'grafite',n:'Grafite'}];
+/* 5.11: fundos organizados por categoria */
+const BG_CATS=[['desfoque','Desfoque'],['escritorio','Escritório e consultório'],['casa','Casa'],['natureza','Natureza'],['cor','Cor lisa']];
+function bgCat(id){if(/^blur/.test(id))return'desfoque';if(/^(neutro|grafite)$/.test(id))return'cor';if(/^(praia|lago|montanhas|estufa|janela-jardim)/.test(id))return'natureza';if(/^sala-(plantas|clara|estar|escandinava|branca|poltrona|aconchegante|moderna)$/.test(id))return'casa';return'escritorio'}
 const BG={sel:'none',seg:null,segP:null,raw:null,out:null,vid:null,cv:null,g:null,mcv:null,mg:null,md:null,prev:null,img:null,imgId:null,tick:null,busy:false,lastT:-1,inv:0,err:''};
 const BG_KEY='zoevita.fundo',BG_MINE='zoevita.fundos.meus';
 function bgMine(){try{return JSON.parse(localStorage.getItem(BG_MINE)||'[]')}catch(e){return[]}}
@@ -3396,7 +3422,8 @@ async function bgReplaceSender(tr){try{const pc=RTC.call&&RTC.call.peerConnectio
 function bgPutInLocal(tr){if(!RTC.local)return;RTC.local.getVideoTracks().forEach(t=>RTC.local.removeTrack(t));RTC.local.addTrack(tr);tr.enabled=RTC.cam}
 /* Vídeos que mostram a própria câmera precisam ser religados para mostrar a faixa nova. */
 function bgRebind(){['#rtc-local','#bg-pv','#pre-v','#pt-local'].forEach(q=>{const v=$(q);if(v&&RTC.local){v.srcObject=null;v.srcObject=RTC.local;v.play&&v.play().catch(()=>{})}})}
-function bgImg(id){if(BG.imgId===id&&BG.img)return;const b=bgFind(id);BG.img=null;BG.imgId=id;if(!b||b.blur)return;const im=new Image();im.onload=()=>{if(BG.imgId===id)BG.img=im};im.src=bgSrc(id)}
+function bgImg(id){const c=BG.imgs||(BG.imgs={});if(c[id])return;const b=bgFind(id);if(!b||b.blur||id==='none')return;const im=new Image();c[id]={im:null};im.onload=()=>{c[id].im=im};im.onerror=()=>{delete c[id]};im.src=bgSrc(id)}
+function bgImgGet(id){const c=BG.imgs&&BG.imgs[id];return c&&c.im}
 /* Aplica um fundo na consulta atual. O padrão vem de Configurações de tela (S.tela.bg), aplicado ao iniciar. */
 async function bgApply(id,quiet){const b=bgFind(id)||bgFind('none');id=b.id;try{localStorage.setItem(BG_KEY,id)}catch(e){}
   if(id==='none'){BG.sel='none';await bgEnsure();bgUi();return true}
@@ -3405,40 +3432,55 @@ async function bgApply(id,quiet){const b=bgFind(id)||bgFind('none');id=b.id;try{
   try{await bgLoadSeg()}catch(e){BG.err=/activeTexture|WebGL|GL/i.test(String(e&&e.message||e))?'Este aparelho não conseguiu fazer o recorte do fundo (o navegador está sem aceleração de vídeo). Use o Chrome ou o Edge atualizados.':'Não foi possível carregar o recorte de fundo. Verifique a internet e tente de novo.';BG.sel='none';bgUi();if(!quiet)toast(BG.err);return false}
   if(BG.sel!==id)return true;await bgEnsure();BG.err='';bgUi();return true}
 /* Liga o processamento do vídeo quando há fundo ou acessório; desliga quando não há nenhum dos dois. */
-async function bgEnsure(){const need=BG.sel!=='none'||BG.acc!=='none';if(!need){bgOff();return}
-  if(BG.acc!=='none'&&!BG.face){try{await bgLoadFace()}catch(e){BG.acc='none';if(BG.sel==='none'){bgOff();return}}}
+async function bgEnsure(){const pv=pvOn(),need=BG.sel!=='none'||BG.acc!=='none'||(pv&&(pvSel()!=='none'||pvAcc()!=='none'));if(!need){bgOff();return}
+  if((BG.acc!=='none'||(pv&&pvAcc()!=='none'))&&!BG.face){try{await bgLoadFace()}catch(e){BG.acc='none';if(LEVP.acc)LEVP.acc=null;if(BG.sel==='none'&&!(pvOn()&&pvSel()!=='none')){bgOff();return}}}
   if(BG.out)return;const vt=RTC.local&&RTC.local.getVideoTracks()[0];const raw=BG.raw||vt;if(!raw)return;
   const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('aria-hidden','true');v.style.cssText='position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(v);BG.vid=v;bgSetRaw(raw);
   const st=raw.getSettings?raw.getSettings():{};const cv=document.createElement('canvas');cv.width=st.width||640;cv.height=st.height||480;BG.cv=cv;BG.g=cv.getContext('2d');
   BG.mcv=document.createElement('canvas');BG.mcv.width=256;BG.mcv.height=256;BG.mg=BG.mcv.getContext('2d');
   BG.g.drawImage(v,0,0,cv.width,cv.height);BG.out=cv.captureStream(30).getVideoTracks()[0];BG.lastT=-1;BG.inv=0;BG.prev=null;
   bgPutInLocal(BG.out);bgRebind();await bgReplaceSender(BG.out);bgTicker();if(PATIENT)ptVideos();else meetMedia()}
-function bgOff(){if(!BG.out)return;const raw=BG.raw;try{BG.tick&&BG.tick.stop()}catch(e){}BG.tick=null;
+function bgOff(){if(BG.pcv&&BG.pcv.parentNode)BG.pcv.remove();if(!BG.out)return;const raw=BG.raw;try{BG.tick&&BG.tick.stop()}catch(e){}BG.tick=null;
   if(raw&&raw.readyState==='live'){bgPutInLocal(raw);bgRebind();bgReplaceSender(raw)}try{BG.out.stop()}catch(e){}
   if(BG.vid){BG.vid.srcObject=null;BG.vid.remove()}Object.assign(BG,{out:null,raw:null,vid:null,cv:null,g:null,prev:null});if(!PATIENT)meetMedia()}
 /* Quando a sala fecha: para o processamento, sem esquecer a escolha. */
 function bgTeardown(){try{BG.tick&&BG.tick.stop()}catch(e){}BG.tick=null;try{BG.raw&&BG.raw.stop()}catch(e){}try{BG.out&&BG.out.stop()}catch(e){}if(BG.vid){BG.vid.srcObject=null;BG.vid.remove()}Object.assign(BG,{out:null,raw:null,vid:null,cv:null,g:null,prev:null})}
+/* 5.11: prévia. Com "Ver antes de mostrar ao paciente" ligado, o fundo, o acessório e as reações escolhidos aparecem
+   só na sua imagem (um quadro por cima do seu vídeo); o paciente continua vendo o que já estava em uso até você tocar em
+   Mostrar ao paciente. O recorte da pessoa é feito uma vez e serve para as duas imagens. */
+const LEVP={on:(()=>{try{return localStorage.getItem('zoevita.previa')==='1'}catch(e){return false}})(),sel:null,acc:null,fx:null};
+const pvOn=()=>LEVP.on&&(LEVP.sel!=null||LEVP.acc!=null);
+const pvSel=()=>pvOn()&&LEVP.sel!=null?LEVP.sel:BG.sel,pvAcc=()=>pvOn()&&LEVP.acc!=null?LEVP.acc:BG.acc;
 function bgFrame(){const v=BG.vid,seg=BG.seg;if(!v||!BG.out||BG.busy||v.readyState<2||!RTC.cam)return;if(v.currentTime===BG.lastT)return;BG.lastT=v.currentTime;
   const cv=BG.cv;const vw=v.videoWidth||cv.width,vh=v.videoHeight||cv.height;if(cv.width!==vw||cv.height!==vh){cv.width=vw;cv.height=vh}
   try{bgFaceTrack(v)}catch(e){}
-  if(BG.sel==='none'||!seg){const g=BG.g;g.drawImage(v,0,0,cv.width,cv.height);try{bgDrawAcc(g,cv.width,cv.height,v)}catch(e){}return}
+  const pv=pvOn(),sP=pvSel(),aP=pvAcc();if(!pv&&BG.pcv&&BG.pcv.parentNode)BG.pcv.remove();
+  const segNeed=!!seg&&(BG.sel!=='none'||(pv&&sP!=='none'));
+  if(!segNeed){bgCompose(BG.g,cv,v,'none',BG.acc,false);if(pv)bgPreview(v,'none',aP,false);return}
   BG.busy=true;let src=v;if(BG.cpuIn){if(!BG.icv){BG.icv=document.createElement('canvas');BG.icv.width=320;BG.icv.height=240;BG.ig=BG.icv.getContext('2d',{willReadFrequently:true})}BG.ig.drawImage(v,0,0,320,240);src=BG.ig.getImageData(0,0,320,240)}
-  try{seg.segmentForVideo(src,performance.now(),res=>{try{const m=res&&res.confidenceMasks&&res.confidenceMasks[0];if(m)bgDraw(m)}catch(e){}})}catch(e){}BG.busy=false}
-function bgDraw(mask){const w=mask.width,h=mask.height,f=mask.getAsFloat32Array();if(BG.mcv.width!==w||BG.mcv.height!==h){BG.mcv.width=w;BG.mcv.height=h;BG.md=null;BG.prev=null}
+  try{seg.segmentForVideo(src,performance.now(),res=>{try{const m=res&&res.confidenceMasks&&res.confidenceMasks[0];if(m){bgMask(m);bgCompose(BG.g,cv,v,BG.sel,BG.acc,true);if(pv)bgPreview(v,sP,aP,true)}}catch(e){}})}catch(e){}BG.busy=false}
+function bgMask(mask){const w=mask.width,h=mask.height,f=mask.getAsFloat32Array();if(BG.mcv.width!==w||BG.mcv.height!==h){BG.mcv.width=w;BG.mcv.height=h;BG.md=null;BG.prev=null}
   if(!BG.md)BG.md=BG.mg.createImageData(w,h);if(!BG.prev||BG.prev.length!==f.length)BG.prev=Float32Array.from(f);
   /* Confere de que lado está a pessoa (centro x cantos de cima) e inverte se o modelo vier ao contrário. */
   const at=(x,y)=>f[Math.min(h-1,Math.floor(y*h))*w+Math.min(w-1,Math.floor(x*w))];const center=(at(.5,.55)+at(.45,.7)+at(.55,.7))/3,corner=(at(.04,.06)+at(.96,.06))/2;
   if(center<.3&&corner>.7)BG.inv=Math.min(30,BG.inv+1);else if(center>.7&&corner<.3)BG.inv=Math.max(-30,BG.inv-1);const inv=BG.inv>10;
   const p=BG.prev,d=BG.md.data;for(let i=0;i<f.length;i++){let a=inv?1-f[i]:f[i];a=p[i]=p[i]*.35+a*.65;a=a<.2?0:a>.8?1:(a-.2)/.6;a=a*a*(3-2*a);d[i*4+3]=a*255}
-  BG.mg.putImageData(BG.md,0,0);const g=BG.g,cv=BG.cv,W=cv.width,H=cv.height,v=BG.vid,b=bgFind(BG.sel)||{};
-  g.save();g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';g.drawImage(v,0,0,W,H);
-  g.globalCompositeOperation='destination-in';if(BG_FILT)g.filter='blur(2px)';g.drawImage(BG.mcv,0,0,W,H);if(BG_FILT)g.filter='none';
-  g.globalCompositeOperation='destination-over';
-  if(b.blur){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bgBlurLayer(v,W,H,b.blur),0,0,W,H)}
-  else if(BG.img){const im=BG.img,s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s;
-    g.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}
-  else{g.fillStyle='#C9C3B4';g.fillRect(0,0,W,H)}
-  g.restore();try{bgDrawAcc(g,W,H,v)}catch(e){}}
+  BG.mg.putImageData(BG.md,0,0)}
+/* Monta uma imagem: pessoa + fundo escolhido (sel) + acessório (acc). hasMask diz se há recorte deste quadro. */
+function bgCompose(g,cv,v,sel,acc,hasMask){const W=cv.width,H=cv.height,b=bgFind(sel)||{};
+  if(sel==='none'||!hasMask){g.save();g.globalCompositeOperation='copy';g.drawImage(v,0,0,W,H);g.restore()}
+  else{g.save();g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';g.drawImage(v,0,0,W,H);
+    g.globalCompositeOperation='destination-in';if(BG_FILT)g.filter='blur(2px)';g.drawImage(BG.mcv,0,0,W,H);if(BG_FILT)g.filter='none';
+    g.globalCompositeOperation='destination-over';const im=bgImgGet(sel);
+    if(b.blur){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bgBlurLayer(v,W,H,b.blur),0,0,W,H)}
+    else if(im){const s2=Math.max(W/im.width,H/im.height),iw=im.width*s2,ih=im.height*s2;g.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)}
+    else{g.fillStyle='#C9C3B4';g.fillRect(0,0,W,H)}
+    g.restore()}
+  try{bgDrawAcc(g,W,H,v,acc)}catch(e){}}
+/* A prévia aparece num quadro por cima do seu vídeo: na janela de fundos, se aberta; senão no seu quadradinho da reunião. */
+function bgPreview(v,sel,acc,hasMask){if(!BG.pcv){BG.pcv=document.createElement('canvas');BG.pcv.className='acc-pv';BG.pcv.setAttribute('aria-label','Prévia: só você vê');BG.pg=BG.pcv.getContext('2d')}
+  const c=BG.pcv;if(c.width!==BG.cv.width||c.height!==BG.cv.height){c.width=BG.cv.width;c.height=BG.cv.height}bgCompose(BG.pg,c,v,sel,acc,hasMask);
+  const host=$('.bg-pv')||$('.mt-self')||$('.call-stage');if(host&&c.parentNode!==host)host.appendChild(c)}
 /* 5.10: desfoque que funciona em todos os navegadores. O Safari (iPhone, iPad, Mac e o app do iPhone) não tem o filtro de
    desfoque do canvas, então o fundo saía nítido. Agora o desfoque é feito reduzindo e ampliando a imagem em etapas (igual em
    qualquer navegador), e só com o fundo: a pessoa é tirada antes, para não deixar um "fantasma" borrado em volta dela.
@@ -3456,16 +3498,25 @@ function bgBlurLayer(v,W,H,k){const tw=Math.max(8,Math.round(W/k)),th=Math.max(6
   /* 4) amplia dobrando a cada etapa (vira um desfoque suave, sem quadradinhos) */
   while(w<W/2){const nw=Math.min(Math.round(W/2),w*2),nh=Math.min(Math.round(H/2),h*2);const b=bgCv(i++,nw,nh);b.g.globalCompositeOperation='copy';b.g.drawImage(a.c,0,0,nw,nh);a=b;w=nw;h=nh}
   return a.c}
-function bgUi(msg){const el=$('#bg-st');if(el)el.textContent=msg||BG.err||(BG.sel==='none'?'Sem fundo':(bgOn()?'Em uso: ':'Escolhido: ')+((bgFind(BG.sel)||{}).n||''));$$('#bg-grid [data-bg]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bg===BG.sel)));
+function bgUi(msg){const el=$('#bg-st');if(el)el.textContent=msg||BG.err||(BG.sel==='none'?'Paciente vê: sem fundo':(bgOn()?'Paciente vê: ':'Escolhido: ')+((bgFind(BG.sel)||{}).n||''));$$('#bg-grid [data-bg]').forEach(x=>{x.setAttribute('aria-pressed',String(x.dataset.bg===BG.sel));if(LEVP.sel!=null&&x.dataset.bg===LEVP.sel)x.dataset.pv='1';else delete x.dataset.pv});
+  const pe=$('#bg-pend');if(pe)pe.innerHTML=LEVP.sel!=null?`<div class="lev-pend"><span>Prévia, só você vê: <b>${esc((bgFind(LEVP.sel)||{}).n||'')}</b></span><span class="sp"></span><button class="btn sm ghost" data-act="levDiscard">Descartar</button><button class="btn sm primary" data-act="levApply">Mostrar ao paciente</button></div>`:'';
+
   const pv=$('#bg-pv');if(pv&&RTC.local&&pv.srcObject!==RTC.local){pv.srcObject=RTC.local;pv.play().catch(()=>{})}}
 ACT.bgPick=()=>{meterStop();BG.sel=BG.out?BG.sel:bgSaved();const mine=bgMine();
   const tile=b=>`<button class="bg-tile" data-act="bgSet" data-bg="${esc(b.id)}" aria-pressed="${b.id===BG.sel}" title="${esc(b.n)}">${b.id==='none'?'<span class="bg-none">Nenhum</span>':b.blur?`<span class="bg-blur" style="--b:${b.id==='blur1'?3:9}px"></span>`:`<img src="${esc(b.mine?b.data:`fundos/${b.id}-p.jpg`)}" alt="" loading="lazy">`}<small>${esc(b.n)}</small>${b.mine?`<span class="bg-del" data-act="bgDel" data-bg="${esc(b.id)}" role="button" aria-label="Remover esta imagem">×</span>`:''}</button>`;
   modal('Fundo da câmera',`<div class="bg-wrap"><div class="bg-pv"><video id="bg-pv" autoplay playsinline muted></video>${RTC.local&&RTC.local.getVideoTracks().length?'':'<span>Câmera desligada</span>'}</div><p class="hint" id="bg-st" style="margin:6px 0 0"></p>
-   <div class="bg-grid" id="bg-grid">${BG_LIST.map(tile).join('')}${mine.map(m=>tile({id:m.id,n:'Minha imagem',mine:1,data:m.data})).join('')}<label class="bg-tile bg-add"><input type="file" accept="image/*" id="bg-file" hidden><span class="bg-none">+ Imagem</span><small>Usar minha imagem</small></label></div>
+   <label class="lev-pvt"><input type="checkbox" data-act="bgPrev" ${LEVP.on?'checked':''}> Ver antes de mostrar ao paciente</label><div id="bg-pend"></div>
+   <div id="bg-grid"><div class="bg-grid">${tile(BG_LIST[0])}</div>${BG_CATS.map(([c,n])=>`<b class="lev-h">${esc(n)}</b><div class="bg-grid">${BG_LIST.filter(b=>b.id!=='none'&&bgCat(b.id)===c).map(tile).join('')}</div>`).join('')}
+   <b class="lev-h">Minhas imagens</b><div class="bg-grid">${mine.map(m=>tile({id:m.id,n:'Minha imagem',mine:1,data:m.data})).join('')}<label class="bg-tile bg-add"><input type="file" accept="image/*" id="bg-file" hidden><span class="bg-none">+ Imagem</span><small>Usar minha imagem</small></label></div></div>
    <p class="hint" style="margin:0">O recorte é feito neste aparelho; a imagem não sai dele. Fica melhor com luz de frente e fundo real sem muita bagunça. Aqui a escolha vale só para esta consulta. O fundo padrão fica em Configurações de tela.</p>
    <div class="form-actions"><span class="sp"></span><button class="btn primary" data-act="bgClose">Pronto</button></div></div>`);
   bgUi();const fi=$('#bg-file');if(fi)fi.onchange=()=>{const f=fi.files&&fi.files[0];if(f)bgAddMine(f)}};
-ACT.bgSet=async d=>{await bgApply(d.bg)};
+ACT.bgSet=async d=>{if(LEVP.on){await bgPreviewSet(d.bg);return}await bgApply(d.bg)};
+ACT.bgPrev=()=>{ACT.levPrev()};
+async function bgPreviewSet(id){const b=bgFind(id)||bgFind('none');id=b.id;LEVP.sel=id;bgImg(id);bgUi('Preparando a prévia…');
+  if(id!=='none'){const vt=RTC.local&&RTC.local.getVideoTracks()[0];if(!vt&&!BG.raw){toast('Ligue a câmera para ver a prévia.');LEVP.sel=null;bgUi();return}
+    try{await bgLoadSeg()}catch(e){toast('Não foi possível carregar o recorte de fundo neste aparelho.');LEVP.sel=null;bgUi();return}}
+  await bgEnsure();bgUi();levUi()}
 ACT.bgClose=()=>closeModal();
 ACT.bgDel=d=>{const l=bgMine().filter(m=>m.id!==d.bg);try{localStorage.setItem(BG_MINE,JSON.stringify(l))}catch(e){}if(BG.sel===d.bg)bgApply('none');ACT.bgPick()};
 function bgAddMine(file,done){if(!/^image\//.test(file.type)){toast('Escolha um arquivo de imagem (JPG ou PNG).');return}const url=URL.createObjectURL(file);const im=new Image();
@@ -3478,12 +3529,22 @@ function bgAddMine(file,done){if(!/^image\//.test(file.type)){toast('Escolha um 
 
 /* --- v5.7.3: Leveza na sessão — reações nas duas telas, acessórios no vídeo da psicóloga e dinâmicas curtas ---
    A psicóloga aciona; nada disso aparece durante a estimulação bilateral. */
-const FX_LIST=[{k:'fogos',e:'🎆',n:'Fogos'},{k:'conclusao',e:'🎓',n:'Conclusão',cap:'Parabéns pela conquista!'},{k:'aniversario',e:'🎂',n:'Aniversário',cap:'Feliz aniversário!'},
- {k:'joia',e:'💎',n:'Joia preciosa',cap:'Você é precioso(a)'},{k:'confete',e:'🎊',n:'Confete'},{k:'coracoes',e:'💚',n:'Corações'},{k:'aplausos',e:'👏',n:'Aplausos'},
- {k:'baloes',e:'🎈',n:'Balões'},{k:'estrelas',e:'✨',n:'Estrelas'},{k:'bolhas',e:'🫧',n:'Bolhas'},{k:'flores',e:'🌸',n:'Flores'},{k:'sol',e:'☀️',n:'Bom dia'},
- {k:'forca',e:'💪',n:'Força',cap:'Você consegue!'},{k:'paz',e:'🕊️',n:'Paz'},{k:'arcoiris',e:'🌈',n:'Arco-íris'},{k:'abraco',e:'🤗',n:'Abraço'}];
-const ACC_LIST=[{k:'none',e:'',n:'Nenhum'},{k:'formatura',e:'🎓',n:'Formatura'},{k:'cartola',e:'🎩',n:'Cartola'},{k:'chapeu',e:'👒',n:'Chapéu'},{k:'coroa',e:'👑',n:'Coroa'},
- {k:'festa',e:'🥳',n:'Festa',hat:1},{k:'oculos',e:'🕶️',n:'Óculos escuros',eyes:1},{k:'flor',e:'🌺',n:'Flor',ear:1},{k:'coracao',e:'💖',n:'Coração',ear:1}];
+const FX_CATS=[['celebrar','Celebrar'],['acolher','Acolher'],['leveza','Natureza e leveza']];
+const FX_LIST=[{k:'fogos',e:'🎆',n:'Fogos',cat:'celebrar'},{k:'conclusao',e:'🎓',n:'Conclusão',cap:'Parabéns pela conquista!',cat:'celebrar'},{k:'aniversario',e:'🎂',n:'Aniversário',cap:'Feliz aniversário!',cat:'celebrar'},
+ {k:'confete',e:'🎊',n:'Confete',cat:'celebrar'},{k:'aplausos',e:'👏',n:'Aplausos',cat:'celebrar'},{k:'baloes',e:'🎈',n:'Balões',cat:'celebrar'},{k:'joia',e:'💎',n:'Joia preciosa',cap:'Você é precioso(a)',cat:'celebrar'},
+ {k:'coracoes',e:'💚',n:'Corações',cat:'acolher'},{k:'abraco',e:'🤗',n:'Abraço',cat:'acolher'},{k:'forca',e:'💪',n:'Força',cap:'Você consegue!',cat:'acolher'},{k:'paz',e:'🕊️',n:'Paz',cat:'acolher'},{k:'sol',e:'☀️',n:'Bom dia',cat:'acolher'},
+ {k:'perolas',n:'Pérolas',cat:'leveza'},{k:'petalas',n:'Pétalas',cat:'leveza'},{k:'borboletas',n:'Borboletas',cat:'leveza'},{k:'folhas',n:'Folhas ao vento',cat:'leveza'},
+ {k:'flores',e:'🌸',n:'Flores',cat:'leveza'},{k:'bolhas',e:'🫧',n:'Bolhas',cat:'leveza'},{k:'estrelas',e:'✨',n:'Estrelas',cat:'leveza'},{k:'arcoiris',e:'🌈',n:'Arco-íris',cat:'leveza'}];
+const ACC_CATS=[['oculos','Óculos'],['perolas','Pérolas'],['natureza','Natureza'],['focinhos','Focinhos'],['festa','Celebração']];
+const ACC_LIST=[{k:'none',e:'',n:'Nenhum'},
+ {k:'oculos',e:'🕶️',n:'Óculos escuros',eyes:1,cat:'oculos'},
+ {k:'oculos-redondos',n:'Redondos dourados',eyes:1,cat:'oculos',style:{shape:'round',lw:.8,lh:.74,frame:'#B8952A',lens:['rgba(255,250,235,.08)','rgba(214,190,130,.16)'],shine:.16,th:.045}},
+ {k:'oculos-gatinho',n:'Gatinho',eyes:1,cat:'oculos',style:{shape:'cat',lw:.84,lh:.58,frame:'#5A2E36',lens:['rgba(120,60,70,.55)','rgba(200,140,140,.35)'],shine:.18,th:.06}},
+ {k:'colar',n:'Colar de pérolas',vec:'colar',cat:'perolas'},{k:'brincos',n:'Brincos de pérola',vec:'brincos',cat:'perolas'},{k:'tiara',n:'Tiara de pérolas',vec:'tiara',cat:'perolas'},
+ {k:'coroa-flores',n:'Coroa de flores',vec:'flores',cat:'natureza'},{k:'borboleta',n:'Borboleta',vec:'borboleta',cat:'natureza'},{k:'ramo',n:'Ramo de folhas',vec:'ramo',cat:'natureza'},
+ {k:'gato',n:'Gato',vec:'gato',cat:'focinhos'},{k:'coelho',n:'Coelho',vec:'coelho',cat:'focinhos'},{k:'cachorro',n:'Cachorro',vec:'cachorro',cat:'focinhos'},{k:'urso',n:'Urso',vec:'urso',cat:'focinhos'},
+ {k:'formatura',e:'🎓',n:'Formatura',cat:'festa'},{k:'cartola',e:'🎩',n:'Cartola',cat:'festa'},{k:'chapeu',e:'👒',n:'Chapéu',cat:'festa'},{k:'coroa',e:'👑',n:'Coroa',cat:'festa'},
+ {k:'festa',e:'🥳',n:'Festa',hat:1,cat:'festa'},{k:'flor',e:'🌺',n:'Flor',ear:1,cat:'festa'},{k:'coracao',e:'💖',n:'Coração',ear:1,cat:'festa'}];
 const EMO_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","EmojiOne Color",sans-serif';
 const stimBusy=()=>PATIENT?!!PJ.running:!!(PJC.st&&PJC.st.running);
 /* ---------- reações (animação por cima da tela, nas duas pontas) ---------- */
@@ -3508,7 +3569,11 @@ function fxPlay(k){const it=FX_LIST.find(f=>f.k===k);if(!it)return;if(!fxCanvas(
     confete:()=>conf(170),coracoes:()=>['💚','💛','🧡','💖','🤍'].forEach(e=>emo(e,5,'up')),aplausos:()=>emo('👏',18,'up'),baloes:()=>['🎈','🎈','🎈'].forEach(e=>emo(e,6,'up')),
     estrelas:()=>{emo('✨',18,'tw');emo('⭐',8,'tw')},bolhas:()=>{for(let i=0;i<34;i++)P.push({t:'b',x:rnd(0,W),y:H+rnd(0,300),r:rnd(10,34),vx:rnd(-.3,.3),vy:-rnd(.8,1.8),sw:rnd(0,6),life:rnd(260,380)})},
     flores:()=>['🌸','🌼','🌷','🌺'].forEach(e=>emo(e,6,'fall')),sol:()=>{emo('☀️',1,'tw');emo('🌤️',4,'up');emo('🌻',6,'up')},forca:()=>{emo('💪',12,'up');emo('⭐',6,'tw')},
-    paz:()=>{emo('🕊️',8,'up');emo('🍃',8,'fall')},arcoiris:()=>{emo('🌈',5,'tw');emo('☁️',5,'up')},abraco:()=>{emo('🤗',10,'up');emo('💛',8,'up')}})[k]();
+    paz:()=>{emo('🕊️',8,'up');emo('🍃',8,'fall')},
+    perolas:()=>{for(let i=0;i<26;i++)P.push({t:'pe',x:rnd(0,W),y:rnd(-H*.35,H*.25),vx:rnd(-.25,.25),vy:rnd(1,1.9),r:rnd(8,16),sw:rnd(0,6),life:rnd(260,340)})},
+    petalas:()=>{for(let i=0;i<34;i++)P.push({t:'pt',x:rnd(0,W),y:rnd(-H*.35,H*.25),vx:rnd(-.5,.5),vy:rnd(1.1,2),s:rnd(11,19),rot:rnd(0,6),vr:rnd(-.05,.05),sw:rnd(0,6),c:['#F2C9C4','#E8B7B0','#F6E3DC','#D99A9A'][i%4],life:rnd(260,340)})},
+    borboletas:()=>{for(let i=0;i<9;i++)P.push({t:'bf',x:rnd(.05,.95)*W,y:rnd(H*.55,H+60),vx:rnd(-.6,.6),vy:-rnd(1.2,2.2),s:rnd(24,38),sw:rnd(0,6),c:[['#D9C7E8','#F2C9B8'],['#C9D8E8','#E8E1C9'],['#F2D6B8','#E8B7B0']][i%3],life:rnd(260,340)})},
+    folhas:()=>{for(let i=0;i<26;i++)P.push({t:'lf',x:rnd(-.1,.8)*W,y:rnd(-H*.35,H*.2),vx:rnd(.6,1.6),vy:rnd(1,1.9),s:rnd(22,34),rot:rnd(0,6),vr:rnd(-.06,.06),sw:rnd(0,6),c:['#8FA582','#9DB28C','#7E9A6C','#B8C4A0'][i%4],life:rnd(260,340)})},arcoiris:()=>{emo('🌈',5,'tw');emo('☁️',5,'up')},abraco:()=>{emo('🤗',10,'up');emo('💛',8,'up')}})[k]();
   if(it.cap){FX.cap=it.cap;FX.capT=Date.now()}
   if(!FX.raf)FX.raf=requestAnimationFrame(fxTick)}
 function fxTick(){FX.raf=0;if(!FX.parts.length&&!FX.cap){fxStop();return}if(!fxCanvas()){fxStop();return}const g=FX.g,d=FX.d||1,{W,H}=fxDim();g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);const keep=[];
@@ -3519,6 +3584,10 @@ function fxTick(){FX.raf=0;if(!FX.parts.length&&!FX.cap){fxStop();return}if(!fxC
     if(p.t==='p'){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
     else if(p.t==='c'){p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.rot+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.rot*2)));g.restore()}
     else if(p.t==='b'){p.x+=p.vx+Math.sin(p.y/50+p.sw)*.6;p.y+=p.vy;const gr=g.createRadialGradient(p.x-p.r*.35,p.y-p.r*.35,p.r*.1,p.x,p.y,p.r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.7,'rgba(190,220,255,.12)');gr.addColorStop(1,'rgba(255,255,255,.5)');g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+    else if(p.t==='pe'){p.x+=p.vx+Math.sin(p.y/60+p.sw)*.3;p.y+=p.vy;pearl(g,p.x,p.y,p.r)}
+    else if(p.t==='pt'){p.x+=p.vx+Math.sin(p.y/50+p.sw)*.8;p.y+=p.vy;p.rot+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.scale(1,.55+.45*Math.abs(Math.sin(p.rot*2)));g.fillStyle=p.c;g.beginPath();g.moveTo(0,-p.s);g.bezierCurveTo(p.s*.8,-p.s*.6,p.s*.6,p.s*.7,0,p.s);g.bezierCurveTo(-p.s*.6,p.s*.7,-p.s*.8,-p.s*.6,0,-p.s);g.fill();g.restore()}
+    else if(p.t==='bf'){p.x+=p.vx+Math.sin(p.life/18+p.sw)*1.1;p.y+=p.vy;butterfly(g,p.x,p.y,p.s,p.life/14+p.sw,Math.sin(p.life/25)*.3,p.c[0],p.c[1])}
+    else if(p.t==='lf'){p.x+=p.vx+Math.sin(p.y/40+p.sw)*.6;p.y+=p.vy;p.rot+=p.vr;leaf(g,p.x,p.y,p.s,p.rot,p.c,'rgba(255,255,255,.35)')}
     else{p.x+=p.vx+Math.sin(p.y/45+p.sw)*.5;p.y+=p.vy;const sc=p.tw?.6+.4*Math.sin((p.life)/9):1;g.font=`${p.s*sc}px ${EMO_FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(p.e,p.x,p.y)}
     g.globalAlpha=1;if(p.y<-120||p.y>H+400||p.x<-200||p.x>W+200)continue;keep.push(p)}
   FX.parts=keep;const ct=Date.now()-FX.capT;
@@ -3526,7 +3595,7 @@ function fxTick(){FX.raf=0;if(!FX.parts.length&&!FX.cap){fxStop();return}if(!fxC
     g.fillStyle='rgba(20,24,18,.55)';const y=H*.2;g.beginPath();g.roundRect?g.roundRect(W/2-w/2,y-34,w,68,34):g.rect(W/2-w/2,y-34,w,68);g.fill();g.fillStyle='#F3EFE3';g.fillText(FX.cap,W/2,y+2);g.globalAlpha=1}else FX.cap=null;
   if(FX.parts.length||FX.cap)FX.raf=requestAnimationFrame(fxTick);else fxStop()}
 function fxStop(){FX.parts=[];FX.cap=null;clearTimeout(FX.endT);if(FX.raf)cancelAnimationFrame(FX.raf);FX.raf=0;if(FX.cv){if(FX.g){FX.g.setTransform(1,0,0,1,0,0);FX.g.clearRect(0,0,FX.cv.width,FX.cv.height)}FX.cv.remove()}}
-ACT.fx=d=>{if(stimBusy()){toast('As reações ficam guardadas durante a estimulação.');return}if(!(RTC.conn&&RTC.conn.open))toast('Só você vê: o paciente ainda não está na sala.');fxPlay(d.k);send({type:'fx',k:d.k});
+ACT.fx=d=>{if(stimBusy()){toast('As reações ficam guardadas durante a estimulação.');return}if(LEVP.on){LEVP.fx=d.k;fxPlay(d.k);levUi();return}if(!(RTC.conn&&RTC.conn.open))toast('Só você vê: o paciente ainda não está na sala.');fxPlay(d.k);send({type:'fx',k:d.k});
   const a=S.teleLive&&S.appts.find(x=>x.id===S.teleLive.apptId);audit(`Reação enviada na teleconsulta: ${(FX_LIST.find(f=>f.k===d.k)||{}).n||d.k}`,a&&a.pid)};
 /* ---------- acessórios no vídeo da psicóloga (posição pelo rosto, no próprio aparelho) ---------- */
 BG.acc='none';BG.face=null;BG.faceP=null;BG.box=null;BG.fn=0;
@@ -3538,13 +3607,15 @@ async function bgLoadFace(){if(BG.face)return BG.face;if(!BG.faceP)BG.faceP=(asy
    (quase parado quando a pessoa está parada, rápido quando ela se mexe), para os acessórios não tremerem nem ficarem atrasados. */
 function oneEuro(minCut,beta){let x=null,dx=0,t=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
   return(v,now)=>{if(x===null){x=v;t=now;return v}const dt=Math.max(.001,(now-t)/1000);t=now;const d=(v-x)/dt;dx+=al(1,dt)*(d-dx);const c=minCut+beta*Math.abs(dx);x+=al(c,dt)*(v-x);return x}}
-function bgFaceTrack(v){if(!BG.face||BG.acc==='none')return;if(BG.fn++%2)return;let r;const now=performance.now();try{r=BG.face.detectForVideo(v,now+.5)}catch(e){return}
+function bgFaceTrack(v){if(!BG.face||(BG.acc==='none'&&pvAcc()==='none'))return;if(BG.fn++%2)return;let r;const now=performance.now();try{r=BG.face.detectForVideo(v,now+.5)}catch(e){return}
   const det=r&&r.detections&&r.detections[0];if(!det){if(BG.box)BG.box.miss=(BG.box.miss||0)+1;if(BG.box&&BG.box.miss>20){BG.box=null;BG.flt=null}return}
   const bb=det.boundingBox,kp=det.keypoints||[],vw=v.videoWidth,vh=v.videoHeight;
   const raw={x:bb.originX,y:bb.originY,w:bb.width,h:bb.height};const P=(k,i)=>{if(kp[i]){raw[k+'x']=kp[i].x*vw;raw[k+'y']=kp[i].y*vh}};
   P('re',0);P('le',1);P('no',2);P('mo',3);P('rear',4);P('lear',5);
   if(!BG.flt)BG.flt={};const o={miss:0};for(const k in raw){const big=/^[whxy]$/.test(k)?1:0;if(!BG.flt[k])BG.flt[k]=oneEuro(big?.8:1.2,big?.004:.01);o[k]=BG.flt[k](raw[k],now)}
-  const pt=k=>o[k+'x']!=null?{x:o[k+'x'],y:o[k+'y']}:null;o.re=pt('re');o.le=pt('le');o.no=pt('no');o.mo=pt('mo');o.rear=pt('rear');o.lear=pt('lear');BG.box=o}
+  const pt=k=>o[k+'x']!=null?{x:o[k+'x'],y:o[k+'y']}:null;o.re=pt('re');o.le=pt('le');o.no=pt('no');o.mo=pt('mo');o.rear=pt('rear');o.lear=pt('lear');BG.box=o;
+  /* luz do rosto (média da pele num quadrado pequeno), para os acessórios acompanharem a iluminação */
+  if(BG.fn%10<2){try{if(!BG.lcv){BG.lcv=document.createElement('canvas');BG.lcv.width=BG.lcv.height=8;BG.lg=BG.lcv.getContext('2d',{willReadFrequently:true})}BG.lg.drawImage(v,raw.x+raw.w*.25,raw.y+raw.h*.35,raw.w*.5,raw.h*.4,0,0,8,8);const dd=BG.lg.getImageData(0,0,8,8).data;let L=0;for(let q=0;q<dd.length;q+=4)L+=.299*dd[q]+.587*dd[q+1]+.114*dd[q+2];L/=64*255;BG.lum=BG.lum==null?L:BG.lum*.8+L*.2}catch(e){}}}
 /* Óculos desenhados (não mais o emoji, que cada aparelho desenha numa posição diferente): cada lente centrada no olho,
    ponte sobre o nariz, tamanho pela distância entre os olhos, inclinação pela linha dos olhos e hastes até as orelhas. */
 function drawGlasses(g,re,le,rear,lear,style){const dx=le.x-re.x,dy=le.y-re.y,d=Math.hypot(dx,dy);if(d<6)return;const ang=Math.atan2(dy,dx);
@@ -3556,24 +3627,79 @@ function drawGlasses(g,re,le,rear,lear,style){const dx=le.x-re.x,dy=le.y-re.y,d=
   g.strokeStyle=st.frame;g.lineCap='round';g.lineWidth=th*.8;
   [[-1,rear],[1,lear]].forEach(([sgn,ear])=>{const x0=sgn*(d/2+lw/2),y0=-lh*.18;let x1=sgn*(d/2+lw/2+d*.35),y1=y0+d*.04;if(ear){const e=loc(ear);if(Math.sign(e.x)===sgn&&Math.abs(e.x)>Math.abs(x0)){x1=e.x;y1=e.y}}
     g.globalAlpha=.85;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()});g.globalAlpha=1;
-  const lens=(cx)=>{const x=cx-lw/2,y=-lh/2+lift,rr=Math.min(lw,lh)*st.r;g.beginPath();if(g.roundRect)g.roundRect(x,y,lw,lh,[rr,rr,rr*1.6,rr*1.6]);else g.rect(x,y,lw,lh);
+  const lens=(cx)=>{const x=cx-lw/2,y=-lh/2+lift,rr=Math.min(lw,lh)*st.r,sg=Math.sign(cx);g.beginPath();
+    if(st.shape==='round')g.ellipse(cx,y+lh/2,lw/2,lh/2,0,0,7);
+    else if(st.shape==='cat'){const o=sg>0?x+lw:x,i2=sg>0?x:x+lw;g.moveTo(i2,y+lh*.18);g.quadraticCurveTo(cx,y-lh*.02,o+sg*lw*.12,y-lh*.16);g.quadraticCurveTo(o+sg*lw*.02,y+lh*.55,cx+sg*lw*.18,y+lh);g.quadraticCurveTo(i2,y+lh*1.02,i2,y+lh*.18);g.closePath()}
+    else if(g.roundRect)g.roundRect(x,y,lw,lh,[rr,rr,rr*1.6,rr*1.6]);else g.rect(x,y,lw,lh);
     const gr=g.createLinearGradient(0,y,0,y+lh);gr.addColorStop(0,st.lens[0]);gr.addColorStop(1,st.lens[1]);g.fillStyle=gr;g.fill();g.lineWidth=th;g.strokeStyle=st.frame;g.stroke();
     if(st.shine){g.save();g.clip();g.globalAlpha=st.shine;g.fillStyle='#fff';g.beginPath();g.moveTo(x+lw*.12,y);g.lineTo(x+lw*.42,y);g.lineTo(x+lw*.12,y+lh);g.lineTo(x-lw*.18,y+lh);g.closePath();g.fill();g.restore()}};
   lens(-d/2);lens(d/2);
   /* ponte */
   g.beginPath();g.lineWidth=th;g.strokeStyle=st.frame;g.moveTo(-d/2+lw/2,-lh*.12+lift);g.quadraticCurveTo(0,-lh*.32+lift,d/2-lw/2,-lh*.12+lift);g.stroke();
   g.restore()}
-function bgDrawAcc(g,W,H,v){const a=ACC_LIST.find(x=>x.k===BG.acc);const b=BG.box;if(!a||!a.e||!b)return;const sx=W/(v.videoWidth||W),sy=H/(v.videoHeight||H);
+/* 5.11: acessórios desenhados pelo app, presos ao rosto. Tudo é desenhado numa camada que depois recebe a luz do rosto
+   (fica mais escuro num ambiente escuro, mais claro num claro), para parecer da mesma cena. */
+function bgDrawAcc(g,W,H,v,key){key=key||BG.acc;const a=ACC_LIST.find(x=>x.k===key);const b=BG.box;if(!a||a.k==='none'||!b)return;const sx=W/(v.videoWidth||W),sy=H/(v.videoHeight||H);
+  if(!BG.acv){BG.acv=document.createElement('canvas');BG.ag=BG.acv.getContext('2d')}const L=BG.acv,lg=BG.ag;if(L.width!==W||L.height!==H){L.width=W;L.height=H}else lg.clearRect(0,0,W,H);
+  accDraw(lg,a,b,sx,sy,W);
+  const f=Math.max(.6,Math.min(1.1,(BG.lum||.55)/.55));if(Math.abs(f-1)>.04){lg.save();lg.globalCompositeOperation='source-atop';lg.fillStyle=f<1?`rgba(10,8,6,${((1-f)*.85).toFixed(3)})`:`rgba(255,250,240,${((f-1)*.5).toFixed(3)})`;lg.fillRect(0,0,W,H);lg.restore()}
+  g.drawImage(L,0,0)}
+function faceFrame(b,sx,sy){const re={x:b.re.x*sx,y:b.re.y*sy},le={x:b.le.x*sx,y:b.le.y*sy},dx=le.x-re.x,dy=le.y-re.y,d=Math.max(4,Math.hypot(dx,dy)),ang=Math.atan2(dy,dx),m={x:(re.x+le.x)/2,y:(re.y+le.y)/2};
+  const c=Math.cos(-ang),s=Math.sin(-ang),loc=p=>p?{x:((p.x*sx-m.x)*c-(p.y*sy-m.y)*s)/d,y:((p.x*sx-m.x)*s+(p.y*sy-m.y)*c)/d}:null;
+  const mo=loc(b.mo),no=loc(b.no);return{m,d,ang,kv:mo?Math.min(1.35,Math.max(.8,mo.y/1.05)):1,yaw:no?Math.max(-.6,Math.min(.6,no.x)):0,no,mo,rear:loc(b.rear),lear:loc(b.lear),re,le}}
+function accDraw(g,a,b,sx,sy,W){
+  if(a.eyes&&b.re&&b.le){const S2=p=>p?{x:p.x*sx,y:p.y*sy}:null;drawGlasses(g,S2(b.re),S2(b.le),S2(b.rear),S2(b.lear),a.style);return}
+  if(a.vec&&b.re&&b.le){const F=faceFrame(b,sx,sy);g.save();g.translate(F.m.x,F.m.y);g.rotate(F.ang);g.scale(F.d,F.d);try{(ACC_VEC[a.vec]||(()=>{}))(g,F,performance.now()/1000)}finally{g.restore()}return}
   const cx=(b.x+b.w/2)*sx,top=b.y*sy,w=b.w*sx;let ang=0;if(b.re&&b.le)ang=Math.atan2((b.le.y-b.re.y)*sy,(b.le.x-b.re.x)*sx);if(Math.abs(ang)>Math.PI/2)ang+=Math.PI;
   g.save();g.textAlign='center';
-  if(a.eyes&&b.re&&b.le){const S2=p=>p?{x:p.x*sx,y:p.y*sy}:null;g.restore();drawGlasses(g,S2(b.re),S2(b.le),S2(b.rear),S2(b.lear),a.style);return}
-  else if(a.ear){const ear=b.lear||b.rear;const ex=ear?ear.x*sx:cx+w*.45,ey=ear?ear.y*sy-w*.35:top;g.translate(ex,ey);g.rotate(ang);g.font=`${w*.45}px ${EMO_FONT}`;g.textBaseline='middle';g.fillText(a.e,0,0)}
+  if(a.ear){const ear=b.lear||b.rear;const ex=ear?ear.x*sx:cx+w*.45,ey=ear?ear.y*sy-w*.35:top;g.translate(ex,ey);g.rotate(ang);g.font=`${w*.45}px ${EMO_FONT}`;g.textBaseline='middle';g.fillText(a.e,0,0)}
   else{g.translate(cx,top+w*.12);g.rotate(ang);const s=a.k==='coroa'?w*.85:a.hat?w*.55:w*1.15;g.font=`${s}px ${EMO_FONT}`;g.textBaseline='bottom';g.fillText(a.e,0,a.hat?-w*.02:w*.08)}
   g.restore()}
+/* ---- peças desenhadas (unidade = distância entre os olhos; x para a direita da imagem, y para baixo) ---- */
+function pearl(g,x,y,r){const gr=g.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);gr.addColorStop(0,'#FFFFFF');gr.addColorStop(.3,'#F6F1E8');gr.addColorStop(.78,'#D8D0C2');gr.addColorStop(1,'#9F9688');
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='rgba(255,236,240,.35)';g.beginPath();g.arc(x+r*.25,y+r*.3,r*.35,0,7);g.fill()}
+function qpt(p0,c,p1,t){const u=1-t;return{x:u*u*p0.x+2*u*t*c.x+t*t*p1.x,y:u*u*p0.y+2*u*t*c.y+t*t*p1.y}}
+function headArc(F,rx,ry,dy){return t=>{const a=Math.PI*(1.12+.76*t);return{x:Math.cos(a)*rx+F.yaw*.25,y:(dy+Math.sin(a)*ry)*F.kv}}}
+function petalFlower(g,x,y,r,col,ctr,rot){g.save();g.translate(x,y);g.rotate(rot||0);g.fillStyle=col;for(let i=0;i<5;i++){g.rotate(Math.PI*2/5);g.beginPath();g.ellipse(0,-r*.55,r*.36,r*.55,0,0,7);g.fill()}
+  g.fillStyle=ctr;g.beginPath();g.arc(0,0,r*.26,0,7);g.fill();g.restore()}
+function leaf(g,x,y,len,rot,col,vein){g.save();g.translate(x,y);g.rotate(rot);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(len*.5,-len*.32,len,0);g.quadraticCurveTo(len*.5,len*.32,0,0);g.fillStyle=col;g.fill();
+  if(vein){g.strokeStyle=vein;g.lineWidth=len*.04;g.beginPath();g.moveTo(len*.05,0);g.lineTo(len*.85,0);g.stroke()}g.restore()}
+function butterfly(g,x,y,sz,t,rot,c1,c2){const fl=.3+.7*Math.abs(Math.sin(t*5.2));g.save();g.translate(x,y);g.rotate(rot||0);g.scale(sz,sz);
+  const wing=(sg)=>{g.save();g.scale(sg*fl,1);const gr=g.createLinearGradient(0,-1,1.1,.6);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.strokeStyle='rgba(60,45,55,.55)';g.lineWidth=.035;
+    g.beginPath();g.moveTo(0,-.05);g.bezierCurveTo(.35,-.95,1.15,-.85,.95,-.25);g.bezierCurveTo(.85,.05,.4,.08,0,.02);g.fill();g.stroke();
+    g.beginPath();g.moveTo(0,.05);g.bezierCurveTo(.55,.1,.85,.55,.55,.78);g.bezierCurveTo(.3,.95,.08,.5,0,.12);g.fill();g.stroke();
+    g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(.62,-.48,.09,0,7);g.fill();g.restore()};
+  wing(1);wing(-1);g.fillStyle='#3E3238';g.beginPath();g.ellipse(0,.1,.06,.42,0,0,7);g.fill();g.strokeStyle='#3E3238';g.lineWidth=.03;g.beginPath();g.moveTo(-.02,-.3);g.quadraticCurveTo(-.15,-.62,-.25,-.7);g.moveTo(.02,-.3);g.quadraticCurveTo(.15,-.62,.25,-.7);g.stroke();g.restore()}
+function earVis(F,sg){return !(sg>0?F.yaw>.28:F.yaw<-.28)}
+function catEar(g,x,y,w,h,rot,out,inn){g.save();g.translate(x,y);g.rotate(rot);g.beginPath();g.moveTo(-w/2,0);g.quadraticCurveTo(-w*.32,-h*.7,0,-h);g.quadraticCurveTo(w*.32,-h*.7,w/2,0);g.closePath();g.fillStyle=out;g.fill();
+  g.beginPath();g.moveTo(-w*.3,-h*.08);g.quadraticCurveTo(-w*.18,-h*.6,0,-h*.8);g.quadraticCurveTo(w*.18,-h*.6,w*.3,-h*.08);g.closePath();g.fillStyle=inn;g.fill();g.restore()}
+function whiskers(g,F,col,len){const n=F.no||{x:0,y:.62};g.strokeStyle=col;g.lineWidth=.014;g.lineCap='round';[-1,1].forEach(sg=>{for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(n.x+sg*.14,n.y+.06+i*.035);g.quadraticCurveTo(n.x+sg*.4,n.y+.04+i*.07,n.x+sg*.68,n.y+i*.12);g.stroke()}})}
+const ACC_VEC={
+  colar:(g,F)=>{const p0={x:-.86,y:2.2*F.kv},c={x:0,y:3.05*F.kv},p1={x:.86,y:2.2*F.kv};g.strokeStyle='rgba(180,170,150,.6)';g.lineWidth=.012;g.beginPath();g.moveTo(p0.x,p0.y);g.quadraticCurveTo(c.x,c.y,p1.x,p1.y);g.stroke();
+    const n=17;for(let i=0;i<n;i++){const t=i/(n-1),q=qpt(p0,c,p1,t);pearl(g,q.x,q.y,.062+.012*Math.sin(Math.PI*t))}},
+  brincos:(g,F)=>{[[-1,F.rear],[1,F.lear]].forEach(([sg,e])=>{if(!earVis(F,sg))return;const x=e?e.x:sg*1.0,y=(e?e.y:.32)+.36;g.strokeStyle='#C9A85A';g.lineWidth=.022;g.beginPath();g.moveTo(x,y-.06);g.quadraticCurveTo(x+sg*.03,y+.02,x,y+.08);g.stroke();
+    g.fillStyle='#D6B36A';g.beginPath();g.arc(x,y-.06,.028,0,7);g.fill();pearl(g,x,y+.17,.09)})},
+  tiara:(g,F)=>{const A=headArc(F,1.0,.8,-.38);g.strokeStyle='#C9A85A';g.lineWidth=.028;g.beginPath();for(let i=0;i<=24;i++){const q=A(i/24);i?g.lineTo(q.x,q.y+.05):g.moveTo(q.x,q.y+.05)}g.stroke();
+    const n=13;for(let i=0;i<n;i++){const t=i/(n-1),q=A(t),c=1-Math.abs(t-.5)*2;pearl(g,q.x,q.y-.02-c*.05,.04+.045*c)}},
+  flores:(g,F,t)=>{const A=headArc(F,1.08,.84,-.36);for(let i=0;i<=16;i++){const q=A(i/16),q2=A(Math.min(1,i/16+.02));const r=Math.atan2(q2.y-q.y,q2.x-q.x);leaf(g,q.x,q.y,.2,r+(i%2?-.6:.6),'#8FA582','rgba(255,255,255,.35)')}
+    const cols=[['#F3EDE2','#D6B36A'],['#E8B7B0','#C9A85A'],['#C98B8B','#E9D7A8'],['#F6E7D8','#B88A5A']];const n=9;for(let i=0;i<n;i++){const tt=i/(n-1),q=A(tt),c=1-Math.abs(tt-.5)*2,cl=cols[i%cols.length];petalFlower(g,q.x,q.y-.03,.1+.05*c,cl[0],cl[1],i*.7)}},
+  borboleta:(g,F,t)=>{butterfly(g,.9+F.yaw*.2,(-1.12+Math.sin(t*1.4)*.03)*F.kv,.42,t,-.35,'#D9C7E8','#F2C9B8')},
+  ramo:(g,F)=>{[-1,1].forEach(sg=>{const p0={x:sg*1.08,y:.05*F.kv},c={x:sg*1.15,y:-1.05*F.kv},p1={x:sg*.18,y:-1.18*F.kv};g.strokeStyle='#6F8A5E';g.lineWidth=.022;g.beginPath();g.moveTo(p0.x,p0.y);g.quadraticCurveTo(c.x,c.y,p1.x,p1.y);g.stroke();
+    for(let i=1;i<=9;i++){const tt=i/10,q=qpt(p0,c,p1,tt),q2=qpt(p0,c,p1,tt+.02);const r=Math.atan2(q2.y-q.y,q2.x-q.x);leaf(g,q.x,q.y,.19,r+(i%2?-.75:.75),i%3?'#7E9A6C':'#9DB28C','rgba(255,255,255,.3)')}})},
+  gato:(g,F)=>{const k=F.kv,dx=F.yaw*.22;catEar(g,-.66+dx,-1.02*k,.5,.56,-.32,'#8C817A','#E6B9B3');catEar(g,.66+dx,-1.02*k,.5,.56,.32,'#8C817A','#E6B9B3');
+    const n=F.no||{x:0,y:.62};g.fillStyle='#C98A8F';g.beginPath();g.moveTo(n.x-.1,n.y-.04);g.quadraticCurveTo(n.x,n.y-.09,n.x+.1,n.y-.04);g.quadraticCurveTo(n.x+.02,n.y+.09,n.x,n.y+.08);g.quadraticCurveTo(n.x-.02,n.y+.09,n.x-.1,n.y-.04);g.fill();whiskers(g,F,'rgba(70,58,52,.6)')},
+  coelho:(g,F)=>{const k=F.kv,dx=F.yaw*.22;[-1,1].forEach(sg=>{g.save();g.translate(sg*.36+dx,-1.12*k);g.rotate(sg*.14);g.fillStyle='#EFE6DA';g.beginPath();g.ellipse(0,-.5,.17,.58,0,0,7);g.fill();g.fillStyle='#E9B8B8';g.beginPath();g.ellipse(0,-.47,.09,.45,0,0,7);g.fill();g.restore()});
+    const n=F.no||{x:0,y:.62};g.fillStyle='#E3A3A8';g.beginPath();g.ellipse(n.x,n.y,.075,.055,0,0,7);g.fill();whiskers(g,F,'rgba(120,100,95,.5)')},
+  cachorro:(g,F)=>{const k=F.kv;[-1,1].forEach(sg=>{if(!earVis(F,sg)&&Math.abs(F.yaw)>.4)return;g.save();g.translate(sg*1.16,-.86*k);g.rotate(sg*-.12);g.scale(.8,.8);g.globalAlpha=.94;const gr=g.createLinearGradient(0,0,0,1.2);gr.addColorStop(0,'#8E5E3C');gr.addColorStop(1,'#B07A50');g.fillStyle=gr;
+    g.beginPath();g.moveTo(-sg*.08,0);g.bezierCurveTo(sg*.38,-.05,sg*.42,.85,sg*.18,1.08);g.bezierCurveTo(sg*.02,1.2,-sg*.2,.9,-sg*.12,.3);g.closePath();g.fill();g.restore()});
+    const n=F.no||{x:0,y:.62};const gr=g.createRadialGradient(n.x-.04,n.y-.04,.01,n.x,n.y,.16);gr.addColorStop(0,'#6B5148');gr.addColorStop(1,'#2E211C');g.fillStyle=gr;g.beginPath();g.ellipse(n.x,n.y,.14,.095,0,0,7);g.fill();g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(n.x-.04,n.y-.035,.035,.02,-.3,0,7);g.fill()},
+  urso:(g,F)=>{const k=F.kv,dx=F.yaw*.22;[-1,1].forEach(sg=>{g.fillStyle='#6E4E3A';g.beginPath();g.arc(sg*.78+dx,-1.02*k,.27,0,7);g.fill();g.fillStyle='#C79A7C';g.beginPath();g.arc(sg*.78+dx,-1.0*k,.15,0,7);g.fill()});
+    const n=F.no||{x:0,y:.62};g.fillStyle='#3A2A22';g.beginPath();g.ellipse(n.x,n.y,.12,.08,0,0,7);g.fill();g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.ellipse(n.x-.03,n.y-.03,.03,.017,-.3,0,7);g.fill()}
+};
 async function accSet(k){clearTimeout(BG.accT);BG.acc=k;BG.box=null;BG.flt=null;if(k!=='none')BG.accT=setTimeout(()=>{if(BG.acc===k)accSet('none')},FX_MS);
   if(k!=='none'){try{await bgLoadFace()}catch(e){toast('Não foi possível carregar os acessórios neste aparelho.');BG.acc='none';levUi();return}}
   await bgEnsure();levUi()}
-ACT.accSet=d=>accSet(d.k);
+ACT.accSet=async d=>{if(LEVP.on){LEVP.acc=d.k;if(d.k!=='none'){try{await bgLoadFace()}catch(e){toast('Não foi possível carregar os acessórios neste aparelho.');LEVP.acc=null;levUi();return}}BG.flt=null;await bgEnsure();levUi();return}accSet(d.k)};
 /* ---------- dinâmicas ---------- */
 const DYN={on:null,t0:0,raf:0};
 const BREATH=[['Inspire',4000],['Segure',2000],['Solte devagar',6000]];
@@ -3598,15 +3724,54 @@ const LEV_IC={"fogos": "<svg class=\"lucide lucide-sparkles\" xmlns=\"http://www
 const LEV_COR={fogos:'#C28A2E',conclusao:'#3F5A8A',aniversario:'#C0626B',joia:'#2E8A86',confete:'#B8693A',coracoes:'#B4475C',aplausos:'#8466AD',baloes:'#CF7550',
  estrelas:'#B8952A',bolhas:'#3F86B0',flores:'#BF5C8C',sol:'#D2922A',forca:'#4F7A3B',paz:'#5F86A3',arcoiris:'#7462AE',abraco:'#C0804F',
  'a-none':'#8A8F80','a-formatura':'#3F5A8A','a-cartola':'#5E6658','a-chapeu':'#B8693A','a-coroa':'#B8952A','a-festa':'#8466AD','a-oculos':'#3E6E8C','a-flor':'#BF5C8C','a-coracao':'#B4475C'};
+/* 5.11: ícones de linha para as peças novas (desenhados no mesmo traço dos outros) */
+Object.assign(LEV_IC,{perolas:'<path d="M4 8c2 6 14 6 16 0"/><circle cx="6.2" cy="11" r="1.5"/><circle cx="9.2" cy="12.9" r="1.6"/><circle cx="12" cy="13.5" r="1.8"/><circle cx="14.8" cy="12.9" r="1.6"/><circle cx="17.8" cy="11" r="1.5"/>',
+ petalas:'<path d="M12 4c3 3 3 7 0 9-3-2-3-6 0-9z"/><path d="M5 13c3-1 6 0 7 3-3 1-6 0-7-3z"/><path d="M19 13c-3-1-6 0-7 3 3 1 6 0 7-3z"/>',
+ borboletas:'<path d="M12 8v10"/><path d="M12 10C9.5 5 4 4.5 4 8.5S8.5 13 12 11.5"/><path d="M12 10c2.5-5 8-5.5 8-1.5s-4.5 4.5-8 3"/><path d="M12 13c-2.5 1-5.5 3-4.5 5s3.5-.5 4.5-3"/><path d="M12 13c2.5 1 5.5 3 4.5 5s-3.5-.5-4.5-3"/>',
+ folhas:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M5 19l9-9"/>',
+ 'a-oculos-redondos':'<circle cx="7" cy="13" r="3.4"/><circle cx="17" cy="13" r="3.4"/><path d="M10.4 12.6c1-1 2.2-1 3.2 0"/><path d="M3.6 12.2 2 9.5M20.4 12.2 22 9.5"/>',
+ 'a-oculos-gatinho':'<path d="M2.5 10.5c2.5-1.2 5.5-1 7.5 0l-1 4c-1 2-4.6 2-5.6 0z"/><path d="M21.5 10.5c-2.5-1.2-5.5-1-7.5 0l1 4c1 2 4.6 2 5.6 0z"/><path d="M10 12c1.2-.7 2.8-.7 4 0"/>',
+ 'a-colar':'<path d="M5 4c0 9 14 9 14 0"/><circle cx="7" cy="10" r="1.3"/><circle cx="9.5" cy="12.3" r="1.4"/><circle cx="12" cy="13" r="1.6"/><circle cx="14.5" cy="12.3" r="1.4"/><circle cx="17" cy="10" r="1.3"/><circle cx="12" cy="17.5" r="2.2"/>',
+ 'a-brincos':'<path d="M8 4v4"/><circle cx="8" cy="11.5" r="2.5"/><path d="M16 4v4"/><circle cx="16" cy="11.5" r="2.5"/>',
+ 'a-tiara':'<path d="M3 16c3-6.5 15-6.5 18 0"/><circle cx="12" cy="8.3" r="1.9"/><circle cx="8" cy="9.8" r="1.4"/><circle cx="16" cy="9.8" r="1.4"/><circle cx="5" cy="12.4" r="1"/><circle cx="19" cy="12.4" r="1"/>',
+ 'a-coroa-flores':'<path d="M3 16c3-6.5 15-6.5 18 0"/><circle cx="12" cy="8.5" r="2"/><circle cx="7" cy="10.5" r="1.6"/><circle cx="17" cy="10.5" r="1.6"/><path d="M9.3 9.3 8.5 7.6M14.7 9.3l.8-1.7M4.5 13.5l-1.5-.8M19.5 13.5l1.5-.8"/>',
+ 'a-borboleta':'<path d="M12 8v10"/><path d="M12 10C9.5 5 4 4.5 4 8.5S8.5 13 12 11.5"/><path d="M12 10c2.5-5 8-5.5 8-1.5s-4.5 4.5-8 3"/><path d="M12 13c-2.5 1-5.5 3-4.5 5s3.5-.5 4.5-3"/><path d="M12 13c2.5 1 5.5 3 4.5 5s-3.5-.5-4.5-3"/>',
+ 'a-ramo':'<path d="M6 20C4 13 6 7 12 4c6 3 8 9 6 16"/><path d="M6.5 15.5 4 14.5M7 11.5 4.8 9.8M9.3 7.6 8 5.5M17.5 15.5l2.5-1M17 11.5l2.2-1.7M14.7 7.6 16 5.5"/>',
+ 'a-gato':'<path d="M5 20v-8.5L4 4.5l5 3.2h6l5-3.2-1 7V20"/><path d="M10.5 14.5 12 15.5l1.5-1"/><path d="M4 15.5h4M16 15.5h4M4.5 18l3.5-1.5M19.5 18 16 16.5"/>',
+ 'a-coelho':'<path d="M9.5 9C7.5 6 7.5 2 9 2s2.3 3.8 1.6 7"/><path d="M14.5 9c2-3 2-7 .5-7s-2.3 3.8-1.6 7"/><circle cx="12" cy="15" r="6"/><path d="M11 15.5h2"/>',
+ 'a-cachorro':'<path d="M6.5 6.5C3.5 6 2.5 11 3.3 14l3-1"/><path d="M17.5 6.5c3-.5 4 4.5 3.2 7.5l-3-1"/><path d="M6 8.5c2-3.2 10-3.2 12 0V14c0 4-3 6-6 6s-6-2-6-6z"/><path d="M10.8 14.5h2.4L12 16z"/>',
+ 'a-urso':'<circle cx="6.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><circle cx="12" cy="13" r="7"/><ellipse cx="12" cy="15.5" rx="2.6" ry="2"/>'});
+Object.assign(LEV_COR,{perolas:'#9C8F7A',petalas:'#C98B8B',borboletas:'#8D79B0',folhas:'#6F8A5E','a-oculos-redondos':'#B8952A','a-oculos-gatinho':'#8A4F5E','a-colar':'#9C8F7A','a-brincos':'#9C8F7A','a-tiara':'#A8956A',
+ 'a-coroa-flores':'#C98B8B','a-borboleta':'#8D79B0','a-ramo':'#6F8A5E','a-gato':'#8C7F78','a-coelho':'#B98F8F','a-cachorro':'#A06F48','a-urso':'#6E4E3A'});
 const levCor=k=>LEV_COR[k]?` style="--lv:${LEV_COR[k]}"`:'';
 const levIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LEV_IC[k]||""}</svg>`;
-function levHtml(){const busy=stimBusy(),con=!!(RTC.conn&&RTC.conn.open);
-  return `<div class="lev"><p class="hint" style="margin:0">${busy?'Durante a estimulação, reações e dinâmicas ficam guardadas para não desviar a atenção.':'Toques leves para acolher, celebrar e descontrair. As reações e dinâmicas aparecem também na tela do paciente.'}${con?'':' O paciente ainda não está na sala.'}</p>
-   <b class="lev-h">Reações</b><div class="lev-grid">${FX_LIST.map(f=>`<button class="lev-b" data-act="fx" data-k="${f.k}"${levCor(f.k)} ${busy?'disabled':''} title="${esc(f.cap||f.n)}"><span>${levIc(f.k)}</span><small>${esc(f.n)}</small></button>`).join('')}</div>
-   <b class="lev-h">Acessório no seu vídeo</b><div class="lev-grid">${ACC_LIST.map(a=>`<button class="lev-b" data-act="accSet" data-k="${a.k}"${levCor('a-'+a.k)} aria-pressed="${BG.acc===a.k}"><span>${levIc('a-'+a.k)}</span><small>${esc(a.n)}</small></button>`).join('')}</div>
-   <p class="hint" id="acc-st" style="margin:0">${BG.acc!=='none'&&!BG.box?'Olhe para a câmera para o acessório encontrar o seu rosto.':''}</p>
-   <b class="lev-h">Dinâmicas</b><div class="lev-dyn"><button class="btn sm" data-act="dynBreath" ${busy?'disabled':''}>🌬️ Respiração guiada (1 min)</button><button class="btn sm" data-act="dynMood" ${busy||!con?'disabled':''}>💬 Como você está agora?</button></div>
-   <p class="hint" style="margin:0">A resposta de "Como você está agora?" entra nas notas da sessão.</p></div>`}
+/* 5.11: painel Leveza organizado em abas e categorias, com o que está em uso no topo, Remover tudo e prévia. */
+const levBusyFx=()=>!!FX.raf;
+function levActive(){const L=[];if(BG.out&&BG.sel!=='none')L.push(['Fundo',(bgFind(BG.sel)||{}).n||'']);if(BG.acc!=='none')L.push(['Acessório',(ACC_LIST.find(a=>a.k===BG.acc)||{}).n||'']);if(levBusyFx())L.push(['Reação','tocando']);if(DYN.on)L.push(['Dinâmica','respiração']);return L}
+function levHtml(){const busy=stimBusy(),con=!!(RTC.conn&&RTC.conn.open),tab=MEET.levTab||'reacoes',act=levActive(),pv=LEVP.on;
+  const pend=[];if(LEVP.sel!=null)pend.push((bgFind(LEVP.sel)||{}).n||'Fundo');if(LEVP.acc!=null)pend.push(LEVP.acc==='none'?'sem acessório':(ACC_LIST.find(a=>a.k===LEVP.acc)||{}).n);if(LEVP.fx)pend.push((FX_LIST.find(f=>f.k===LEVP.fx)||{}).n);
+  const tb=(k,l)=>`<button type="button" role="tab" class="lev-tab" data-act="levTab" data-t="${k}" aria-selected="${tab===k}">${l}</button>`;
+  const fxBtn=f=>`<button class="lev-b" data-act="fx" data-k="${f.k}"${levCor(f.k)} ${busy?'disabled':''} title="${esc(f.cap||f.n)}" ${LEVP.fx===f.k?'data-pv="1"':''}><span>${levIc(f.k)}</span><small>${esc(f.n)}</small></button>`;
+  const accBtn=a=>`<button class="lev-b" data-act="accSet" data-k="${a.k}"${levCor('a-'+a.k)} aria-pressed="${BG.acc===a.k}" ${LEVP.acc===a.k?'data-pv="1"':''}><span>${levIc('a-'+a.k)}</span><small>${esc(a.n)}</small></button>`;
+  const body=tab==='reacoes'?FX_CATS.map(([c,n])=>`<b class="lev-h">${esc(n)}</b><div class="lev-grid">${FX_LIST.filter(f=>f.cat===c).map(fxBtn).join('')}</div>`).join('')
+   :tab==='acessorios'?`${ACC_CATS.map(([c,n])=>`<b class="lev-h">${esc(n)}</b><div class="lev-grid">${ACC_LIST.filter(a=>a.cat===c).map(accBtn).join('')}</div>`).join('')}<p class="hint" id="acc-st" style="margin:0">${(BG.acc!=='none'||(LEVP.acc&&LEVP.acc!=='none'))&&!BG.box?'Olhe para a câmera para o acessório encontrar o seu rosto.':'O acessório fica no seu vídeo por alguns segundos e sai sozinho.'}</p>`
+   :tab==='fundo'?`<div class="lev-bg"><div><b>${esc((bgFind(BG.out?BG.sel:bgSaved())||{n:'Nenhum'}).n)}</b><span class="hint" style="margin:0;display:block">Desfocar, fotos de escritório, casa e natureza, ou uma imagem sua.</span></div><button class="btn sm" data-act="bgPick">Escolher fundo</button></div>`
+   :`<div class="lev-dyn"><button class="btn sm" data-act="dynBreath" ${busy?'disabled':''}>🌬️ Respiração guiada (1 min)</button><button class="btn sm" data-act="dynMood" ${busy||!con?'disabled':''}>💬 Como você está agora?</button></div><p class="hint" style="margin:0">A resposta de "Como você está agora?" entra nas notas da sessão.</p>`;
+  return `<div class="lev">
+   <div class="lev-on" aria-live="polite">${act.length?`<span class="lev-on-t">Em uso:</span>${act.map(([k,v])=>`<span class="lev-chip"><i></i>${esc(k)}: ${esc(v)}</span>`).join('')}`:'<span class="lev-on-t">Nenhum efeito em uso</span>'}<span class="sp"></span><button class="btn sm ghost" data-act="levClear" ${act.length||pvOn()||LEVP.fx?'':'disabled'}>Remover tudo</button></div>
+   <label class="lev-pvt"><input type="checkbox" data-act="levPrev" ${pv?'checked':''}> Ver antes de mostrar ao paciente</label>
+   ${pend.length?`<div class="lev-pend"><span>Prévia, só você vê: <b>${esc(pend.join(' · '))}</b></span><span class="sp"></span><button class="btn sm ghost" data-act="levDiscard">Descartar</button><button class="btn sm primary" data-act="levApply">Mostrar ao paciente</button></div>`:''}
+   <p class="hint" style="margin:0">${busy?'Durante a estimulação, reações e dinâmicas ficam guardadas para não desviar a atenção.':'Toques leves para acolher, celebrar e descontrair. As reações e dinâmicas aparecem também na tela do paciente.'}${con?'':' O paciente ainda não está na sala.'}</p>
+   <div class="lev-tabs" role="tablist">${tb('reacoes','Reações')}${tb('acessorios','Acessórios')}${tb('fundo','Fundo')}${tb('dinamicas','Dinâmicas')}</div>
+   ${body}</div>`}
+ACT.levTab=d=>{MEET.levTab=d.t;levUi()};
+ACT.levPrev=()=>{LEVP.on=!LEVP.on;try{localStorage.setItem('zoevita.previa',LEVP.on?'1':'0')}catch(e){}if(!LEVP.on)levDiscard();levUi();bgUi()};
+function levDiscard(){LEVP.sel=null;LEVP.acc=null;LEVP.fx=null;if(BG.pcv&&BG.pcv.parentNode)BG.pcv.remove();if(!LEVP.on||true)fxStop();bgEnsure()}
+ACT.levDiscard=()=>{levDiscard();levUi();bgUi()};
+ACT.levApply=async()=>{const sel=LEVP.sel,acc=LEVP.acc,fx=LEVP.fx;LEVP.sel=null;LEVP.acc=null;LEVP.fx=null;if(BG.pcv&&BG.pcv.parentNode)BG.pcv.remove();
+  if(sel!=null)await bgApply(sel,true);if(acc!=null)await accSet(acc);if(fx&&!stimBusy()){fxPlay(fx);send({type:'fx',k:fx})}await bgEnsure();levUi();bgUi();toast('Agora o paciente também vê')};
+ACT.levClear=async()=>{LEVP.sel=null;LEVP.acc=null;LEVP.fx=null;fxStop();send({type:'fx-stop'});if(DYN.on){dynBreath(false);send({type:'dyn',k:'respira',on:false})}
+  clearTimeout(BG.accT);BG.acc='none';BG.box=null;BG.flt=null;await bgApply('none',true);levUi();toast('Todos os efeitos foram removidos')};
 function levUi(){if(MEET.pane==='leveza'){const b=$('#meet .mt-pane-b');if(b)b.innerHTML=levHtml()}}
 
 /* --- tela do paciente (link da teleconsulta) --- */
@@ -3690,6 +3855,7 @@ function ptMsg(m){
   else if(m.type==='tr-on')ptTrBanner(!!m.on);
   else if(m.type==='cam')document.body.classList.toggle('psi-cam-off',m.on===false);
   else if(m.type==='fx'){if(!PJ.running)fxPlay(String(m.k||''))}
+  else if(m.type==='fx-stop')fxStop();
   else if(m.type==='dyn'){if(m.k==='respira'){if(!PJ.running||!m.on)dynBreath(!!m.on)}else if(m.k==='humor'&&!PJ.running)ptMood()}
   else if(m.type==='tr-stop')ptTrStop();
   else if(m.type==='ping2'){send({type:'pong2',t:m.t,v:APP_VERSION});ptReconcile(m)}
