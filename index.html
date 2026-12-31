@@ -1064,6 +1064,34 @@ body.zv-locked .app{visibility:hidden}
 .lev-b[aria-pressed="true"]{border-color:var(--lv);background:color-mix(in srgb,var(--lv) 10%,transparent)}
 .lev-b[aria-pressed="true"] span{background:var(--lv);color:#fff;box-shadow:none}
 .lev-dyn{display:flex;flex-direction:column;gap:6px}.lev-dyn .btn{justify-content:flex-start}
+.pasta{display:flex;flex-direction:column;gap:10px}.pasta-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pasta-top .search{flex:1;min-width:200px}.pasta-top .sp{flex:0}
+.pasta-f{flex-wrap:wrap}.pasta-f small{opacity:.6}
+.pasta-m{font-size:.78rem;letter-spacing:.04em;color:var(--muted);margin:10px 0 2px}
+.pasta-it{display:flex;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--kc,var(--accent));border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;margin:4px 0}
+.pasta-it:hover{background:color-mix(in srgb,var(--kc,var(--accent)) 6%,transparent)}
+.pasta-d{font-family:var(--f-mono,monospace);font-size:.82rem;display:flex;flex-direction:column;min-width:44px}.pasta-d small{opacity:.6}
+.pasta-b{display:flex;flex-direction:column;gap:2px;min-width:0}.pasta-k{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--kc,var(--accent))}.pasta-s{font-size:.82rem;opacity:.8;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pasta-s mark{background:#F4E2A1;color:inherit}
+.k-atend{--kc:#3F5A8A}.k-transc{--kc:#8466AD}.k-evol{--kc:#5F7A4A}.k-emdr{--kc:#2E8A86}.k-rel{--kc:#B8693A}.k-doc{--kc:#9C8F7A}.k-nota{--kc:#B4475C}
+.pasta-txt{white-space:pre-wrap;font-size:.9rem;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:8px}
+.tx-wrap{display:flex;flex-direction:column;gap:10px}
+.tx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;position:sticky;top:0;background:var(--surface,#fff);z-index:2;padding:4px 0}.tx-bar .sp{flex:1}.tx-bar input{min-width:180px}
+.tx-sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.tx-hl{width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:var(--c);cursor:pointer}
+.tx-main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
+@media (max-width:760px){.tx-main{grid-template-columns:1fr}}
+.tx-doc{display:flex;flex-direction:column;gap:2px;max-height:62vh;overflow:auto;padding-right:6px}
+.tx-l{display:grid;grid-template-columns:56px 104px 1fr;gap:8px;align-items:start;padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.tx-t{font-family:var(--f-mono,monospace);font-size:.78rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:3px 0;text-align:left}.tx-t:disabled{color:var(--muted);cursor:default}
+.tx-w{font-size:.74rem;border-radius:999px;border:1px solid var(--line);background:transparent;padding:2px 8px;cursor:pointer;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-w.w-0{background:color-mix(in srgb,#3F5A8A 12%,transparent)}.tx-w.w-1{background:color-mix(in srgb,#5F7A4A 14%,transparent)}.tx-w.w-2{background:color-mix(in srgb,#B8693A 14%,transparent)}
+.tx-x{outline:none;line-height:1.55;padding:2px 4px;border-radius:4px}.tx-x:focus{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.tx-x mark{border-radius:3px;padding:0 1px;color:inherit}.tx-x mark[data-k=amarelo]{background:#F4E2A1}.tx-x mark[data-k=verde]{background:#CFE3C1}.tx-x mark[data-k=rosa]{background:#F2CDD2}.tx-x mark[data-k=azul]{background:#CADDF0}
+.tx-x .cm{border-bottom:2px solid var(--gold,#B8952A);background:color-mix(in srgb,var(--gold,#B8952A) 10%,transparent);cursor:pointer}.tx-x .cm.on{background:color-mix(in srgb,var(--gold,#B8952A) 35%,transparent)}
+.tx-side{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto}
+.tx-cm{border:1px solid var(--line);border-left:3px solid var(--gold,#B8952A);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:.84rem}.tx-cm.on{box-shadow:0 0 0 2px var(--gold,#B8952A)}
+.tx-cm q{font-style:italic;opacity:.85}.tx-cm-f{display:flex;align-items:center;gap:4px}.tx-cm-f small{flex:1;opacity:.6}
+.tx-names{display:flex;flex-direction:column;gap:4px;font-size:.8rem}.tx-names label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:6px}
 .appt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.appt-acts .pill{margin-right:4px}
 .lev-on{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .lev-on .sp{flex:1}.lev-on-t{font-size:.78rem;opacity:.8}
@@ -1188,7 +1216,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.12.0';
+const APP_VERSION='5.13.0';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -1646,14 +1674,14 @@ function renderPacientes(){
 ACT.sitF=d=>{ui.sitF=d.v;renderPacientes()};
 ACT.openPatient=d=>{ui.pid=d.pid;ui.ptab='cadastro';closeModal();audit('Abertura do cadastro',d.pid);if(current!=='pacientes')go('pacientes');else renderPacientes()};
 ACT.backList=()=>{ui.pid=null;renderPacientes()};
-ACT.ptab=d=>{ui.ptab=d.t;if(['clinico','evol','emdr','rel','audit'].includes(d.t)){if(canClinical())audit(`Acesso ao prontuário: ${({clinico:'registro clínico',evol:'evoluções',emdr:'registros EMDR',rel:'relatórios psicológicos',audit:'auditoria'})[d.t]}`,ui.pid);else audit('Tentativa de acesso ao prontuário clínico (negada)',ui.pid,true)}renderPacientes()};
+ACT.ptab=d=>{ui.ptab=d.t;if(['pasta','clinico','evol','emdr','rel','audit'].includes(d.t)){if(canClinical())audit(`Acesso ao prontuário: ${({pasta:'pasta do paciente',clinico:'registro clínico',evol:'evoluções',emdr:'registros EMDR',rel:'relatórios psicológicos',audit:'auditoria'})[d.t]}`,ui.pid);else audit('Tentativa de acesso ao prontuário clínico (negada)',ui.pid,true)}renderPacientes()};
 
 function patientDetail(p){
-  const tabs=[['cadastro','Cadastro',false],['clinico','Registro clínico',true],['evol','Evoluções',true],['emdr','EMDR',true],['rel','Relatórios',true],['audit','Auditoria',true]];
+  const tabs=[['cadastro','Cadastro',false],['pasta','Pasta do paciente',true],['clinico','Registro clínico',true],['evol','Evoluções',true],['emdr','EMDR',true],['rel','Relatórios',true],['audit','Auditoria',true]];
   let body='';
   const t=ui.ptab;
   if(tabs.find(x=>x[0]===t)[2]&&!canClinical())body=`<div class="locked"><span class="eyebrow">Acesso restrito</span><h2>Conteúdo clínico protegido</h2><p class="muted" style="margin:0;max-width:52ch">Os perfis Recepção e Administrador acessam agenda, cadastro e dados administrativos. Registros clínicos são exclusivos da psicóloga responsável. Esta tentativa ficou registrada na auditoria.</p></div>`;
-  else body=({cadastro:tabCadastro,clinico:tabClinico,evol:tabEvol,emdr:tabEmdr,rel:tabRel,audit:tabAudit})[t](p);
+  else body=({cadastro:tabCadastro,pasta:tabPasta,clinico:tabClinico,evol:tabEvol,emdr:tabEmdr,rel:tabRel,audit:tabAudit})[t](p);
   return `<div class="stack">
     <div class="pt-head"><button class="btn sm ghost back-btn" data-act="backList">‹ Lista</button>
       <div style="flex:1;min-width:0"><h1 style="font-size:1.7rem">${esc(pname(p))}</h1><div class="civil">${p.social?`Nome civil: ${esc(p.nome)} · `:''}${age(p.nasc)} anos · desde ${fmtD(new Date(p.created))} · <span class="pill ${p.sit}">${SIT[p.sit]}</span>${p.demo?' '+DEMOP:''}</div></div>
@@ -1795,6 +1823,139 @@ function openEmdrRec(id,preSets,preObs){
     if(!r)S.emdr.push(rec);audit(fin?'Registro EMDR finalizado':'Registro EMDR salvo como rascunho',ui.pid);save();closeModal();renderPacientes();toast(fin?'Registro finalizado':'Rascunho salvo')};
   $('#e-draft').onclick=()=>store(false);$('#f-er').onsubmit=e=>{e.preventDefault();store(true)};
 }
+
+/* ===== 5.13: Pasta do paciente — tudo do paciente num só lugar, em ordem de data =====
+   Junta atendimentos, teleconsultas (anotações, transcrições, séries de EMDR), sessões presenciais transcritas, evoluções,
+   registros EMDR, relatórios, termos aceitos, anotações da psicóloga e anexos. Só a psicóloga vê (aba clínica, com auditoria).
+   Os dados ficam no mesmo cofre cifrado do app (e no servidor seguro, cifrados de ponta a ponta, quando ligado). */
+const PASTA_F=[['todos','Tudo'],['atend','Atendimentos'],['transc','Transcrições'],['evol','Evoluções'],['emdr','EMDR'],['rel','Relatórios'],['doc','Documentos e anexos'],['nota','Anotações']];
+function pastaItems(p){const L=[],T=x=>typeof x==='number'?x:(x?P(String(x).length<=10?x+'T12:00':x).getTime():0);
+  (S.tele||[]).filter(t=>t.pid===p.id).forEach(t=>{L.push({k:'atend',ts:t.start,title:`Teleconsulta · ${t.durMin} min`,sub:[t.notes?'anotações':'',t.sets&&t.sets.length?`${t.sets.length} séries de EMDR`:'',t.recorded?'gravada':''].filter(Boolean).join(' · '),text:t.notes||'',act:'pastaTele',id:t.id,demo:t.demo});
+    if((t.transcript||'').trim())L.push({k:'transc',ts:t.start+1,title:'Transcrição da teleconsulta',sub:txInfo(t),text:txPlain(t),act:'txOpen',id:t.id,demo:t.demo})});
+  (S.ptx||[]).filter(t=>t.pid===p.id).forEach(t=>L.push({k:'transc',ts:t.start,title:'Transcrição de sessão presencial',sub:txInfo(t),text:txPlain(t),act:'txOpen',id:t.id}));
+  (S.appts||[]).filter(a=>a.pid===p.id&&a.mod!=='online'&&a.status==='realizado').forEach(a=>L.push({k:'atend',ts:P(a.start).getTime(),title:`Consulta presencial · ${a.dur} min`,sub:'Realizada',text:'',act:'appt',id:a.id,demo:a.demo}));
+  (S.evol||[]).filter(e=>e.pid===p.id).forEach(e=>L.push({k:'evol',ts:T(e.date)||e.created,title:'Evolução',sub:e.status==='rascunho'?'Rascunho':'Finalizada',text:e.text||'',act:'pastaEvol',id:e.id,demo:e.demo}));
+  (S.emdr||[]).filter(e=>e.pid===p.id).forEach(e=>L.push({k:'emdr',ts:T(e.date)||e.created,title:'Registro EMDR'+(e.fase?` · ${e.fase}`:''),sub:(e.status==='rascunho'?'Rascunho':'Finalizado')+(e.sets&&e.sets.length?` · ${e.sets.length} séries`:''),text:[e.alvo,e.cn,e.cp,e.obs].filter(Boolean).join(' · '),act:'pastaEmdr',id:e.id,demo:e.demo}));
+  (S.reports||[]).filter(r=>r.pid===p.id).forEach(r=>L.push({k:'rel',ts:T(r.date)||r.created,title:r.title||'Relatório psicológico',sub:r.status==='rascunho'?'Rascunho':'Finalizado',text:r.text||'',act:'relPdf',id:r.id,demo:r.demo}));
+  (p.aceites||[]).forEach(r=>L.push({k:'doc',ts:r.ts,title:`Termo de atendimento online aceito · v${r.v}`,sub:r.name||'',text:'',act:'aceiteVer',id:r.id,pid:p.id}));
+  (S.anexos||[]).filter(x=>x.pid===p.id).forEach(x=>L.push({k:'doc',ts:x.ts,title:x.name,sub:`Anexo · ${fmtBytes(x.size)}${x.desc?' · '+x.desc:''}`,text:x.desc||'',act:'anexoVer',id:x.id}));
+  visibleNotes().filter(n=>n.pid===p.id).forEach(n=>L.push({k:'nota',ts:n.created||n.ts||0,title:n.title||'Anotação',sub:n.cat||'',text:n.text||'',act:'pastaNota',id:n.id}));
+  return L.sort((a,b)=>b.ts-a.ts)}
+const fmtBytes=n=>n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function hiSnip(t,q){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return'';if(!q)return esc(t.slice(0,180))+(t.length>180?'…':'');const i=t.toLowerCase().indexOf(q);if(i<0)return esc(t.slice(0,140))+(t.length>140?'…':'');
+  const a=Math.max(0,i-60),seg=t.slice(a,i+q.length+100);const j=i-a;return (a?'…':'')+esc(seg.slice(0,j))+'<mark>'+esc(seg.slice(j,j+q.length))+'</mark>'+esc(seg.slice(j+q.length))+'…'}
+function tabPasta(p){const q=(ui.pq||'').trim().toLowerCase(),f=ui.pf||'todos';const all=pastaItems(p);
+  const L=all.filter(x=>(f==='todos'||x.k===f)&&(!q||(x.title+' '+x.sub+' '+x.text).toLowerCase().includes(q)));const cnt=k=>all.filter(x=>x.k===k).length;
+  const KN={atend:'Atendimento',transc:'Transcrição',evol:'Evolução',emdr:'EMDR',rel:'Relatório',doc:'Documento',nota:'Anotação'};let lastM='';
+  return `<div class="pasta">
+   <div class="pasta-top"><input class="search" id="pq" type="search" placeholder="Pesquisar em tudo deste paciente" value="${esc(ui.pq||'')}" aria-label="Pesquisar na pasta do paciente"><span class="sp"></span>
+    <label class="btn sm"><input type="file" id="pasta-file" hidden multiple>+ Anexar arquivo</label><button class="btn sm" data-act="pastaPdf" data-pid="${p.id}">Exportar PDF</button><button class="btn sm ghost" data-act="pastaPrint" data-pid="${p.id}">Imprimir</button></div>
+   <div class="seg pasta-f" role="group" aria-label="Filtrar a pasta">${PASTA_F.map(([k,l])=>`<button data-act="pastaF" data-v="${k}" aria-pressed="${f===k}">${l}${k!=='todos'?` <small>${cnt(k)}</small>`:''}</button>`).join('')}</div>
+   <p class="hint" style="margin:0">${all.length} itens. Salvo automaticamente e cifrado neste aparelho. Só a psicóloga responsável acessa; cada abertura fica na auditoria.</p>
+   <div class="pasta-list">${L.map(x=>{const d=new Date(x.ts),m0=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),m=m0.charAt(0).toUpperCase()+m0.slice(1);const head=m!==lastM?`<h3 class="pasta-m">${esc(m)}</h3>`:'';lastM=m;
+     return head+`<button class="pasta-it k-${x.k}" data-act="${x.act}" data-id="${x.id}" data-pid="${x.pid||p.id}"><span class="pasta-d">${pad(d.getDate())}/${pad(d.getMonth()+1)}<small>${pad(d.getHours())}:${pad(d.getMinutes())}</small></span><span class="pasta-b"><span class="pasta-k">${KN[x.k]}</span><b>${esc(x.title)}</b>${x.demo?' '+DEMOS:''}${x.sub?`<span class="meta"> · ${esc(x.sub)}</span>`:''}${x.text?`<span class="pasta-s">${hiSnip(x.text,q)}</span>`:''}</span></button>`}).join('')||`<p class="empty">${q||f!=='todos'?'Nada encontrado com esse filtro.':'A pasta ainda está vazia. Atendimentos, transcrições, evoluções e anexos deste paciente aparecem aqui.'}</p>`}</div></div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='pq')return;ui.pq=e.target.value;const pos=e.target.selectionStart;clearTimeout(ui.pqT);ui.pqT=setTimeout(()=>{renderPacientes();const n=$('#pq');if(n){n.focus();n.setSelectionRange(pos,pos)}},180)});
+document.addEventListener('change',e=>{if(e.target.id!=='pasta-file')return;const fs=[...e.target.files];e.target.value='';fs.forEach(f=>anexoAdd(ui.pid,f))});
+ACT.pastaF=d=>{ui.pf=d.v;renderPacientes()};
+ACT.pastaTele=d=>{const t=S.tele.find(x=>x.id===d.id);if(!t)return;const p=getP(t.pid);audit('Teleconsulta aberta pela pasta do paciente',t.pid);
+  modal('Teleconsulta',`<p class="hint" style="margin-top:0">${esc(fmtDT(t.start))} · ${t.durMin} min${t.recorded?' · gravada':''}</p><div class="field"><span class="flabel">Anotações da sessão</span><div class="pasta-txt">${esc(t.notes||'Sem anotações.')}</div></div>
+   ${t.sets&&t.sets.length?`<p>${t.sets.length} séries de estimulação bilateral registradas.</p>`:''}<div class="form-actions">${(t.transcript||'').trim()?`<button class="btn" data-act="txOpen" data-id="${t.id}">Abrir transcrição</button>`:''}<span class="sp"></span><button class="btn ghost" data-close>Fechar</button></div>`)};
+ACT.pastaEvol=d=>{ui.ptab='evol';renderPacientes();setTimeout(()=>openEvol(d.id),40)};
+ACT.pastaEmdr=d=>{ui.ptab='emdr';renderPacientes();setTimeout(()=>openEmdrRec(d.id),40)};
+ACT.pastaNota=d=>openNote(d.id);
+function pastaDoc(p){const L=pastaItems(p).slice().reverse();const KN={atend:'Atendimento',transc:'Transcrição',evol:'Evolução',emdr:'Registro EMDR',rel:'Relatório',doc:'Documento',nota:'Anotação'};const bl=[...demoB(p),{kv:[['Paciente',pname(p)],['Itens',String(L.length)],['Gerado em',fmtDT(Date.now())]]}];
+  L.forEach(x=>{bl.push({h:`${fmtDT(x.ts)} · ${KN[x.k]}: ${x.title}`});if(x.sub)bl.push({p:x.sub});if(x.text)bl.push({p:x.k==='transc'?x.text.slice(0,4000)+(x.text.length>4000?' […] (transcrição completa no editor)':''):x.text})});bl.push({sign:1});
+  return{title:'Pasta do paciente',sub:`Paciente: ${pname(p)}`,conf:1,blocks:bl,file:`pasta-${pname(p)}-${dkey(new Date())}`}}
+ACT.pastaPdf=d=>{const p=getP(d.pid);if(!p||!canClinical())return;audit('Pasta do paciente exportada (PDF)',p.id);save();openDoc(pastaDoc(p))};
+ACT.pastaPrint=d=>{const p=getP(d.pid);if(!p||!canClinical())return;audit('Pasta do paciente aberta para impressão',p.id);save();openDoc(pastaDoc(p));setTimeout(()=>{try{ACT.docPrint&&ACT.docPrint()}catch(e){}},400)};
+/* anexos: guardados cifrados junto com os dados (até 4 MB cada) */
+function anexoAdd(pid,f){if(!pid||!canClinical())return;if(f.size>4*1048576){toast(`"${f.name}" passa de 4 MB. Reduza o arquivo e tente de novo.`);return}const r=new FileReader();
+  r.onload=()=>{(S.anexos||(S.anexos=[])).push({id:uid(),pid,name:f.name.slice(0,120),type:f.type||'application/octet-stream',size:f.size,data:r.result,ts:Date.now(),who:me().name});audit(`Anexo incluído na pasta: ${f.name.slice(0,80)}`,pid);save();renderPacientes();toast('Anexo guardado na pasta do paciente')};
+  r.onerror=()=>toast('Não foi possível ler o arquivo.');r.readAsDataURL(f)}
+ACT.anexoVer=d=>{const x=(S.anexos||[]).find(a=>a.id===d.id);if(!x)return;audit(`Anexo aberto: ${x.name}`,x.pid);save();
+  modal(esc(x.name),`${/^image\//.test(x.type)?`<img src="${x.data}" alt="" style="max-width:100%;border-radius:8px">`:/pdf/.test(x.type)?`<p>Arquivo PDF · ${fmtBytes(x.size)}</p>`:`<p>${esc(x.type)} · ${fmtBytes(x.size)}</p>`}
+   <div class="field"><label for="ax-d">Descrição</label><input id="ax-d" value="${esc(x.desc||'')}" placeholder="Ex.: laudo médico de 10/01"></div>
+   <div class="form-actions"><button class="btn danger ghost" data-act="anexoDel" data-id="${x.id}">Remover</button><span class="sp"></span><a class="btn" href="${x.data}" download="${esc(x.name)}" data-act="anexoBaixar" data-nav="1" data-id="${x.id}">Baixar</a><button class="btn primary" data-act="anexoDesc" data-id="${x.id}">Salvar</button></div>`)};
+ACT.anexoDesc=d=>{const x=(S.anexos||[]).find(a=>a.id===d.id);if(!x)return;x.desc=($('#ax-d').value||'').trim().slice(0,200);save();closeModal();renderPacientes()};
+ACT.anexoBaixar=d=>{const x=(S.anexos||[]).find(a=>a.id===d.id);if(x){audit(`Anexo baixado: ${x.name}`,x.pid);save()}};
+ACT.anexoDel=d=>{const x=(S.anexos||[]).find(a=>a.id===d.id);if(!x)return;modal('Remover anexo',`<p style="margin-top:0">Remover <b>${esc(x.name)}</b> da pasta?</p><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Voltar</button><button class="btn danger" data-act="anexoDelOk" data-id="${x.id}">Remover</button></div>`)};
+ACT.anexoDelOk=d=>{const x=(S.anexos||[]).find(a=>a.id===d.id);if(!x)return;S.anexos=S.anexos.filter(a=>a!==x);audit(`Anexo removido da pasta: ${x.name}`,x.pid);save();closeModal();renderPacientes();toast('Anexo removido')};
+
+/* ===== 5.13: editor da transcrição =====
+   A transcrição original fica guardada como veio (t.transcript). O editor trabalha numa cópia (t.tx), com falas, quem fala,
+   destaques em cores, comentários ao lado (como no Word e no Google Docs), anotações, busca, versões e salvamento automático. */
+const TX_COR={amarelo:'#F4E2A1',verde:'#CFE3C1',rosa:'#F2CDD2',azul:'#CADDF0'};
+const TX_WHO=['Psicóloga','Paciente','Outra pessoa'];
+const TX={id:null,rec:null,dirty:false,t:null,lastV:0,find:{q:'',i:-1}};
+function txFind(id){return (S.tele||[]).find(x=>x.id===id)||(S.ptx||[]).find(x=>x.id===id)}
+function txParse(raw){return String(raw||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^\[([\d:]+)\]\s*(?:([^:\[\]]{2,30}):\s+)?(.*)$/);return m?{id:uid(),t:m[1],who:m[2]||'',h:esc(m[3])}:{id:uid(),t:'',who:'',h:esc(l)}})}
+function txEnsure(t){if(!t.tx)t.tx={lines:txParse(t.transcript),comments:[],notes:'',names:{},versions:[],created:Date.now()};return t.tx}
+const txText=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+function txPlain(t){return t.tx?t.tx.lines.map(l=>(l.t?`[${l.t}] `:'')+(l.who?l.who+': ':'')+txText(l.h)).join('\n'):String(t.transcript||'')}
+function txInfo(t){const x=t.tx;return x?`${x.lines.length} falas${x.comments.length?` · ${x.comments.length} comentários`:''}${x.updated?' · editada':''}`:`${String(t.transcript||'').split('\n').filter(Boolean).length} falas · original`}
+/* só ficam destaques (mark com cor da lista) e âncoras de comentário; o resto vira texto */
+function txClean(node){let out='';node.childNodes.forEach(n=>{if(n.nodeType===3)out+=esc(n.textContent);else if(n.nodeType===1){const tg=n.tagName;
+  if(tg==='MARK'&&TX_COR[n.dataset.k])out+=`<mark data-k="${n.dataset.k}">${txClean(n)}</mark>`;else if(tg==='SPAN'&&n.classList.contains('cm')&&/^[\w-]+$/.test(n.dataset.id||''))out+=`<span class="cm" data-id="${n.dataset.id}">${txClean(n)}</span>`;else if(tg==='BR')out+=' ';else out+=txClean(n)}});return out}
+const txName=(x,w)=>(x.names&&x.names[w])||w||'—';
+function txLineHtml(x,l){return `<div class="tx-l" data-l="${l.id}"><button type="button" class="tx-t" data-act="txSeek" data-t="${esc(l.t)}" title="Ir para este momento da gravação" ${l.t?'':'disabled'}>${esc(l.t||'—')}</button><button type="button" class="tx-w w-${TX_WHO.indexOf(l.who)}" data-act="txWho" data-l="${l.id}" title="Trocar quem fala">${esc(txName(x,l.who))}</button><div class="tx-x" contenteditable="true" spellcheck="true" data-l="${l.id}">${l.h}</div></div>`}
+function txOpen(id){const t=txFind(id);if(!t||!canClinical())return;const x=txEnsure(t);TX.id=id;TX.rec=t;TX.dirty=false;TX.lastV=Date.now();TX.find={q:'',i:-1};
+  if(!x.versions.length)x.versions.push({ts:Date.now(),label:'Primeira abertura',lines:JSON.parse(JSON.stringify(x.lines))});
+  const p=getP(t.pid),f=REC.files&&REC.files[t.id];audit('Transcrição aberta no editor',t.pid);save();
+  modal(`Transcrição · ${esc(p?pname(p):(t.guest||'Convidado'))} · ${esc(fmtDT(t.start))}`,`<div class="tx-wrap">
+   <div class="tx-bar" role="toolbar" aria-label="Ferramentas da transcrição">
+    <input id="tx-q" type="search" placeholder="Buscar palavra ou expressão" aria-label="Buscar na transcrição"><button class="btn sm ghost" data-act="txNext" title="Próximo">↓</button><span id="tx-qn" class="hint" style="margin:0"></span>
+    <span class="tx-sep"></span>${Object.entries(TX_COR).map(([k,c])=>`<button class="tx-hl" data-act="txMark" data-k="${k}" style="--c:${c}" title="Destacar em ${k}" aria-label="Destacar em ${k}"></button>`).join('')}<button class="btn sm ghost" data-act="txUnmark" title="Tirar o destaque do trecho">Tirar destaque</button>
+    <button class="btn sm" data-act="txComment">Comentar trecho</button><span class="sp"></span><span id="tx-st" class="hint" style="margin:0">Salvo</span></div>
+   ${f?`<audio id="tx-au" controls src="${f.url}" style="width:100%"></audio>`:`<p class="hint" style="margin:0">A gravação desta sessão não está neste aparelho agora; os horários mostram o momento de cada fala.</p>`}
+   <div class="tx-main"><div class="tx-doc" id="tx-doc">${x.lines.map(l=>txLineHtml(x,l)).join('')}</div>
+    <aside class="tx-side"><b class="lev-h">Comentários</b><div id="tx-cms"></div><b class="lev-h">Anotações clínicas</b><textarea id="tx-notes" rows="5" placeholder="Observações sobre a sessão, hipóteses, pontos para a próxima">${esc(x.notes||'')}</textarea>
+     <b class="lev-h">Quem fala</b><div class="tx-names">${TX_WHO.map(w=>`<label>${esc(w)}<input data-who="${esc(w)}" value="${esc((x.names||{})[w]||'')}" placeholder="${esc(w==='Paciente'&&p?pname(p).split(' ')[0]:w)}"></label>`).join('')}</div></aside></div>
+   <div class="form-actions"><button class="btn ghost" data-act="txVersions">Versões e original</button><button class="btn ghost" data-act="txPdf">Exportar PDF</button><button class="btn ghost" data-act="txTxt">Exportar texto</button><span class="sp"></span><button class="btn primary" data-act="txClose">Concluir</button></div></div>`,true);
+  txComments();const doc=$('#tx-doc');doc.addEventListener('input',e=>{const el=e.target.closest('.tx-x');if(el)txDirty()});
+  $('#tx-notes').oninput=()=>{x.notes=$('#tx-notes').value;txDirty()};$$('.tx-names input').forEach(i=>i.oninput=()=>{x.names[i.dataset.who]=i.value.trim();$$('.tx-w').forEach(b=>{const l=x.lines.find(y=>y.id===b.dataset.l);if(l)b.textContent=txName(x,l.who)});txComments();txDirty()});
+  const q=$('#tx-q');q.oninput=()=>{TX.find={q:q.value.trim().toLowerCase(),i:-1};txFindNext()};q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();txFindNext()}};
+  doc.addEventListener('click',e=>{const c=e.target.closest('.cm');if(c){const card=$(`#tx-cms [data-c="${c.dataset.id}"]`);if(card){card.scrollIntoView({block:'nearest',behavior:'smooth'});card.classList.add('on');setTimeout(()=>card.classList.remove('on'),1200)}}})}
+ACT.txOpen=d=>txOpen(d.id);
+function txSync(){const x=TX.rec&&TX.rec.tx;if(!x)return;$$('#tx-doc .tx-x').forEach(el=>{const l=x.lines.find(y=>y.id===el.dataset.l);if(l)l.h=txClean(el)})}
+function txDirty(){TX.dirty=true;const st=$('#tx-st');if(st)st.textContent='Salvando…';clearTimeout(TX.t);TX.t=setTimeout(txSave,700)}
+function txSave(){const t=TX.rec;if(!t||!t.tx)return;txSync();const x=t.tx;x.updated=Date.now();x.updBy=me().name;
+  if(Date.now()-TX.lastV>3*60000){txSnap('Salvamento automático');TX.lastV=Date.now()}save();const st=$('#tx-st');if(st)st.textContent='Salvo';TX.dirty=false}
+function txSnap(label){const x=TX.rec.tx;x.versions.push({ts:Date.now(),label,lines:JSON.parse(JSON.stringify(x.lines)),comments:JSON.parse(JSON.stringify(x.comments))});if(x.versions.length>25)x.versions.splice(1,1)}
+function txSelLine(){const sel=getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed)return null;const r=sel.getRangeAt(0);const a=r.startContainer.parentElement&&r.startContainer.parentElement.closest('.tx-x'),b=r.endContainer.parentElement&&r.endContainer.parentElement.closest('.tx-x');
+  const A=r.startContainer.nodeType===1?r.startContainer.closest&&r.startContainer.closest('.tx-x'):a,B=r.endContainer.nodeType===1?r.endContainer.closest&&r.endContainer.closest('.tx-x'):b;if(!A||A!==B){toast('Selecione um trecho dentro de uma mesma fala.');return null}return{r,el:A}}
+function txWrap(node){const s=txSelLine();if(!s)return null;const frag=s.r.extractContents();node.appendChild(frag);s.r.insertNode(node);getSelection().removeAllRanges();return s.el}
+ACT.txMark=d=>{if(!TX_COR[d.k])return;const m=document.createElement('mark');m.dataset.k=d.k;if(txWrap(m))txDirty()};
+ACT.txUnmark=()=>{const sel=getSelection();if(!sel||!sel.rangeCount)return;const n=sel.anchorNode&&(sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement);const m=n&&n.closest('mark');if(!m){toast('Coloque o cursor dentro de um trecho destacado.');return}m.replaceWith(...m.childNodes);txDirty()};
+ACT.txComment=()=>{const s=txSelLine();if(!s)return;const quote=s.r.toString().trim().slice(0,240);if(!quote)return;const id='c'+uid();const sp=document.createElement('span');sp.className='cm';sp.dataset.id=id;
+  const frag=s.r.extractContents();sp.appendChild(frag);s.r.insertNode(sp);getSelection().removeAllRanges();TX.rec.tx.comments.push({id,line:s.el.dataset.l,quote,text:'',ts:Date.now(),who:me().name});txSync();txComments(id);txDirty()};
+function txComments(focus){const x=TX.rec&&TX.rec.tx,el=$('#tx-cms');if(!x||!el)return;const doc=$('#tx-doc');
+  const order=x.comments.map(c=>{const a=doc&&doc.querySelector(`.cm[data-id="${c.id}"]`);const ln=x.lines.findIndex(l=>l.id===c.line);return{c,ok:!!a,ln}}).sort((a,b)=>a.ln-b.ln);
+  el.innerHTML=order.map(({c,ok})=>`<div class="tx-cm" data-c="${c.id}"><q>${esc(c.quote)}</q>${ok?'':'<small class="hint">trecho removido do texto</small>'}<textarea rows="2" placeholder="Escreva o comentário" data-cid="${c.id}">${esc(c.text)}</textarea><div class="tx-cm-f"><small>${esc(c.who||'')} · ${esc(fmtDT(c.ts))}</small><button class="btn sm ghost" data-act="txCmGo" data-id="${c.id}">Ver trecho</button><button class="btn sm ghost" data-act="txCmDel" data-id="${c.id}">Apagar</button></div></div>`).join('')||'<p class="hint" style="margin:0">Selecione um trecho e toque em Comentar trecho.</p>';
+  $$('#tx-cms textarea').forEach(t=>t.oninput=()=>{const c=x.comments.find(y=>y.id===t.dataset.cid);if(c){c.text=t.value;txDirty()}});if(focus){const t=$(`#tx-cms textarea[data-cid="${focus}"]`);t&&t.focus()}}
+ACT.txCmGo=d=>{const a=$(`#tx-doc .cm[data-id="${d.id}"]`);if(a){a.scrollIntoView({block:'center',behavior:'smooth'});a.classList.add('on');setTimeout(()=>a.classList.remove('on'),1400)}};
+ACT.txCmDel=d=>{const x=TX.rec.tx;x.comments=x.comments.filter(c=>c.id!==d.id);const a=$(`#tx-doc .cm[data-id="${d.id}"]`);if(a)a.replaceWith(...a.childNodes);txSync();txComments();txDirty()};
+ACT.txWho=d=>{const x=TX.rec.tx,l=x.lines.find(y=>y.id===d.l);if(!l)return;const i=TX_WHO.indexOf(l.who);l.who=TX_WHO[(i+1)%TX_WHO.length];const b=$(`.tx-w[data-l="${l.id}"]`);if(b){b.textContent=txName(x,l.who);b.className='tx-w w-'+TX_WHO.indexOf(l.who)}txDirty()};
+const txSec=t=>String(t||'').split(':').reduce((a,v)=>a*60+(+v||0),0);
+ACT.txSeek=d=>{const au=$('#tx-au');if(!au){toast('A gravação desta sessão não está neste aparelho.');return}au.currentTime=txSec(d.t);au.play().catch(()=>{})};
+function txFindNext(){const q=TX.find.q,qn=$('#tx-qn');if(!q){if(qn)qn.textContent='';return}const els=$$('#tx-doc .tx-x');const hits=[];els.forEach(el=>{const tx=el.textContent.toLowerCase();let i=tx.indexOf(q);while(i>=0){hits.push([el,i]);i=tx.indexOf(q,i+1)}});
+  if(qn)qn.textContent=hits.length?`${Math.min(hits.length,TX.find.i+2)} de ${hits.length}`:'nada encontrado';if(!hits.length)return;TX.find.i=(TX.find.i+1)%hits.length;const [el,pos]=hits[TX.find.i];
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,acc=0,sN=null,sO=0,eN=null,eO=0;while((n=w.nextNode())){const L=n.textContent.length;if(!sN&&acc+L>pos){sN=n;sO=pos-acc}if(sN&&acc+L>=pos+q.length){eN=n;eO=pos+q.length-acc;break}acc+=L}
+  if(sN&&eN){const r=document.createRange();r.setStart(sN,sO);r.setEnd(eN,eO);const s=getSelection();s.removeAllRanges();s.addRange(r);el.scrollIntoView({block:'center',behavior:'smooth'})}}
+ACT.txNext=()=>txFindNext();
+ACT.txVersions=()=>{txSave();const t=TX.rec,x=t.tx;const id=TX.id;
+  modal('Versões da transcrição',`<p class="hint" style="margin-top:0">A transcrição original, como saiu da sessão, nunca é alterada. As versões guardam o texto editado em momentos diferentes.</p>
+   <div class="alist"><div class="aitem"><span class="t">Original</span><span><span class="who">Transcrição automática da sessão</span><br><span class="meta">${String(t.transcript||'').split('\n').filter(Boolean).length} falas</span></span><span class="tele-acts"><button class="btn sm" data-act="txOrig" data-id="${id}">Ver</button></span></div>
+   ${x.versions.slice().reverse().map((v,i)=>`<div class="aitem"><span class="t">${esc(fmtDT(v.ts))}</span><span><span class="who">${esc(v.label||'Versão')}</span><br><span class="meta">${v.lines.length} falas</span></span><span class="tele-acts"><button class="btn sm" data-act="txRestore" data-id="${id}" data-v="${x.versions.length-1-i}">Restaurar</button></span></div>`).join('')}</div>
+   <div class="form-actions"><span class="sp"></span><button class="btn primary" data-act="txBack" data-id="${id}">Voltar ao editor</button></div>`)};
+ACT.txBack=d=>txOpen(d.id);
+ACT.txOrig=d=>{const t=txFind(d.id);if(!t)return;modal('Transcrição original',`<div class="pasta-txt" style="max-height:60vh;overflow:auto">${esc(t.transcript||'')}</div><div class="form-actions"><span class="sp"></span><button class="btn primary" data-act="txBack" data-id="${d.id}">Voltar ao editor</button></div>`)};
+ACT.txRestore=d=>{const t=txFind(d.id);if(!t||!t.tx)return;const v=t.tx.versions[+d.v];if(!v)return;TX.rec=t;txSnap('Antes de restaurar');t.tx.lines=JSON.parse(JSON.stringify(v.lines));if(v.comments)t.tx.comments=JSON.parse(JSON.stringify(v.comments));t.tx.updated=Date.now();audit('Versão anterior da transcrição restaurada',t.pid);save();txOpen(d.id);toast('Versão restaurada')};
+ACT.txClose=()=>{if(TX.rec){clearTimeout(TX.t);txSync();if(TX.dirty||Date.now()-TX.lastV>0)txSnap('Ao concluir');TX.rec.tx.updated=Date.now();audit('Transcrição editada e salva',TX.rec.pid);save()}TX.rec=null;TX.id=null;closeModal();if(current==='pacientes')renderPacientes()};
+function txDoc(t){const p=getP(t.pid),x=txEnsure(t);const bl=[...demoB(t),{kv:[['Paciente',p?pname(p):(t.guest||'')],['Início',fmtDT(t.start)],['Falas',String(x.lines.length)],['Última edição',x.updated?fmtDT(x.updated):'—']]},{h:'Transcrição'}];
+  x.lines.forEach(l=>{const cms=x.comments.filter(c=>c.line===l.id&&c.text);bl.push({p:(l.t?`[${l.t}] `:'')+(l.who?txName(x,l.who)+': ':'')+txText(l.h)});cms.forEach(c=>bl.push({p:`   ↳ Comentário sobre "${c.quote}": ${c.text}`}))});
+  if(x.notes)bl.push({h:'Anotações clínicas'},{p:x.notes});bl.push({sign:1});return{title:'Transcrição de sessão (revisada)',sub:p?`Paciente: ${pname(p)}`:'',conf:1,blocks:bl,file:`transcricao-revisada-${p?pname(p):'sessao'}-${dkey(new Date(t.start))}`}}
+ACT.txPdf=()=>{if(!TX.rec)return;txSave();audit('Transcrição revisada exportada (PDF)',TX.rec.pid);const t=TX.rec;openDoc(txDoc(t))};
+ACT.txTxt=()=>{if(!TX.rec)return;txSave();const t=TX.rec;audit('Transcrição revisada exportada (texto)',t.pid);downloadText(`transcricao-revisada-${slug(pname(getP(t.pid))||'sessao')}-${dkey(new Date(t.start))}.txt`,txPlain(t)+(t.tx.notes?`\n\nANOTAÇÕES CLÍNICAS\n${t.tx.notes}`:''))};
 function tabAudit(p){const l=S.audit.filter(a=>a.pid===p.id).slice(0,80);
   return `<section class="panel"><div class="panel-head"><h2>Trilha de auditoria</h2><span class="sp"></span><span class="hint">${l.length} eventos</span></div><div class="audit">${l.map(a=>`<div class="${a.deny?'deny':''}"><span class="mono">${fmtDT(a.ts)}</span><span>${esc(a.who)}</span><span>${esc(a.action)}</span></div>`).join('')||'<p class="empty">Sem eventos.</p>'}</div><p class="hint">Inclui aberturas do prontuário, alterações e tentativas de acesso negadas.</p></section>`}
 
@@ -2050,6 +2211,13 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.13.0',date:'31/12/2026',title:'Pasta do paciente e editor da transcrição',items:[
+  ['novo','Pasta do paciente','Nova aba no prontuário que junta, em ordem de data, atendimentos, teleconsultas, transcrições, evoluções, registros EMDR, relatórios, termos aceitos, anotações e anexos. Tem pesquisa em tudo, filtros, exportação em PDF e impressão. Só a psicóloga acessa, e cada abertura fica na auditoria.'],
+  ['novo','Anexos','Anexe documentos e imagens (até 4 MB cada) à pasta do paciente. Eles ficam guardados cifrados junto com os outros dados.'],
+  ['novo','Editor da transcrição','Corrija o texto, troque quem fala, dê nome a cada pessoa, destaque trechos em quatro cores e comente trechos ao lado, como no Word e no Google Docs. Busca com próximo resultado, anotações clínicas e salvamento automático.'],
+  ['novo','Original preservado e versões','A transcrição automática fica guardada como veio. As edições formam versões que podem ser vistas e restauradas.'],
+  ['melhoria','Ir ao momento da gravação','Quando a gravação da sessão ainda está no aparelho, tocar no horário de uma fala leva o áudio até aquele momento.'],
+  ['melhoria','Sessão presencial','A transcrição de uma sessão presencial também passa a ficar na pasta do paciente.']]},
  {v:'5.12.0',date:'31/12/2026',title:'Agenda e teleconsulta juntas',items:[
   ['novo','Sala criada ao agendar','Ao agendar uma teleconsulta, a sala e o link exclusivo já nascem ligados ao evento da agenda, e o convite aparece na hora para enviar ao paciente.'],
   ['novo','Ações no topo da consulta','Ao abrir uma consulta na agenda: Iniciar atendimento, Copiar link, Compartilhar convite, Reagendar, Cancelar, Acessar prontuário e Histórico do paciente. A teleconsulta começa direto da agenda, sem criar reunião à parte.'],
@@ -2692,7 +2860,7 @@ function renderTele(){
   ${livePanel}
   ${rooms.length?`<section class="panel"><h2>Salas criadas</h2><div class="alist">${rooms.map(a=>`<div class="aitem tele-row"><span class="t code" style="font-size:.75rem">${fmtCode(a.room)}</span><span><span class="who">${esc(apptName(a))}</span><br><span class="meta">Criada ${fmtDT(a.created||Date.now())}${a.pid?'':' · convidado'}</span></span><span class="tele-acts">${canClinical()&&!S.teleLive?`<button class="btn sm primary" data-act="teleStart" data-id="${a.id}">Iniciar</button>`:''}<button class="btn sm" data-act="inviteOpen" data-id="${a.id}">Enviar link</button><button class="btn sm ghost" data-act="roomDel" data-id="${a.id}">Encerrar sala</button></span></div>`).join('')}</div></section>`:''}
   <section class="panel"><h2>Próximas teleconsultas</h2>${up.length?`<div class="alist">${up.map(teleRow).join('')}</div>`:'<p class="empty">Nenhuma teleconsulta agendada. Ao criar uma consulta, escolha a modalidade Teleconsulta.</p>'}</section>
-  <section class="panel"><h2>Histórico de teleconsultas</h2>${hist.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Início</th><th>Paciente</th><th class="num">Duração</th><th>Anotações</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td class="mono">${fmtDT(h.start)}</td><td>${esc(h.pid&&getP(h.pid)?pname(getP(h.pid)):(h.guest||'Convidado'))} ${h.demo?DEMOS:''}</td><td class="num mono">${h.durMin} min</td><td>${h.notes?(canClinical()?'Registradas':'Restritas à psicóloga'):'—'}${h.transcript&&canClinical()?' · transcrição':''}${h.recorded?' · gravada':''}</td><td class="acts">${REC.files[h.id]&&canClinical()?`<a class="btn sm" href="${REC.files[h.id].url}" download="${esc(REC.files[h.id].name)}">Gravação</a>`:''}${h.transcript&&canClinical()?`<button class="btn sm" data-act="hPdf" data-id="${h.id}">Transcrição PDF</button><button class="btn sm" data-act="hTxt" data-id="${h.id}">.txt</button>`:''}${canClinical()?`<button class="btn sm" data-act="openPatient" data-pid="${h.pid}">Prontuário</button>`:''}${h.demo&&canAdmin()?`<button class="btn sm ghost danger" data-act="demoDel" data-k="tele" data-id="${h.id}">Excluir exemplo</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nenhuma teleconsulta realizada ainda.</p>'}</section>
+  <section class="panel"><h2>Histórico de teleconsultas</h2>${hist.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Início</th><th>Paciente</th><th class="num">Duração</th><th>Anotações</th><th></th></tr></thead><tbody>${hist.map(h=>`<tr><td class="mono">${fmtDT(h.start)}</td><td>${esc(h.pid&&getP(h.pid)?pname(getP(h.pid)):(h.guest||'Convidado'))} ${h.demo?DEMOS:''}</td><td class="num mono">${h.durMin} min</td><td>${h.notes?(canClinical()?'Registradas':'Restritas à psicóloga'):'—'}${h.transcript&&canClinical()?' · transcrição':''}${h.recorded?' · gravada':''}</td><td class="acts">${REC.files[h.id]&&canClinical()?`<a class="btn sm" href="${REC.files[h.id].url}" download="${esc(REC.files[h.id].name)}">Gravação</a>`:''}${h.transcript&&canClinical()?`<button class="btn sm primary" data-act="txOpen" data-id="${h.id}">Editar transcrição</button><button class="btn sm" data-act="hPdf" data-id="${h.id}">Transcrição PDF</button><button class="btn sm" data-act="hTxt" data-id="${h.id}">.txt</button>`:''}${canClinical()?`<button class="btn sm" data-act="openPatient" data-pid="${h.pid}">Prontuário</button>`:''}${h.demo&&canAdmin()?`<button class="btn sm ghost danger" data-act="demoDel" data-k="tele" data-id="${h.id}">Excluir exemplo</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nenhuma teleconsulta realizada ainda.</p>'}</section>
   <section class="panel"><h2>Privacidade</h2><p class="hint" style="margin:0">Cada teleconsulta tem um link único e difícil de adivinhar, que não traz nome nem dados do paciente. O vídeo e o áudio vão direto entre os dois aparelhos, criptografados; um serviço público (PeerJS) só ajuda os aparelhos a se encontrarem. Nada é gravado sem a autorização do paciente, e as gravações ficam apenas no seu aparelho. Para atender pacientes reais em escala, o ideal é um servidor de vídeo contratado, com termos adequados à LGPD.</p></section>
   </div>`;
   if(live&&!MEET.open){MEET.open=true;MEET.min=false;meetRender()}else if(live)meetRender()
@@ -2989,7 +3157,7 @@ ACT.trPdf=()=>{if(S.teleLive)openDoc(transcriptDoc(liveObj()))};
 ACT.hTxt=d=>{const o=S.tele.find(x=>x.id===d.id);if(o)downloadText(txtName(o),transcriptTxt(o))};
 ACT.hPdf=d=>{const o=S.tele.find(x=>x.id===d.id);if(o)openDoc(transcriptDoc(o))};
 function endFilesModal(t){const f=REC.files[t.id];
-  modal('Salvar arquivos da sessão',`<p style="margin-top:0">Atendimento encerrado. Salve no computador o que precisar:</p><div class="form-actions">${f?`<a class="btn primary" href="${f.url}" download="${esc(f.name)}">Baixar gravação (${mb(f.size)})</a>`:''}${t.transcript?`<button class="btn" data-act="hTxt" data-id="${t.id}">Transcrição (.txt)</button><button class="btn" data-act="hPdf" data-id="${t.id}">Transcrição em PDF</button>`:''}</div><p class="hint">A gravação fica disponível para download enquanto esta página estiver aberta; ela não é guardada no sistema. A transcrição fica no histórico de teleconsultas.</p><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Fechar</button></div>`)}
+  modal('Salvar arquivos da sessão',`<p style="margin-top:0">Atendimento encerrado. Salve no computador o que precisar:</p><div class="form-actions">${f?`<a class="btn primary" href="${f.url}" download="${esc(f.name)}">Baixar gravação (${mb(f.size)})</a>`:''}${t.transcript&&canClinical()?`<button class="btn primary" data-act="txOpen" data-id="${t.id}">Revisar transcrição</button>`:''}${t.transcript?`<button class="btn" data-act="hTxt" data-id="${t.id}">Transcrição (.txt)</button><button class="btn" data-act="hPdf" data-id="${t.id}">Transcrição em PDF</button>`:''}</div><p class="hint">A gravação fica disponível para download enquanto esta página estiver aberta; ela não é guardada no sistema. A transcrição fica na pasta do paciente e no histórico de teleconsultas.</p><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Fechar</button></div>`)}
 
 /* =========================================================
    ESTIMULAÇÃO COMPARTILHADA (TELECONSULTA)
@@ -4613,7 +4781,7 @@ async function presStart(pid,doRec,doTr){const n=Date.now();S.presLive={pid,star
   save();presDraw();if(!PR.mr&&!PR.tr){S.presLive=null;save();presDraw()}}
 ACT.presStop=async()=>{const L=S.presLive;if(!L)return;PR.tr=false;try{PR.sr&&PR.sr.stop()}catch(e){}PR.sr=null;PR.interim='';
   if(PR.mr){if(PR.mr.state!=='inactive')PR.mr.stop();await PR.stopP;try{PR.stream.getTracks().forEach(t=>t.stop())}catch(e){}PR.mr=null;PR.stream=null}
-  L.done=true;L.end=Date.now();audit(`Gravação/transcrição de sessão presencial encerrada (${fmtDur(L.end-L.start)})`,L.pid);save();presDraw();toast('Sessão gravada. Revise e salve.')};
+  L.done=true;L.end=Date.now();if((L.transcript||'').trim()){(S.ptx||(S.ptx=[])).push({id:uid(),pid:L.pid,start:L.start,end:L.end,kind:'presencial',transcript:L.transcript.trim()});audit('Transcrição presencial guardada na pasta do paciente',L.pid)}audit(`Gravação/transcrição de sessão presencial encerrada (${fmtDur(L.end-L.start)})`,L.pid);save();presDraw();toast('Sessão gravada. Revise e salve.')};
 ACT.presToEvol=()=>{const L=S.presLive;if(!L)return;const t=(($('#ps-tr')||{}).value||L.transcript||'').trim();if(!t){toast('A transcrição está vazia');return}
   S.evol.push({id:uid(),pid:L.pid,date:dkey(new Date(L.start)),text:`Sessão presencial · transcrição (${fmtDur((L.end||Date.now())-L.start)}), com autorização do paciente\n\n${t}`,status:'rascunho',author:me().name,crp:profile().crp,created:Date.now()});
   audit('Transcrição de sessão presencial salva como rascunho de evolução',L.pid);save();toast('Salvo como rascunho na evolução do paciente')};
