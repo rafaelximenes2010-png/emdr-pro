@@ -172,11 +172,11 @@
       { h: "3. Como apagar", p: ["Você pode apagar os dados do site nas configurações do navegador. Atenção: isso apaga também os dados clínicos guardados no aparelho. Faça uma cópia de segurança antes."] }
     ]},
 
-  { id: "consentimentos", slug: "consentimentos", title: "Consentimentos e Autorizações", short: "Consentimentos", version: V, date: D, status: MIN,
+  { id: "consentimentos", slug: "consentimentos", title: "Consentimentos e Autorizações", short: "Consentimentos", version: "1.1", date: "27/12/2026", status: MIN,
     intro: "Quando um tratamento depende de consentimento, ele é pedido de forma específica, registrado e pode ser revogado.",
     sections: [
       { h: "1. Aceites do profissional", ul: ["Termos de Uso: aceite registrado com data, hora, versão e perfil.", "Política de Privacidade: registro de ciência (não é consentimento).", "Novo aceite é pedido quando uma versão relevante é publicada."] },
-      { h: "2. Consentimentos do paciente", ul: ["Atendimento psicológico (TCLE), EMDR e contrato terapêutico: registrados no cadastro do paciente, com data.", "Gravação e transcrição de teleconsulta: autorização específica, pedida a cada sessão, registrada no histórico; o paciente pode recusar ou interromper.", "Aviso de privacidade ao paciente (LGPD): registrado no cadastro."] },
+      { h: "2. Consentimentos do paciente", ul: ["Atendimento psicológico online: aceite dado pelo paciente, ou pelo responsável legal, na sala de teleconsulta. Ficam guardados nome, data, hora, versão e o texto aceito.", "EMDR, contrato terapêutico e assinaturas presenciais: registrados no cadastro do paciente, com data.", "Gravação e transcrição de teleconsulta: autorização específica, pedida a cada sessão, registrada no histórico; o paciente pode recusar ou interromper.", "Aviso de privacidade ao paciente (LGPD): registrado no cadastro."] },
       { h: "3. Escolhas do profissional neste aparelho", ul: ["Notificações na tela bloqueada: ativar ou desativar a qualquer momento.", "Nome do paciente nas notificações: desligado por padrão; pode ser ligado e desligado."] },
       { h: "4. Revogação", p: ["A revogação vale dali em diante e não afeta o que foi feito antes com base no consentimento. Revogações também ficam registradas."] }
     ]},
@@ -218,9 +218,23 @@
     responsabilidade: "A ZOEVITA é uma ferramenta de apoio. A psicóloga ou o psicólogo é responsável pela utilização ética e tecnicamente adequada dos recursos. A ZOEVITA não possui homologação, chancela ou aprovação do CFP."
   };
 
+  /* Termo mostrado ao paciente na sala, antes da primeira consulta online.
+     Ao mudar o texto, suba a "version": quem aceitou a versão antiga recebe a nova na próxima sessão. */
+  const termoPaciente = { version: "1.0", date: "27/12/2026", status: MIN, title: "Termo de atendimento psicológico online",
+    sections: [
+      { h: "1. Como é o atendimento", p: ["O atendimento é feito por vídeo, em horário combinado, pela sala da ZOEVITA. Você pode tirar dúvidas, fazer uma pausa ou encerrar o acompanhamento a qualquer momento.", "Valores, duração, frequência, faltas e remarcações são combinados diretamente com a psicóloga."] },
+      { h: "2. Sigilo", p: ["O que você conta é protegido pelo sigilo profissional. A psicóloga só pode quebrá-lo nas situações previstas no Código de Ética, contando apenas o necessário."] },
+      { h: "3. Tecnologia usada", p: ["A sala funciona pelo navegador. O vídeo e o áudio trafegam criptografados entre o seu aparelho e o da psicóloga. Nenhuma tecnologia é totalmente livre de falhas."], ul: ["Fique em um lugar reservado e, se puder, use fones.", "Não compartilhe o link da sua sessão.", "Se a conexão cair, abra o mesmo link de novo ou fale com a psicóloga pelo contato combinado."] },
+      { h: "4. Gravação", p: ["A sessão não é gravada nem transcrita sem a sua autorização. Se for preciso, ela será pedida à parte, e você pode recusar."] },
+      { h: "5. Urgências", p: ["Esta sala não é um serviço de emergência. Em situação de risco, ligue para o SAMU (192) ou procure o pronto atendimento mais próximo. O CVV atende pelo 188, 24 horas.", "Se houver risco, a psicóloga pode indicar atendimento presencial. Mantenha com ela a cidade onde você está e um contato de emergência atualizados."] },
+      { h: "6. Seus dados", p: ["A psicóloga registra seu cadastro, as sessões e a evolução do atendimento em prontuário, porque as normas da profissão exigem e para cuidar de você.", "Esses registros ficam guardados com ela, em sigilo, por no mínimo 5 anos. Não são vendidos nem usados para publicidade.", "Você pode pedir acesso, correção e informações sobre seus dados à psicóloga ou pelo e-mail " + ORG.email + "."] },
+      { h: "7. Registro deste aceite", p: ["Ao aceitar, ficam guardados o nome digitado, a data, a hora, o navegador usado e este texto. Você pode pedir uma cópia à psicóloga.", "Foro: o da jurisdição da inscrição principal da psicóloga no Conselho Regional de Psicologia."] }
+    ]};
+
   const changes = [
+    { v: "1.1", date: "27/12/2026", text: "Consentimentos: inclui o aceite do termo de atendimento online pelo paciente, na sala de teleconsulta." },
     { v: "1.0", date: D, text: "Primeira versão (minuta) da Central de Privacidade, Segurança e Ética: 9 documentos, aceite registrado, canal com protocolo." }
   ];
 
-  root.ZV_LEGAL = { ORG, CFP, docs, ethics, changes, version: V, date: D, status: MIN };
+  root.ZV_LEGAL = { ORG, CFP, docs, ethics, termoPaciente, changes, version: V, date: D, status: MIN };
 })(typeof window !== "undefined" ? window : globalThis);
