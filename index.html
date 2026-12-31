@@ -1172,7 +1172,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.10.1';
+const APP_VERSION='5.10.2';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -2004,6 +2004,9 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.10.2',date:'31/12/2026',title:'Óculos virtuais no lugar certo',items:[
+  ['correcao','Óculos centralizados','Os óculos da Leveza agora são desenhados pelo próprio app: cada lente fica centrada no olho, a ponte sobre o nariz e as hastes vão até as orelhas. Antes era um desenho pronto do aparelho, que saía grande e deslocado.'],
+  ['melhoria','Acompanham a cabeça','O tamanho segue a distância entre os olhos e a inclinação segue a cabeça. O rosto é acompanhado com mais frequência e com uma suavização que não deixa os acessórios tremerem quando a pessoa está parada.']]},
  {v:'5.10.1',date:'31/12/2026',title:'Desfocar e Desfocar muito corrigidos',items:[
   ['correcao','Desfoque no iPhone, iPad e Mac','No Safari (iPhone, iPad, Mac e o app do iPhone) o fundo continuava nítido, porque esse navegador não tem o filtro de desfoque que o app usava. Agora o desfoque é feito de outro jeito, que funciona igual em todos os navegadores, e é o que o paciente vê do outro lado.'],
   ['correcao','Sem contorno borrado em volta da pessoa','O fundo é desfocado sem a pessoa, então não fica mais um vulto borrado do cabelo e dos ombros ao redor. O contorno entre pessoa e fundo ficou mais suave, sem serrilhado.'],
@@ -3531,20 +3534,43 @@ try{localStorage.removeItem('zoevita.acessorio')}catch(e){}/* acessório aparece
 async function bgLoadFace(){if(BG.face)return BG.face;if(!BG.faceP)BG.faceP=(async()=>{const V=await import('./lib/mediapipe/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks('lib/mediapipe/wasm');
   const mk=delegate=>V.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'lib/mediapipe/blaze_face_short_range.tflite',delegate},runningMode:'VIDEO',minDetectionConfidence:.5});
   let f;try{f=await mk('GPU')}catch(e){f=await mk('CPU')}BG.face=f;return f})().catch(e=>{BG.faceP=null;throw e});return BG.faceP}
-function bgFaceTrack(v){if(!BG.face||BG.acc==='none')return;if(BG.fn++%3)return;let r;try{r=BG.face.detectForVideo(v,performance.now()+.5)}catch(e){return}
-  const det=r&&r.detections&&r.detections[0];if(!det){if(BG.box)BG.box.miss=(BG.box.miss||0)+1;if(BG.box&&BG.box.miss>20)BG.box=null;return}
-  const bb=det.boundingBox,kp=det.keypoints||[],vw=v.videoWidth,vh=v.videoHeight;const n={x:bb.originX,y:bb.originY,w:bb.width,h:bb.height,
-    re:kp[0]?{x:kp[0].x*vw,y:kp[0].y*vh}:null,le:kp[1]?{x:kp[1].x*vw,y:kp[1].y*vh}:null,rear:kp[4]?{x:kp[4].x*vw,y:kp[4].y*vh}:null,lear:kp[5]?{x:kp[5].x*vw,y:kp[5].y*vh}:null,miss:0};
-  const o=BG.box;if(!o){BG.box=n;return}const m=(a,b)=>a*.6+b*.4;
-  for(const k of['x','y','w','h'])o[k]=m(o[k],n[k]);for(const k of['re','le','rear','lear'])if(n[k]){if(!o[k])o[k]=n[k];else{o[k].x=m(o[k].x,n[k].x);o[k].y=m(o[k].y,n[k].y)}}o.miss=0}
+/* 5.10.2: acompanhamento do rosto mais firme. Detecta a cada 2 quadros e suaviza cada ponto com um filtro adaptativo
+   (quase parado quando a pessoa está parada, rápido quando ela se mexe), para os acessórios não tremerem nem ficarem atrasados. */
+function oneEuro(minCut,beta){let x=null,dx=0,t=0;const al=(c,dt)=>{const r=2*Math.PI*c*dt;return r/(r+1)};
+  return(v,now)=>{if(x===null){x=v;t=now;return v}const dt=Math.max(.001,(now-t)/1000);t=now;const d=(v-x)/dt;dx+=al(1,dt)*(d-dx);const c=minCut+beta*Math.abs(dx);x+=al(c,dt)*(v-x);return x}}
+function bgFaceTrack(v){if(!BG.face||BG.acc==='none')return;if(BG.fn++%2)return;let r;const now=performance.now();try{r=BG.face.detectForVideo(v,now+.5)}catch(e){return}
+  const det=r&&r.detections&&r.detections[0];if(!det){if(BG.box)BG.box.miss=(BG.box.miss||0)+1;if(BG.box&&BG.box.miss>20){BG.box=null;BG.flt=null}return}
+  const bb=det.boundingBox,kp=det.keypoints||[],vw=v.videoWidth,vh=v.videoHeight;
+  const raw={x:bb.originX,y:bb.originY,w:bb.width,h:bb.height};const P=(k,i)=>{if(kp[i]){raw[k+'x']=kp[i].x*vw;raw[k+'y']=kp[i].y*vh}};
+  P('re',0);P('le',1);P('no',2);P('mo',3);P('rear',4);P('lear',5);
+  if(!BG.flt)BG.flt={};const o={miss:0};for(const k in raw){const big=/^[whxy]$/.test(k)?1:0;if(!BG.flt[k])BG.flt[k]=oneEuro(big?.8:1.2,big?.004:.01);o[k]=BG.flt[k](raw[k],now)}
+  const pt=k=>o[k+'x']!=null?{x:o[k+'x'],y:o[k+'y']}:null;o.re=pt('re');o.le=pt('le');o.no=pt('no');o.mo=pt('mo');o.rear=pt('rear');o.lear=pt('lear');BG.box=o}
+/* Óculos desenhados (não mais o emoji, que cada aparelho desenha numa posição diferente): cada lente centrada no olho,
+   ponte sobre o nariz, tamanho pela distância entre os olhos, inclinação pela linha dos olhos e hastes até as orelhas. */
+function drawGlasses(g,re,le,rear,lear,style){const dx=le.x-re.x,dy=le.y-re.y,d=Math.hypot(dx,dy);if(d<6)return;const ang=Math.atan2(dy,dx);
+  const st=Object.assign({lw:.8,lh:.6,r:.32,frame:'#17140F',lens:['rgba(20,24,30,.88)','rgba(55,62,74,.78)'],shine:.22,th:.085},style||{});
+  const lw=d*st.lw,lh=d*st.lh,th=Math.max(1.5,d*st.th),lift=d*.04;
+  g.save();g.translate((re.x+le.x)/2,(re.y+le.y)/2);g.rotate(ang);
+  /* hastes primeiro (ficam atrás das lentes), em direção às orelhas, encurtadas pela perspectiva */
+  const loc=p=>{const x=p.x-(re.x+le.x)/2,y=p.y-(re.y+le.y)/2;return{x:x*Math.cos(-ang)-y*Math.sin(-ang),y:x*Math.sin(-ang)+y*Math.cos(-ang)}};
+  g.strokeStyle=st.frame;g.lineCap='round';g.lineWidth=th*.8;
+  [[-1,rear],[1,lear]].forEach(([sgn,ear])=>{const x0=sgn*(d/2+lw/2),y0=-lh*.18;let x1=sgn*(d/2+lw/2+d*.35),y1=y0+d*.04;if(ear){const e=loc(ear);if(Math.sign(e.x)===sgn&&Math.abs(e.x)>Math.abs(x0)){x1=e.x;y1=e.y}}
+    g.globalAlpha=.85;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke()});g.globalAlpha=1;
+  const lens=(cx)=>{const x=cx-lw/2,y=-lh/2+lift,rr=Math.min(lw,lh)*st.r;g.beginPath();if(g.roundRect)g.roundRect(x,y,lw,lh,[rr,rr,rr*1.6,rr*1.6]);else g.rect(x,y,lw,lh);
+    const gr=g.createLinearGradient(0,y,0,y+lh);gr.addColorStop(0,st.lens[0]);gr.addColorStop(1,st.lens[1]);g.fillStyle=gr;g.fill();g.lineWidth=th;g.strokeStyle=st.frame;g.stroke();
+    if(st.shine){g.save();g.clip();g.globalAlpha=st.shine;g.fillStyle='#fff';g.beginPath();g.moveTo(x+lw*.12,y);g.lineTo(x+lw*.42,y);g.lineTo(x+lw*.12,y+lh);g.lineTo(x-lw*.18,y+lh);g.closePath();g.fill();g.restore()}};
+  lens(-d/2);lens(d/2);
+  /* ponte */
+  g.beginPath();g.lineWidth=th;g.strokeStyle=st.frame;g.moveTo(-d/2+lw/2,-lh*.12+lift);g.quadraticCurveTo(0,-lh*.32+lift,d/2-lw/2,-lh*.12+lift);g.stroke();
+  g.restore()}
 function bgDrawAcc(g,W,H,v){const a=ACC_LIST.find(x=>x.k===BG.acc);const b=BG.box;if(!a||!a.e||!b)return;const sx=W/(v.videoWidth||W),sy=H/(v.videoHeight||H);
   const cx=(b.x+b.w/2)*sx,top=b.y*sy,w=b.w*sx;let ang=0;if(b.re&&b.le)ang=Math.atan2((b.le.y-b.re.y)*sy,(b.le.x-b.re.x)*sx);if(Math.abs(ang)>Math.PI/2)ang+=Math.PI;
   g.save();g.textAlign='center';
-  if(a.eyes&&b.re&&b.le){const ex=(b.re.x+b.le.x)/2*sx,ey=(b.re.y+b.le.y)/2*sy,dist=Math.hypot((b.le.x-b.re.x)*sx,(b.le.y-b.re.y)*sy);g.translate(ex,ey);g.rotate(ang);g.font=`${dist*2.5}px ${EMO_FONT}`;g.textBaseline='middle';g.fillText(a.e,0,dist*.1)}
+  if(a.eyes&&b.re&&b.le){const S2=p=>p?{x:p.x*sx,y:p.y*sy}:null;g.restore();drawGlasses(g,S2(b.re),S2(b.le),S2(b.rear),S2(b.lear),a.style);return}
   else if(a.ear){const ear=b.lear||b.rear;const ex=ear?ear.x*sx:cx+w*.45,ey=ear?ear.y*sy-w*.35:top;g.translate(ex,ey);g.rotate(ang);g.font=`${w*.45}px ${EMO_FONT}`;g.textBaseline='middle';g.fillText(a.e,0,0)}
   else{g.translate(cx,top+w*.12);g.rotate(ang);const s=a.k==='coroa'?w*.85:a.hat?w*.55:w*1.15;g.font=`${s}px ${EMO_FONT}`;g.textBaseline='bottom';g.fillText(a.e,0,a.hat?-w*.02:w*.08)}
   g.restore()}
-async function accSet(k){clearTimeout(BG.accT);BG.acc=k;BG.box=null;if(k!=='none')BG.accT=setTimeout(()=>{if(BG.acc===k)accSet('none')},FX_MS);
+async function accSet(k){clearTimeout(BG.accT);BG.acc=k;BG.box=null;BG.flt=null;if(k!=='none')BG.accT=setTimeout(()=>{if(BG.acc===k)accSet('none')},FX_MS);
   if(k!=='none'){try{await bgLoadFace()}catch(e){toast('Não foi possível carregar os acessórios neste aparelho.');BG.acc='none';levUi();return}}
   await bgEnsure();levUi()}
 ACT.accSet=d=>accSet(d.k);
