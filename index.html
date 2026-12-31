@@ -1064,6 +1064,7 @@ body.zv-locked .app{visibility:hidden}
 .lev-b[aria-pressed="true"]{border-color:var(--lv);background:color-mix(in srgb,var(--lv) 10%,transparent)}
 .lev-b[aria-pressed="true"] span{background:var(--lv);color:#fff;box-shadow:none}
 .lev-dyn{display:flex;flex-direction:column;gap:6px}.lev-dyn .btn{justify-content:flex-start}
+.appt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.appt-acts .pill{margin-right:4px}
 .lev-on{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .lev-on .sp{flex:1}.lev-on-t{font-size:.78rem;opacity:.8}
 .lev-chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -1187,7 +1188,7 @@ const DOWN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function deepDef(t,d){for(const k in d){if(t[k]===undefined)t[k]=JSON.parse(JSON.stringify(d[k]));else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&typeof t[k]==='object')deepDef(t[k],d[k])}return t}
 function profile(){return (typeof S!=='undefined'&&S&&S.profile)?S.profile:DEF_PROFILE}
 const USERS={get psi(){const p=profile();return{name:p.name,reg:p.crp||'CRP não informado'}},rec:{name:'Ana Souza',reg:'Recepção'},adm:{name:'Administração',reg:'Administrador'}};
-const APP_VERSION='5.11.0';
+const APP_VERSION='5.12.0';
 const BUILTIN=[
   {id:'b1',name:'Lento',ppm:40,amp:85,size:30,motion:'suave',mode:'passagens',limit:72,secs:30},
   {id:'b2',name:'Moderado',ppm:60,amp:85,size:28,motion:'suave',mode:'passagens',limit:72,secs:30},
@@ -1531,7 +1532,7 @@ function openAppt(id,pre={}){
   const list=S.patients.filter(p=>p.sit!=='encerrado'||(a&&a.pid===p.id)).sort((x,y)=>pname(x).localeCompare(pname(y)));
   const sel=a?a.pid:pre.pid||'';
   const p=a?getP(a.pid):null;
-  modal(a?'Consulta':'Nova consulta',`<form id="f-appt" class="form" novalidate>
+  modal(a?'Consulta':'Nova consulta',`${a?apptActsHtml(a):''}<form id="f-appt" class="form" novalidate>
     <div class="field"><label for="a-pid">Paciente</label><select id="a-pid" required><option value="">Selecione…</option>${list.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(pname(p))}</option>`).join('')}</select></div>
     <div class="row3"><div class="field"><label for="a-day">Data</label><input id="a-day" type="date" value="${day}" required></div>
       <div class="field"><label for="a-time">Início</label><input id="a-time" type="time" value="${time}" step="300" required></div>
@@ -1556,11 +1557,41 @@ function openAppt(id,pre={}){
     if(a&&semCaixa&&!a.semCaixa&&S.fin.charges.some(c=>c.apptId===a.id&&c.status==='pago'))return fail('Esta consulta já consta como paga. Estorne o pagamento no Financeiro antes de desmarcar.');
     if(semCaixa!==!!(a&&a.semCaixa))audit(semCaixa?'Consulta marcada para não contar como entrada':'Consulta volta a contar como entrada',pid);
     const rec={pid,start:isoL(s),dur,mod:$('#a-mod').value,status,note:$('#a-note').value.trim(),semCaixa,just};
-    if(a){const moved=a.start!==rec.start;const stCh=a.status!==rec.status;Object.assign(a,rec);audit(moved?`Reagendamento para ${fmtD(s)} ${fmtT(s)}`:stCh?`Status da consulta: ${STATUS[status]}`:'Consulta atualizada',pid);toast(moved?'Consulta reagendada':'Consulta atualizada')}
-    else{S.appts.push({id:uid(),...rec});audit(`Consulta agendada para ${fmtD(s)} ${fmtT(s)}`,pid);toast('Consulta agendada')}
-    save();closeModal();route();
+    let after=null;
+    if(a){const moved=a.start!==rec.start;const stCh=a.status!==rec.status;const wasOn=a.mod==='online';Object.assign(a,rec);audit(moved?`Reagendamento para ${fmtD(s)} ${fmtT(s)}`:stCh?`Status da consulta: ${STATUS[status]}`:'Consulta atualizada',pid);
+      if(a.mod!=='online'||a.status==='cancelado'){if(wasOn&&a.room){roomRevoke(a);toast(a.status==='cancelado'?'Consulta cancelada. O link da teleconsulta deixou de valer.':'Consulta atualizada. O link da teleconsulta deixou de valer.')}else toast(moved?'Consulta reagendada':'Consulta atualizada')}
+      else{const fresh=!a.room;teleLink(a);if((moved||fresh)&&on('teleconsulta'))after=()=>inviteAfter(a,moved?'mudou':'nova');else toast(moved?'Consulta reagendada':'Consulta atualizada')}}
+    else{const na={id:uid(),...rec};S.appts.push(na);audit(`Consulta agendada para ${fmtD(s)} ${fmtT(s)}`,pid);if(na.mod==='online'&&na.status!=='cancelado'){teleLink(na);audit('Sala da teleconsulta criada com link exclusivo',pid);if(on('teleconsulta'))after=()=>inviteAfter(na,'nova')}if(!after)toast('Consulta agendada')}
+    save();closeModal();route();if(after)setTimeout(after,120);
   };
 }
+/* 5.12: agenda ligada à teleconsulta. Ao agendar on-line, a sala e o link exclusivo nascem junto com o evento; ao reagendar,
+   o mesmo link segue valendo e o convite sai com o novo horário; ao cancelar, o link deixa de valer. Ao abrir a consulta,
+   as ações ficam no topo, como no Teams. */
+function roomRevoke(a){if(!a||!a.room)return;const off=S.roomsOff||(S.roomsOff=[]);off.unshift(a.room);if(off.length>300)off.length=300;a.roomOff=a.room;delete a.room;a.openRoom=false;delete a.invited;audit('Link da teleconsulta invalidado',a.pid)}
+const roomIsOff=r=>!!(S.roomsOff&&S.roomsOff.includes(r));
+function inviteAfter(a,why){if(!S.appts.includes(a))return;modal(why==='mudou'?'Horário alterado: envie o convite atualizado':'Teleconsulta agendada',`<p style="margin-top:0">${why==='mudou'?'O link continua o mesmo. Envie o convite de novo para o paciente ficar com o dia e a hora certos.':'A sala e o link exclusivo já foram criados e estão ligados a esta consulta na agenda. Envie o convite ao paciente.'}</p>${inviteHtml(a)}<div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Depois</button></div>`)}
+function apptActsHtml(a){const online=a.mod==='online'&&on('teleconsulta'),live=S.teleLive&&S.teleLive.apptId===a.id,open=!['cancelado','realizado'].includes(a.status),clin=canClinical();
+  const B=(act,label,extra='',cls='btn sm')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${a.id}" data-pid="${a.pid||''}" ${extra}>${label}</button>`;
+  const btns=[];
+  if(online&&open&&clin)btns.push(live?B('apptGoLive','Voltar ao atendimento','','btn sm primary'):B('apptStart','Iniciar atendimento',S.teleLive?'disabled title="Encerre o atendimento em andamento antes"':'','btn sm primary'));
+  if(online&&open){btns.push(B('copyOnlyLink','Copiar link'));btns.push(B('apptShare','Compartilhar convite'))}
+  if(open){btns.push(B('apptResched','Reagendar'));btns.push(B('apptCancel','Cancelar','','btn sm ghost'))}
+  if(clin&&a.pid){btns.push(B('apptChart','Acessar prontuário'));btns.push(B('apptHist','Histórico do paciente'))}
+  return `<div class="appt-acts" role="toolbar" aria-label="Ações da consulta">${online?`<span class="pill ${open?'st-confirmado':'st-cancelado'}">${open?(a.room?'Teleconsulta com link próprio':'Teleconsulta'):(a.status==='cancelado'?'Link invalidado':'Realizada')}</span>`:''}${btns.join('')}</div>`}
+ACT.apptStart=d=>{closeModal();ACT.teleStart({id:d.id})};
+ACT.apptGoLive=()=>{closeModal();if(current!=='teleconsulta')go('teleconsulta');ACT.meetOpen()};
+ACT.apptShare=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;if(navigator.share)ACT.shareInvite(d);else ACT.inviteOpen(d)};
+ACT.apptResched=()=>{const el=$('#a-day');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.focus();try{el.showPicker&&el.showPicker()}catch(e){}}toast('Escolha a nova data e o horário e toque em Salvar')};
+ACT.apptCancel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;
+  modal('Cancelar consulta',`<p style="margin-top:0">Cancelar a consulta de <b>${esc(apptName(a))}</b> em ${esc(fmtD(P(a.start)))} às ${esc(fmtT(P(a.start)))}?${a.mod==='online'?' O link da teleconsulta deixa de valer.':''}</p><div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Voltar</button><button class="btn danger" data-act="apptCancelOk" data-id="${a.id}">Cancelar consulta</button></div>`)};
+ACT.apptCancelOk=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';if(a.room)roomRevoke(a);audit('Consulta cancelada pela agenda',a.pid);save();closeModal();route();toast(a.mod==='online'?'Consulta cancelada. O link deixou de valer.':'Consulta cancelada')};
+ACT.apptChart=d=>{if(!canClinical()||!d.pid)return;ui.pid=d.pid;closeModal();if(current!=='pacientes')go('pacientes');ACT.ptab({t:'evol'})};
+ACT.apptHist=d=>{const p=getP(d.pid);if(!p)return;const now=new Date();
+  const ap=S.appts.filter(x=>x.pid===p.id).sort((x,y)=>P(y.start)-P(x.start)).slice(0,30);const tele=S.tele.filter(t=>t.pid===p.id);const ev=S.evol.filter(e=>e.pid===p.id).length,em=S.emdr.filter(e=>e.pid===p.id).length;
+  modal(`Histórico: ${pname(p)}`,`<p class="hint" style="margin-top:0">${attendance(p.id)} · ${ev} evoluções · ${em} registros EMDR · ${tele.length} teleconsultas</p>
+   <div class="alist">${ap.map(x=>{const st=P(x.start),t=tele.find(y=>y.apptId===x.id);return `<div class="aitem"><span class="t">${pad(st.getDate())}/${pad(st.getMonth()+1)}/${String(st.getFullYear()).slice(2)}<br>${fmtT(st)}</span><span><span class="who">${x.mod==='online'?'Teleconsulta':'Presencial'} · ${esc(STATUS[x.status]||x.status)}${st>now?' · futura':''}</span><br><span class="meta">${t?`${t.durMin} min${t.notes?' · anotações':''}${t.transcript?' · transcrição':''}${t.sets&&t.sets.length?` · ${t.sets.length} séries EMDR`:''}`:esc(x.note||'')}</span></span></div>`}).join('')||'<p class="empty">Sem consultas registradas.</p>'}</div>
+   <div class="form-actions"><span class="sp"></span><button class="btn ghost" data-close>Fechar</button><button class="btn primary" data-act="apptChart" data-pid="${p.id}">Abrir prontuário</button></div>`);audit('Histórico do paciente consultado pela agenda',p.id)};
 /* Caixinha por consulta: vem marcada; ao desmarcar, abre a justificativa. */
 function contaHtml(id,on,just){return `<div class="field conta"><label class="check"><input type="checkbox" id="${id}" ${on?'checked':''} aria-controls="${id}-b"> Conta como entrada de dinheiro</label><div class="field" id="${id}-b" ${on?'hidden':''}><label for="${id}-j">Justificativa</label><textarea id="${id}-j" rows="2" maxlength="300" placeholder="Ex.: consulta dispensada, permuta">${esc(just)}</textarea><p class="hint" style="margin:0">Aparece no Financeiro e nos relatórios. Não registre conteúdo clínico aqui.</p></div></div>`}
 function contaBind(id){const c=$('#'+id);if(c)c.onchange=()=>{$('#'+id+'-b').hidden=c.checked;if(!c.checked)$('#'+id+'-j').focus()}}
@@ -2019,6 +2050,12 @@ function openNote(id,pre={}){
    ========================================================= */
 const TYPES={novo:'Novo',melhoria:'Melhoria',correcao:'Correção',seguranca:'Segurança'};
 const CHANGELOG=[
+ {v:'5.12.0',date:'31/12/2026',title:'Agenda e teleconsulta juntas',items:[
+  ['novo','Sala criada ao agendar','Ao agendar uma teleconsulta, a sala e o link exclusivo já nascem ligados ao evento da agenda, e o convite aparece na hora para enviar ao paciente.'],
+  ['novo','Ações no topo da consulta','Ao abrir uma consulta na agenda: Iniciar atendimento, Copiar link, Compartilhar convite, Reagendar, Cancelar, Acessar prontuário e Histórico do paciente. A teleconsulta começa direto da agenda, sem criar reunião à parte.'],
+  ['melhoria','Reagendar sem trocar o link','Ao mudar o dia ou a hora, inclusive arrastando na agenda, o link continua o mesmo e o app oferece o convite com o horário novo.'],
+  ['melhoria','Cancelar invalida o link','Quando a consulta é cancelada, o link deixa de valer: a sala não abre mais por ele, nem pelo código.'],
+  ['melhoria','Registro no lugar certo','Ao encerrar, anotações, séries de EMDR e transcrição continuam indo para a consulta e para o prontuário do paciente.']]},
  {v:'5.11.0',date:'31/12/2026',title:'Leveza ampliada e efeitos organizados',items:[
   ['novo','Pérolas, flores e natureza no rosto','Colar, brincos e tiara de pérolas, coroa de flores, borboleta pousada e ramo de folhas. Tudo desenhado com traço delicado, preso ao rosto e acompanhando a inclinação da cabeça.'],
   ['novo','Focinhos','Gato, coelho, cachorro e urso, em cores suaves: orelhas e nariz seguem o rosto em tempo real.'],
@@ -2269,7 +2306,7 @@ function startDrag(e,el){
     if(!s||isoL(s)===a.start){renderAgenda();return}
     if(a.status==='realizado'){toast('Consultas realizadas não podem ser movidas.');renderAgenda();return}
     const c=a.status==='cancelado'?null:conflict(s,a.dur,a.id);if(c){toast(c);renderAgenda();return}
-    a.start=isoL(s);audit(`Reagendamento (arrastar) para ${fmtD(s)} ${fmtT(s)}`,a.pid);save();renderAgenda();toast(`Reagendada para ${fmtD(s)} às ${fmtT(s)}`)};
+    a.start=isoL(s);audit(`Reagendamento (arrastar) para ${fmtD(s)} ${fmtT(s)}`,a.pid);save();renderAgenda();if(a.mod==='online'&&a.status!=='cancelado'&&on('teleconsulta')){teleLink(a);setTimeout(()=>inviteAfter(a,'mudou'),80)}else toast(`Reagendada para ${fmtD(s)} às ${fmtT(s)}`)};
   document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);e.preventDefault();
 }
 ACT.agSettings=()=>{const a=S.prefs.agenda;const hs=(f,t,v)=>Array.from({length:t-f+1},(_,i)=>f+i).map(h=>`<option value="${h}" ${h===v?'selected':''}>${pad(h)}:00</option>`).join('');
@@ -2664,9 +2701,9 @@ function renderTele(){
     tick();teleTimer=setInterval(tick,1000)}
 }
 ACT.teleNew=()=>openAppt(null,{mod:'online'});
-ACT.teleStart=d=>{if(!canClinical())return;if(S.teleLive){toast('Já existe um atendimento em andamento');return}const a=S.appts.find(x=>x.id===d.id);if(!a)return;
+ACT.teleStart=d=>{if(!canClinical())return;if(S.teleLive){toast('Já existe um atendimento em andamento');return}const a=S.appts.find(x=>x.id===d.id);if(!a)return;if(a.status==='cancelado'){toast('Esta consulta foi cancelada. Reative o status ou crie uma nova sala.');return}
   S.teleLive={apptId:a.id,start:Date.now(),notes:'',toRecord:true,autoRec:!!(a.rec||(S.prefs.tele&&S.prefs.tele.autoRec))};if(a.status==='agendado')a.status='confirmado';const tl=telaStart();teleLink(a);audit('Teleconsulta iniciada',a.pid);save();Object.assign(MEET,{open:true,min:false,pane:tl.pane||null,present:null,admitted:null,knock:null,termWait:null,termReq:null});RTC.peerName='';RTC.admitted=false;if(current==='teleconsulta')renderTele();else go('teleconsulta');meetRender()};
-ACT.teleCancel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';audit('Teleconsulta cancelada',a.pid);save();renderTele();toast('Teleconsulta cancelada')};
+ACT.teleCancel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';if(a.room)roomRevoke(a);audit('Teleconsulta cancelada',a.pid);save();renderTele();toast('Teleconsulta cancelada')};
 ACT.teleEnd=async()=>{const L=S.teleLive;if(!L)return;if(REC.mr&&REC.mr.state!=='inactive')await recStop();if(TR.on)trStop();try{send({type:'bye'})}catch(e){}setTimeout(rtcStop,400);const a=S.appts.find(x=>x.id===L.apptId);if(!a){S.teleLive=null;save();renderTele();return}
   const end=Date.now();const durMin=Math.max(1,Math.round((end-L.start)/60000));const notes=(L.notes||'').trim();
   const tRec={id:uid(),apptId:a.id,pid:a.pid,guest:a.pid?undefined:(a.guest||RTC.peerName||'Convidado'),start:L.start,end,durMin,notes,transcript:(L.transcript||'').trim(),consent:!!L.consent,recorded:!!L.recorded,sets:L.sets||[],demo:!!a.demo};S.tele.push(tRec);send({type:'bye'});
@@ -3316,9 +3353,9 @@ function roomModal(later){const pts=S.patients.filter(x=>x.sit!=='encerrado').so
     if(later){renderTele();ACT.inviteOpen({id:a.id})}else{MEET.ready=true;ACT.teleStart({id:a.id})}}}
 ACT.roomNow=()=>{if(S.teleLive){ACT.meetOpen();return}roomModal(false)};
 ACT.roomLater=()=>roomModal(true);
-ACT.roomDel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';a.openRoom=false;save();renderTele();toast('Sala encerrada. O link deixou de valer.')};
+ACT.roomDel=d=>{const a=S.appts.find(x=>x.id===d.id);if(!a)return;a.status='cancelado';a.openRoom=false;if(a.room)roomRevoke(a);save();renderTele();toast('Sala encerrada. O link deixou de valer.')};
 function parseRoom(t){t=String(t||'').trim();const m=t.match(/[?&]sala=([a-z0-9-]+)/i);return(m?m[1]:t).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,32)}
-ACT.roomJoin=()=>{const r=parseRoom(($('#mh-code')||{}).value);if(r.length<6){toast('Digite um código ou link válido');return}if(S.teleLive){toast('Encerre o atendimento atual antes');return}
+ACT.roomJoin=()=>{const r=parseRoom(($('#mh-code')||{}).value);if(r.length<6){toast('Digite um código ou link válido');return}if(roomIsOff(r)){toast('Este link foi invalidado porque a consulta foi cancelada. Crie uma nova sala.');return}if(S.teleLive){toast('Encerre o atendimento atual antes');return}
   let a=S.appts.find(x=>x.room===r&&x.status!=='cancelado'&&x.status!=='realizado');if(!a)a=newRoomAppt({room:r});audit('Entrada em reunião por código',a.pid);ACT.teleStart({id:a.id})};
 
 /* --- bandeja Compartilhar (como no Teams) --- */
